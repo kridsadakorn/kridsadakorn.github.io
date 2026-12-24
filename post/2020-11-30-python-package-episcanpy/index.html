@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python Package EpiScanpy | Biostatgen</title>
+<meta name="description" content="EpiScanpy is a Python toolkit for single-cell open chromatin (scATAC-seq) and single-cell DNA methylation data, built as the epigenomic extension of Scanpy.">
+<link rel="canonical" href="https://www.biostatgen.org/post/2020-11-30-python-package-episcanpy/">
+
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="Biostatgen">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Python Package EpiScanpy | Biostatgen">
+<meta property="og:description" content="EpiScanpy is a Python toolkit for single-cell open chromatin (scATAC-seq) and single-cell DNA methylation data, built as the epigenomic extension of Scanpy.">
+<meta property="og:url" content="https://www.biostatgen.org/post/2020-11-30-python-package-episcanpy/">
+<meta property="og:image" content="https://www.biostatgen.org/img/portrait_small.jpeg">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="alternate" type="application/rss+xml" title="Biostatgen" href="../../index.xml">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="article:published_time" content="2020-11-30">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Python Package EpiScanpy", "description": "EpiScanpy is a Python toolkit for single-cell open chromatin (scATAC-seq) and single-cell DNA methylation data, built as the epigenomic extension of Scanpy.", "datePublished": "2020-11-30", "dateModified": "2020-11-30", "mainEntityOfPage": "https://www.biostatgen.org/post/2020-11-30-python-package-episcanpy/", "url": "https://www.biostatgen.org/post/2020-11-30-python-package-episcanpy/", "author": {"@type": "Person", "name": "Kridsadakorn Chaichoompu", "url": "https://www.biostatgen.org/about/"}, "publisher": {"@type": "Person", "name": "Kridsadakorn Chaichoompu"}, "keywords": "EpiScanpy", "image": "https://www.biostatgen.org/img/covers/2020-11-30-python-package-episcanpy.svg", "inLanguage": "en"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="in">
+    <a class="brand" href="../../" aria-label="Biostatgen home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+        <rect width="34" height="34" rx="8" fill="#0b1220"/>
+        <path d="M10 6c0 8 14 8 14 11s-14 3-14 11" stroke="#8ea4ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M24 6c0 8-14 8-14 11s14 3 14 11" stroke="#fbfcfd" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>
+        <circle cx="17" cy="17" r="2.6" fill="#8ea4ff"/>
+      </svg>
+      <span><b>Biostatgen</b><small>Biostatistics · Bioinformatics · Genomic AI</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="../../archive/" aria-current="page">Articles</a>
+      <a href="../../research/">Research</a>
+      <a href="../../about/">About</a>
+      <a class="subscribe" href="../../follow/">Follow</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="art cat-c-single-cell-epigenomics">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol>
+    <li><a href="../../">Home</a></li>
+    <li><a href="../../category/single-cell-epigenomics/">Single-cell &amp; Epigenomics</a></li>
+    <li aria-current="page">Python Package EpiScanpy</li>
+  </ol></nav>
+  <span class="kicker">Single-cell &amp; Epigenomics · News</span>
+  <h1>Python Package EpiScanpy</h1>
+  <p class="dek">EpiScanpy is a Python toolkit for single-cell open chromatin (scATAC-seq) and single-cell DNA methylation data, built as the epigenomic extension of Scanpy.</p>
+  <div class="by"><img src="../../img/portrait_small.jpeg" alt="" width="38" height="38" loading="lazy"><div><b><a href="../../about/">Kridsadakorn Chaichoompu</a></b><br>Published <time datetime="2020-11-30">30 Nov 2020</time> · 1 min read</div>
+    <button type="button" class="sh sh-native sh-compact" hidden>Share</button></div>
+
+  <figure class="fig" id="fig-1"><svg viewBox="0 0 600 400" role="img" aria-labelledby="f1t f1d" focusable="false"><title id="f1t">Figure 1</title><desc id="f1d">On the left, a framed cell map with three separate clusters of cells drawn as circles, squares and triangles, labelled Cell map. On the right, two stacked blocks: a highlighted block labelled EpiScanpy sitting on top of a block labelled Scanpy. An arrow from the blocks points to the map.</desc>
+<rect class="f-bg" width="600" height="400"/>
+<rect class="f-soft" x="30" y="40" width="310" height="300" rx="14"/>
+<circle class="f-acf" cx="78" cy="102" r="9"/>
+<circle class="f-acf" cx="110" cy="90" r="9"/>
+<circle class="f-acf" cx="140" cy="106" r="9"/>
+<circle class="f-acf" cx="84" cy="134" r="9"/>
+<circle class="f-acf" cx="116" cy="128" r="9"/>
+<circle class="f-acf" cx="144" cy="146" r="9"/>
+<rect class="f-hol" x="213" y="125" width="18" height="18" rx="2"/>
+<rect class="f-hol" x="245" y="117" width="18" height="18" rx="2"/>
+<rect class="f-hol" x="273" y="143" width="18" height="18" rx="2"/>
+<rect class="f-hol" x="223" y="163" width="18" height="18" rx="2"/>
+<rect class="f-hol" x="255" y="157" width="18" height="18" rx="2"/>
+<rect class="f-hol" x="235" y="185" width="18" height="18" rx="2"/>
+<path class="f-dot" d="M116 251.4l11 19.1h-22z"/>
+<path class="f-dot" d="M146 235.4l11 19.1h-22z"/>
+<path class="f-dot" d="M178 249.4l11 19.1h-22z"/>
+<path class="f-dot" d="M132 273.4l11 19.1h-22z"/>
+<path class="f-dot" d="M164 275.4l11 19.1h-22z"/>
+<path class="f-dot" d="M190 279.4l11 19.1h-22z"/>
+<text class="f-l" x="30" y="384" text-anchor="start">Cell map</text>
+<rect class="f-ac" x="392" y="140" width="178" height="64" rx="12"/>
+<text class="f-l" x="481" y="182" text-anchor="middle">EpiScanpy</text>
+<rect class="f-nd" x="392" y="222" width="178" height="64" rx="12"/>
+<text class="f-l" x="481" y="264" text-anchor="middle">Scanpy</text>
+<path class="f-lnt" d="M382 172H352M362 162l-10 10 10 10"/>
+</svg><figcaption><b>Figure 1.</b> EpiScanpy builds on Scanpy to analyse single-cell epigenomic data and group cells into a map (schematic, illustrative symbols). <span class="cr">Illustration: Biostatgen</span></figcaption></figure>
+
+  <div class="prose"><p>EpiScanpy is a Python toolkit for single-cell epigenomic data: open chromatin measured with scATAC-seq, and DNA methylation measured with methods such as scBS-seq. Epigenomic data show which parts of the genome are open or chemically marked in each cell, not only which genes are switched on.</p>
+<p>It is the epigenomic extension of Scanpy, a widely used tool for single-cell RNA sequencing data (<a href="https://doi.org/10.1186/s13059-017-1382-0">Genome Biology, 2018</a>). If you already know Scanpy, the workflow will feel familiar; the <a href="https://scanpy.readthedocs.io/">Scanpy documentation</a> is a good companion.</p>
+<p><strong>Get it and learn it:</strong></p>
+<ul>
+<li>installation and source code on <a href="https://github.com/colomemaria/epiScanpy">GitHub</a></li>
+<li>manual on <a href="https://episcanpy.readthedocs.io/en/latest/">Read the Docs</a></li>
+<li>tutorial and live demo on <a href="https://codeocean.com/capsule/6068703/tree/v1">Code Ocean</a></li>
+<li>the preprint on <a href="https://www.biorxiv.org/content/10.1101/648097v1">bioRxiv</a>, and example data from the paper on <a href="https://doi.org/10.5281/zenodo.4292082">Zenodo</a></li>
+</ul>
+<p>The peer-reviewed paper later appeared in <em>Nature Communications</em> (2021, <a href="https://doi.org/10.1038/s41467-021-25131-3">doi:10.1038/s41467-021-25131-3</a>). For a plain-language walk through it, see <a href="../explained-episcanpy/">the explainer of this paper</a>.</p></div>
+  
+  
+  <section class="share" aria-labelledby="share-h">
+    <h2 id="share-h">Share this article</h2>
+    <ul class="share-list">
+      <li><button type="button" class="sh sh-native" hidden aria-label="Share this article using an app on your device">Share&hellip;</button></li>
+      <li><button type="button" class="sh sh-copy" hidden>Copy link</button></li>
+      <li><a class="sh" href="mailto:?subject=Python%20Package%20EpiScanpy&amp;body=Python%20Package%20EpiScanpy%0A%0Ahttps%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2020-11-30-python-package-episcanpy%2F" aria-label="Share by email">Email</a></li>
+      <li><a class="sh" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2020-11-30-python-package-episcanpy%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn (opens in a new tab)">LinkedIn</a></li><li><a class="sh" href="https://bsky.app/intent/compose?text=Python%20Package%20EpiScanpy%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2020-11-30-python-package-episcanpy%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Bluesky (opens in a new tab)">Bluesky</a></li><li><a class="sh" href="https://wa.me/?text=Python%20Package%20EpiScanpy%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2020-11-30-python-package-episcanpy%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp (opens in a new tab)">WhatsApp</a></li>
+    </ul>
+    <details class="share-more"><summary>More</summary>
+      <ul class="share-list"><li><a class="sh" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2020-11-30-python-package-episcanpy%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook (opens in a new tab)">Facebook</a></li><li><a class="sh" href="https://x.com/intent/post?text=Python%20Package%20EpiScanpy&amp;url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2020-11-30-python-package-episcanpy%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on X (opens in a new tab)">X</a></li><li><a class="sh" href="https://www.reddit.com/submit?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2020-11-30-python-package-episcanpy%2F&amp;title=Python%20Package%20EpiScanpy" target="_blank" rel="noopener noreferrer" aria-label="Share on Reddit (opens in a new tab)">Reddit</a></li><li><a class="sh" href="https://t.me/share/url?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2020-11-30-python-package-episcanpy%2F&amp;text=Python%20Package%20EpiScanpy" target="_blank" rel="noopener noreferrer" aria-label="Share on Telegram (opens in a new tab)">Telegram</a></li><li><a class="sh" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2020-11-30-python-package-episcanpy%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LINE (opens in a new tab)">LINE</a></li></ul>
+    </details>
+    <input class="sh-url" type="text" readonly hidden value="https://www.biostatgen.org/post/2020-11-30-python-package-episcanpy/" aria-label="Link to this article">
+    <p class="share-status" role="status" aria-live="polite"></p>
+  </section>
+  
+  <details class="cite"><summary>Cite this</summary><p>Chaichoompu, K. (2020). Python Package EpiScanpy. Biostatgen, 30 Nov 2020. https://www.biostatgen.org/post/2020-11-30-python-package-episcanpy/</p></details>
+  <aside class="bio" aria-label="About the author"><img src="../../img/portrait_small.jpeg" alt="" width="48" height="48" loading="lazy"><p><b>Kridsadakorn Chaichoompu</b> is a biostatistician and bioinformatician and the author of this site. <a href="../../about/">About the author &rarr;</a></p></aside>
+  
+  <section class="rel"><h2>Related</h2>
+    <a href="../../post/explained-scib-benchmark/"><span class="kicker" style="--c:var(--c-sc)">Single-cell &amp; Epigenomics</span>Which tools merge single-cell data from many labs?</a><a href="../../post/explained-episcanpy/"><span class="kicker" style="--c:var(--c-sc)">Single-cell &amp; Epigenomics</span>One toolkit for the epigenome in single cells</a>
+  </section>
+  
+  <nav class="pn" aria-label="Previous and next article">
+    <a href="../../post/2020-08-15-western-african/" rel="prev">&larr; Previous: Western African inhabitants</a>
+    <a href="../../post/explained-mt-clustalw/" rel="next">Next: Teaching ClustalW to share work across cores &rarr;</a>
+  </nav>
+</article>
+<script>
+(function(){
+var u=(document.querySelector('link[rel=canonical]')||{}).href||location.href.split(/[?#]/)[0],
+t=(document.querySelector('h1')||document).textContent,
+d=(document.querySelector('meta[name=description]')||{}).content||'',
+s=document.querySelector('.share-status'),i=document.querySelector('.sh-url'),
+n=document.querySelectorAll('.sh-native'),c=document.querySelector('.sh-copy'),m,k;
+function say(x){s.textContent=x;clearTimeout(m);m=setTimeout(function(){s.textContent=''},4000)}
+function fail(){i.hidden=false;i.focus();i.select();say('Could not copy. The address is selected, copy it manually.')}
+if(navigator.share){for(k=0;k<n.length;k++){n[k].hidden=false;n[k].addEventListener('click',function(){
+navigator.share({title:t,text:d,url:u}).catch(function(e){if(!e||e.name!=='AbortError')say('Sharing failed. Use the links instead.')})})}}
+if(c){c.hidden=false;c.addEventListener('click',function(){
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(function(){say('Link copied')},fail)}else{fail()}})}
+i.addEventListener('focus',function(){i.select()});
+})();
+</script>
+
+</main>
+
+<footer class="ft"><div class="in">
+  <div><h2>Biostatgen</h2><p>Biostatistics, bioinformatics and genomic AI. Written by Kridsadakorn Chaichoompu.</p></div>
+  <div><h2>Read</h2><ul><li><a href="../../">Home</a></li><li><a href="../../archive/">Archive</a></li></ul></div>
+  <div><h2>Research</h2><ul><li><a href="../../research/">Research &amp; software</a></li><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li></ul></div>
+  <div><h2>Site</h2><ul><li><a href="../../index.xml">RSS</a></li><li><a href="../../follow/">Follow</a></li><li><a href="../../privacy/">Privacy</a></li><li>&copy; 2026 Kridsadakorn Chaichoompu</li></ul></div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finding hidden groups in DNA, one layer at a time | Biostatgen</title>
+<meta name="description" content="A plain explanation of ipPCA, a method that splits genetic data into groups without being told who is who, and how it performed against older programs.">
+<link rel="canonical" href="https://www.biostatgen.org/post/explained-ippca/">
+
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="Biostatgen">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Finding hidden groups in DNA, one layer at a time | Biostatgen">
+<meta property="og:description" content="A plain explanation of ipPCA, a method that splits genetic data into groups without being told who is who, and how it performed against older programs.">
+<meta property="og:url" content="https://www.biostatgen.org/post/explained-ippca/">
+<meta property="og:image" content="https://www.biostatgen.org/img/portrait_small.jpeg">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="alternate" type="application/rss+xml" title="Biostatgen" href="../../index.xml">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="article:published_time" content="2026-02-17">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Finding hidden groups in DNA, one layer at a time", "description": "A plain explanation of ipPCA, a method that splits genetic data into groups without being told who is who, and how it performed against older programs.", "datePublished": "2026-02-17", "dateModified": "2026-02-17", "mainEntityOfPage": "https://www.biostatgen.org/post/explained-ippca/", "url": "https://www.biostatgen.org/post/explained-ippca/", "author": {"@type": "Person", "name": "Kridsadakorn Chaichoompu", "url": "https://www.biostatgen.org/about/"}, "publisher": {"@type": "Person", "name": "Kridsadakorn Chaichoompu"}, "keywords": "population structure, PCA, clustering, algorithm, ipPCA, statistical genetics", "image": "https://www.biostatgen.org/img/covers/explained-ippca.svg", "inLanguage": "en", "about": {"@type": "ScholarlyArticle", "name": "Iterative pruning PCA improves resolution of highly structured populations", "url": "https://doi.org/10.1186/1471-2105-10-382", "sameAs": "https://doi.org/10.1186/1471-2105-10-382", "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1186/1471-2105-10-382"}, "datePublished": "2009", "isPartOf": {"@type": "Periodical", "name": "BMC Bioinformatics"}}, "citation": {"@type": "ScholarlyArticle", "name": "Iterative pruning PCA improves resolution of highly structured populations", "url": "https://doi.org/10.1186/1471-2105-10-382", "sameAs": "https://doi.org/10.1186/1471-2105-10-382", "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1186/1471-2105-10-382"}, "datePublished": "2009", "isPartOf": {"@type": "Periodical", "name": "BMC Bioinformatics"}}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="in">
+    <a class="brand" href="../../" aria-label="Biostatgen home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+        <rect width="34" height="34" rx="8" fill="#0b1220"/>
+        <path d="M10 6c0 8 14 8 14 11s-14 3-14 11" stroke="#8ea4ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M24 6c0 8-14 8-14 11s14 3 14 11" stroke="#fbfcfd" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>
+        <circle cx="17" cy="17" r="2.6" fill="#8ea4ff"/>
+      </svg>
+      <span><b>Biostatgen</b><small>Biostatistics · Bioinformatics · Genomic AI</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="../../archive/" aria-current="page">Articles</a>
+      <a href="../../research/">Research</a>
+      <a href="../../about/">About</a>
+      <a class="subscribe" href="../../follow/">Follow</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="art cat-c-population-genetics">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol>
+    <li><a href="../../">Home</a></li>
+    <li><a href="../../category/population-genetics/">Population Genetics</a></li>
+    <li aria-current="page">Finding hidden groups in DNA, one layer at a time</li>
+  </ol></nav>
+  <span class="kicker">Population Genetics · Paper explainer</span>
+  <h1>Finding hidden groups in DNA, one layer at a time</h1>
+  <p class="dek">A plain explanation of ipPCA, a method that splits genetic data into groups without being told who is who, and how it performed against older programs.</p>
+  <div class="by"><img src="../../img/portrait_small.jpeg" alt="" width="38" height="38" loading="lazy"><div><b><a href="../../about/">Kridsadakorn Chaichoompu</a></b><br>Published <time datetime="2026-02-17">17 Feb 2026</time> · 3 min read</div>
+    <button type="button" class="sh sh-native sh-compact" hidden>Share</button></div>
+
+  <section class="tldr" aria-labelledby="short-h"><h2 id="short-h">In short</h2>
+    <ul><li>ipPCA finds groups in genetic data by splitting off the most distinct group and repeating on what is left, with no labels needed.</li><li>In the authors&#39; tests it recovered the known number of groups in the HapMap and cattle data and in the simulations (most often, for the 20-group one), and ran much faster than STRUCTURE on the one dataset where times were compared.</li></ul>
+  </section>
+  <figure class="fig" id="fig-1"><svg viewBox="0 0 600 400" role="img" aria-labelledby="f1t f1d" focusable="false"><title id="f1t">Figure 1</title><desc id="f1d">A circular arrow loop around a square of symbols. A vertical dashed line splits the symbols into a left and a right half, and a short horizontal dashed line splits each half again, giving four small groups: filled circles, triangles, hollow squares and filled squares. The label reads Split, then repeat.</desc>
+<rect class="f-bg" width="600" height="400"/>
+<path class="f-lnt" d="M155.1 147.2A150 150 0 0 1 435.9 122.6M437.5 97.6L435.9 122.6L415.8 107.7"/>
+<path class="f-lnt" d="M444.9 224.8A150 150 0 0 1 164.1 249.4M162.5 274.4L164.1 249.4L184.2 264.3"/>
+<path class="f-dash" d="M300 100V272"/>
+<path class="f-dash" d="M200 186H290"/>
+<path class="f-dash" d="M310 186H400"/>
+<circle class="f-acf" cx="215" cy="140" r="9"/>
+<circle class="f-acf" cx="248" cy="132" r="9"/>
+<circle class="f-acf" cx="236" cy="162" r="9"/>
+<path class="f-dot" d="M215 207.4l11 19.1h-22z"/>
+<path class="f-dot" d="M248 197.4l11 19.1h-22z"/>
+<path class="f-dot" d="M238 223.4l11 19.1h-22z"/>
+<rect class="f-hol" x="343" y="127" width="18" height="18" rx="2"/>
+<rect class="f-hol" x="375" y="137" width="18" height="18" rx="2"/>
+<rect class="f-hol" x="327" y="149" width="18" height="18" rx="2"/>
+<rect class="f-acf" x="327" y="205" width="18" height="18" rx="2"/>
+<rect class="f-acf" x="361" y="201" width="18" height="18" rx="2"/>
+<rect class="f-acf" x="347" y="225" width="18" height="18" rx="2"/>
+<text class="f-l" x="300" y="386" text-anchor="middle">Split, then repeat</text>
+</svg><figcaption><b>Figure 1.</b> The method splits people into two groups, then splits each group again, repeating until no structure is left (schematic, illustrative symbols). <span class="cr">Illustration: Biostatgen, based on <a href="https://doi.org/10.1186/1471-2105-10-382" rel="noopener">Iterative pruning PCA improves resolution of highly structured populations</a></span></figcaption></figure>
+  <section class="glance" aria-label="Paper at a glance">
+    <span>BMC Bioinformatics, 2009</span>
+    <span aria-hidden="true">&middot;</span><span>Free to read</span>
+    
+    <a class="btn" href="https://doi.org/10.1186/1471-2105-10-382" rel="noopener">Read the paper<span class="sr"> (opens the publisher site via DOI)</span> <span aria-hidden="true">&rarr;</span></a>
+  </section>
+
+  <div class="prose"><p>A group of people who look like one population can hide several closely related subgroups. Standard methods based on principal component analysis (PCA) tend to lump those subgroups into a single blob. PCA turns thousands of genetic markers into a few summary axes, so that each person becomes a point on a plot.</p>
+<p>This paper asks whether a PCA-based method can do better. Can it separate the subgroups, place each person in one, and work out how many groups there are, all without being told where anyone comes from? I am the sixth of the eight authors.</p>
+<h2>Peeling the onion</h2>
+<p>The method is called ipPCA, short for iterative pruning PCA. It works in rounds. First, PCA is run on the whole group, and a statistical test (the Tracy-Widom test) checks whether any structure remains. If so, the group is split in two using a clustering method called fuzzy c-means. Then the same steps repeat inside each half, until no structure is left.</p>
+<p>The groups that remain at the end are counted as the number of subpopulations, written K. Every person is assigned to one of them. This is unsupervised clustering: the program never sees anyone's label.</p>
+<h2>How it was tested</h2>
+<p>The authors first used simulated data, where the true answer is known. Three models had 3, 5 and 20 subpopulations, with 50 individuals per subpopulation and 10,000 SNPs. A SNP is a single-letter DNA difference between people. They then used three real datasets: four labelled groups from HapMap, nine cattle breeds, and a worldwide set of 307 people with 14 ethnic or geographic labels.</p>
+<p>They compared ipPCA with STRUCTURE and BAPS, two model-based programs for inferring population groups, and with AWclust and a one-shot version of PCA clustering. They ran ten replicates per dataset to check that results repeat.</p>
+<h2>What happened</h2>
+<p>On the simulations with 3 and 5 subpopulations, ipPCA found the right number and placed every individual correctly. The 20-subpopulation model was repeated on 30 datasets. The most common answer was K = 20, with a range of 19 to 22, and on average 6.07% of individuals were placed in the wrong group. BAPS most often gave K = 11 on the same sets. STRUCTURE was not run on them because the computation was too heavy.</p>
+<p>On the HapMap data, ipPCA found four groups matching the four labels, while STRUCTURE, BAPS and AWclust each found three. On the cattle, it found nine groups for nine breeds, against 10 from STRUCTURE and 14 from BAPS. On the worldwide human set, ipPCA found 12 groups, STRUCTURE 14 (two of them empty) and BAPS 5.</p>
+<p>Speed differed a lot. On that worldwide set, using a 32-core machine, STRUCTURE took over three days and BAPS about ten minutes. ipPCA took under two minutes. Repeated ipPCA runs gave identical results on the simulated sets, though the worldwide set produced one odd replicate.</p>
+<h2>Why it matters, and the limits</h2>
+<p>The authors argue that ipPCA resolves highly structured populations that other methods cannot, is computationally efficient, and needs no prior labels. That last point could help detect cryptic stratification, meaning subtle hidden subgroups in a sample thought to be uniform. Such subgroups matter in association studies, because they can produce false signals.</p>
+<p>The method has limits, and the authors list them. A subpopulation that is too thinly sampled cannot be resolved: its members become outliers or join other groups. Very large samples can give spurious substructure, and missing data or related individuals can create false groups. ipPCA does not estimate what share of a person's ancestry comes from each group, so model-based methods are still needed for that. At the time, the program was written in MATLAB.</p>
+<h2>Where to read it</h2>
+<p>The paper appeared in BMC Bioinformatics in 2009 and is free to read. You can reach it through its <a href="https://doi.org/10.1186/1471-2105-10-382">DOI link</a> or the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2790469/">full text in PubMed Central</a>.</p></div>
+  
+  <section class="terms" aria-labelledby="terms-h"><h2 id="terms-h">Key terms</h2>
+    <dl><div><dt>Population structure</dt><dd>The genetic grouping of individuals into subpopulations.</dd></div><div><dt>PCA</dt><dd>Principal component analysis: a method that turns thousands of genetic markers into a few summary axes so that people can be plotted.</dd></div><div><dt>Iterative pruning</dt><dd>Repeatedly splitting off the most distinct group and re-analysing the remainder.</dd></div><div><dt>K</dt><dd>The number of subpopulations in a dataset.</dd></div><div><dt>Unsupervised clustering</dt><dd>Grouping people without being told anyone&#39;s origin or label.</dd></div><div><dt>Cryptic stratification</dt><dd>Subtle hidden subgroups inside a sample believed to be uniform.</dd></div></dl>
+  </section>
+  
+  <p class="kw"><span>Keywords</span> population structure · PCA · clustering · algorithm · ipPCA · statistical genetics</p>
+  <section class="share" aria-labelledby="share-h">
+    <h2 id="share-h">Share this article</h2>
+    <ul class="share-list">
+      <li><button type="button" class="sh sh-native" hidden aria-label="Share this article using an app on your device">Share&hellip;</button></li>
+      <li><button type="button" class="sh sh-copy" hidden>Copy link</button></li>
+      <li><a class="sh" href="mailto:?subject=Finding%20hidden%20groups%20in%20DNA%2C%20one%20layer%20at%20a%20time&amp;body=Finding%20hidden%20groups%20in%20DNA%2C%20one%20layer%20at%20a%20time%0A%0Ahttps%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-ippca%2F" aria-label="Share by email">Email</a></li>
+      <li><a class="sh" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-ippca%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn (opens in a new tab)">LinkedIn</a></li><li><a class="sh" href="https://bsky.app/intent/compose?text=Finding%20hidden%20groups%20in%20DNA%2C%20one%20layer%20at%20a%20time%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-ippca%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Bluesky (opens in a new tab)">Bluesky</a></li><li><a class="sh" href="https://wa.me/?text=Finding%20hidden%20groups%20in%20DNA%2C%20one%20layer%20at%20a%20time%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-ippca%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp (opens in a new tab)">WhatsApp</a></li>
+    </ul>
+    <details class="share-more"><summary>More</summary>
+      <ul class="share-list"><li><a class="sh" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-ippca%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook (opens in a new tab)">Facebook</a></li><li><a class="sh" href="https://x.com/intent/post?text=Finding%20hidden%20groups%20in%20DNA%2C%20one%20layer%20at%20a%20time&amp;url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-ippca%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on X (opens in a new tab)">X</a></li><li><a class="sh" href="https://www.reddit.com/submit?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-ippca%2F&amp;title=Finding%20hidden%20groups%20in%20DNA%2C%20one%20layer%20at%20a%20time" target="_blank" rel="noopener noreferrer" aria-label="Share on Reddit (opens in a new tab)">Reddit</a></li><li><a class="sh" href="https://t.me/share/url?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-ippca%2F&amp;text=Finding%20hidden%20groups%20in%20DNA%2C%20one%20layer%20at%20a%20time" target="_blank" rel="noopener noreferrer" aria-label="Share on Telegram (opens in a new tab)">Telegram</a></li><li><a class="sh" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-ippca%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LINE (opens in a new tab)">LINE</a></li></ul>
+    </details>
+    <input class="sh-url" type="text" readonly hidden value="https://www.biostatgen.org/post/explained-ippca/" aria-label="Link to this article">
+    <p class="share-status" role="status" aria-live="polite"></p>
+  </section>
+  
+  <section class="src"><h2>Sources</h2><ol><li>Intarapanich A, Shaw PJ, Assawamakin A, Wangkumhang P, Ngamphiw C, Chaichoompu K, Piriyapongsa J, Tongsima S. Iterative pruning PCA improves resolution of highly structured populations. BMC Bioinformatics 2009;10:382. doi:10.1186/1471-2105-10-382</li><li>Full text in PubMed Central, PMC2790469: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2790469/" rel="noopener">https://pmc.ncbi.nlm.nih.gov/articles/PMC2790469/</a></li><li>PubMed record, PMID 19930644: <a href="https://pubmed.ncbi.nlm.nih.gov/19930644/" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/19930644/</a></li></ol></section>
+  
+  <details class="cite"><summary>Cite this</summary><p>Chaichoompu, K. (2026). Finding hidden groups in DNA, one layer at a time. Biostatgen, 17 Feb 2026. https://www.biostatgen.org/post/explained-ippca/</p></details>
+  <aside class="bio" aria-label="About the author"><img src="../../img/portrait_small.jpeg" alt="" width="48" height="48" loading="lazy"><p><b>Kridsadakorn Chaichoompu</b> is a biostatistician and bioinformatician and the author of this site. <a href="../../about/">About the author &rarr;</a></p></aside>
+  
+  <section class="rel"><h2>Related</h2>
+    <a href="../../post/explained-rab32-parkinsons/"><span class="kicker" style="--c:var(--c-pop)">Population Genetics</span>Does a rare Parkinson&#39;s variant share one ancestor?</a><a href="../../post/explained-psb-1000-genomes/"><span class="kicker" style="--c:var(--c-pop)">Population Genetics</span>Hidden genetic subgroups, one split at a time</a><a href="../../post/explained-western-african/"><span class="kicker" style="--c:var(--c-pop)">Population Genetics</span>Do ethnic labels match genetics in Western Africa?</a>
+  </section>
+  
+  <nav class="pn" aria-label="Previous and next article">
+    <a href="../../post/explained-multicore-speedup/" rel="prev">&larr; Previous: Multicore speed-up: a 2007 recipe for programmers</a>
+    <a href="../../post/explained-thai-population/" rel="next">Next: What DNA says about the people of Thailand &rarr;</a>
+  </nav>
+</article>
+<script>
+(function(){
+var u=(document.querySelector('link[rel=canonical]')||{}).href||location.href.split(/[?#]/)[0],
+t=(document.querySelector('h1')||document).textContent,
+d=(document.querySelector('meta[name=description]')||{}).content||'',
+s=document.querySelector('.share-status'),i=document.querySelector('.sh-url'),
+n=document.querySelectorAll('.sh-native'),c=document.querySelector('.sh-copy'),m,k;
+function say(x){s.textContent=x;clearTimeout(m);m=setTimeout(function(){s.textContent=''},4000)}
+function fail(){i.hidden=false;i.focus();i.select();say('Could not copy. The address is selected, copy it manually.')}
+if(navigator.share){for(k=0;k<n.length;k++){n[k].hidden=false;n[k].addEventListener('click',function(){
+navigator.share({title:t,text:d,url:u}).catch(function(e){if(!e||e.name!=='AbortError')say('Sharing failed. Use the links instead.')})})}}
+if(c){c.hidden=false;c.addEventListener('click',function(){
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(function(){say('Link copied')},fail)}else{fail()}})}
+i.addEventListener('focus',function(){i.select()});
+})();
+</script>
+
+</main>
+
+<footer class="ft"><div class="in">
+  <div><h2>Biostatgen</h2><p>Biostatistics, bioinformatics and genomic AI. Written by Kridsadakorn Chaichoompu.</p></div>
+  <div><h2>Read</h2><ul><li><a href="../../">Home</a></li><li><a href="../../archive/">Archive</a></li></ul></div>
+  <div><h2>Research</h2><ul><li><a href="../../research/">Research &amp; software</a></li><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li></ul></div>
+  <div><h2>Site</h2><ul><li><a href="../../index.xml">RSS</a></li><li><a href="../../follow/">Follow</a></li><li><a href="../../privacy/">Privacy</a></li><li>&copy; 2026 Kridsadakorn Chaichoompu</li></ul></div>
+</div></footer>
+</body>
+</html>

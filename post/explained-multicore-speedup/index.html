@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multicore speed-up: a 2007 recipe for programmers | Biostatgen</title>
+<meta name="description" content="A plain explanation of a 2007 method note on making bioinformatics software use multicore processors, with no speed-up figures reported in the paper itself.">
+<link rel="canonical" href="https://www.biostatgen.org/post/explained-multicore-speedup/">
+
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="Biostatgen">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Multicore speed-up: a 2007 recipe for programmers | Biostatgen">
+<meta property="og:description" content="A plain explanation of a 2007 method note on making bioinformatics software use multicore processors, with no speed-up figures reported in the paper itself.">
+<meta property="og:url" content="https://www.biostatgen.org/post/explained-multicore-speedup/">
+<meta property="og:image" content="https://www.biostatgen.org/img/portrait_small.jpeg">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="alternate" type="application/rss+xml" title="Biostatgen" href="../../index.xml">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="article:published_time" content="2026-01-20">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Multicore speed-up: a 2007 recipe for programmers", "description": "A plain explanation of a 2007 method note on making bioinformatics software use multicore processors, with no speed-up figures reported in the paper itself.", "datePublished": "2026-01-20", "dateModified": "2026-01-20", "mainEntityOfPage": "https://www.biostatgen.org/post/explained-multicore-speedup/", "url": "https://www.biostatgen.org/post/explained-multicore-speedup/", "author": {"@type": "Person", "name": "Kridsadakorn Chaichoompu", "url": "https://www.biostatgen.org/about/"}, "publisher": {"@type": "Person", "name": "Kridsadakorn Chaichoompu"}, "keywords": "multicore, performance, multithreading, vectorization, bioinformatics software, C/C++", "image": "https://www.biostatgen.org/img/covers/explained-multicore-speedup.svg", "inLanguage": "en", "about": {"@type": "ScholarlyArticle", "name": "Speedup bioinformatics applications on multicore-based processor using vectorizing and multithreading strategies", "url": "https://doi.org/10.6026/97320630002182", "sameAs": "https://doi.org/10.6026/97320630002182", "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.6026/97320630002182"}, "datePublished": "2007", "isPartOf": {"@type": "Periodical", "name": "Bioinformation"}}, "citation": {"@type": "ScholarlyArticle", "name": "Speedup bioinformatics applications on multicore-based processor using vectorizing and multithreading strategies", "url": "https://doi.org/10.6026/97320630002182", "sameAs": "https://doi.org/10.6026/97320630002182", "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.6026/97320630002182"}, "datePublished": "2007", "isPartOf": {"@type": "Periodical", "name": "Bioinformation"}}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="in">
+    <a class="brand" href="../../" aria-label="Biostatgen home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+        <rect width="34" height="34" rx="8" fill="#0b1220"/>
+        <path d="M10 6c0 8 14 8 14 11s-14 3-14 11" stroke="#8ea4ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M24 6c0 8-14 8-14 11s14 3 14 11" stroke="#fbfcfd" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>
+        <circle cx="17" cy="17" r="2.6" fill="#8ea4ff"/>
+      </svg>
+      <span><b>Biostatgen</b><small>Biostatistics · Bioinformatics · Genomic AI</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="../../archive/" aria-current="page">Articles</a>
+      <a href="../../research/">Research</a>
+      <a href="../../about/">About</a>
+      <a class="subscribe" href="../../follow/">Follow</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="art cat-c-bioinformatics-tools">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol>
+    <li><a href="../../">Home</a></li>
+    <li><a href="../../category/bioinformatics-tools/">Bioinformatics Tools</a></li>
+    <li aria-current="page">Multicore speed-up: a 2007 recipe for programmers</li>
+  </ol></nav>
+  <span class="kicker">Bioinformatics Tools · Paper explainer</span>
+  <h1>Multicore speed-up: a 2007 recipe for programmers</h1>
+  <p class="dek">A plain explanation of a 2007 method note on making bioinformatics software use multicore processors, with no speed-up figures reported in the paper itself.</p>
+  <div class="by"><img src="../../img/portrait_small.jpeg" alt="" width="38" height="38" loading="lazy"><div><b><a href="../../about/">Kridsadakorn Chaichoompu</a></b><br>Published <time datetime="2026-01-20">20 Jan 2026</time> · 3 min read</div>
+    <button type="button" class="sh sh-native sh-compact" hidden>Share</button></div>
+
+  <section class="tldr" aria-labelledby="short-h"><h2 id="short-h">In short</h2>
+    <ul><li>A two-part recipe, multithreading plus vectorizing, for making existing bioinformatics programs use multicore processors.</li><li>The paper is a short method note. It argues the recipe can raise speed but reports no timings, so it should be read as a method, not a benchmark.</li></ul>
+  </section>
+  <figure class="fig" id="fig-1"><svg viewBox="0 0 600 400" role="img" aria-labelledby="f1t f1d" focusable="false"><title id="f1t">Figure 1</title><desc id="f1d">Two computer chips side by side. The left chip has one highlighted core and is labelled One core. An arrow leads to a larger chip with four highlighted cores, labelled Many cores.</desc>
+<rect class="f-bg" width="600" height="400"/>
+<path class="f-lnt" d="M82 136V150M82 310V324M36 182H50M210 182H224M114 136V150M114 310V324M36 214H50M210 214H224M146 136V150M146 310V324M36 246H50M210 246H224M178 136V150M178 310V324M36 278H50M210 278H224"/>
+<rect class="f-nd" x="50" y="150" width="160" height="160" rx="14"/>
+<rect class="f-ac" x="95" y="195" width="70" height="70" rx="10"/>
+<circle class="f-acf" cx="130" cy="230" r="9"/>
+<path class="f-lnt" d="M344.3 76V90M344.3 330V344M296 124.3H310M550 124.3H564M378.6 76V90M378.6 330V344M296 158.6H310M550 158.6H564M412.9 76V90M412.9 330V344M296 192.9H310M550 192.9H564M447.1 76V90M447.1 330V344M296 227.1H310M550 227.1H564M481.4 76V90M481.4 330V344M296 261.4H310M550 261.4H564M515.7 76V90M515.7 330V344M296 295.7H310M550 295.7H564"/>
+<rect class="f-nd" x="310" y="90" width="240" height="240" rx="16"/>
+<rect class="f-ac" x="335" y="115" width="90" height="90" rx="10"/>
+<circle class="f-acf" cx="380" cy="160" r="9"/>
+<rect class="f-ac" x="435" y="115" width="90" height="90" rx="10"/>
+<circle class="f-acf" cx="480" cy="160" r="9"/>
+<rect class="f-ac" x="335" y="215" width="90" height="90" rx="10"/>
+<circle class="f-acf" cx="380" cy="260" r="9"/>
+<rect class="f-ac" x="435" y="215" width="90" height="90" rx="10"/>
+<circle class="f-acf" cx="480" cy="260" r="9"/>
+<path class="f-lnt" d="M228 230L288 230M279.2 234.8L288 230L279.2 225.2"/>
+<text class="f-l" x="130" y="372" text-anchor="middle">One core</text>
+<text class="f-l" x="430" y="372" text-anchor="middle">Many cores</text>
+</svg><figcaption><b>Figure 1.</b> Rewriting a program so its steps can run on several processor cores at once (schematic; the paper reports no speedup figures). <span class="cr">Illustration: Biostatgen, based on <a href="https://doi.org/10.6026/97320630002182" rel="noopener">Speedup bioinformatics applications on multicore-based processor using vectorizing and multithreading strategies</a></span></figcaption></figure>
+  <section class="glance" aria-label="Paper at a glance">
+    <span>Bioinformation, 2007</span>
+    <span aria-hidden="true">&middot;</span><span>Free to read</span>
+    
+    <a class="btn" href="https://doi.org/10.6026/97320630002182" rel="noopener">Read the paper<span class="sr"> (opens the publisher site via DOI)</span> <span aria-hidden="true">&rarr;</span></a>
+  </section>
+
+  <div class="prose"><p>Much bioinformatics software is written in C and C++, two programming languages, and much of it was not built to use the parallel features of newer processors. In 2007 the question was practical. Could a simple set of programming and compiler steps make such programs run faster on an ordinary multicore PC, as an alternative to buying a computer cluster?</p>
+<p>A multicore processor is a single chip with two or more independent processing units, called cores. I am the first of the three authors of this short paper, a method note of three pages.</p>
+<h2>A recipe in two parts</h2>
+<p>The authors propose a framework with two strategies. They are meant to be used together.</p>
+<p>The first is multithreading: splitting a program into threads that run at the same time on different cores. The authors start by profiling the program, which means measuring where it spends its time. They used the Intel Thread Profiler for this. It shows which parts must run in sequence and which can be spread over several cores. The parallel parts are then rewritten with a standard thread library (pthread), and locks called mutexes stop two threads from changing the same data at once. Finally, the output is checked to confirm the program still gives the same answers.</p>
+<p>The second is vectorizing. Modern processors can apply one instruction to several numbers at once, a feature known as SIMD. To use it, the authors compile the program with the Intel C++ compiler, the tool that turns source code into a runnable program. They find the hot spots, meaning the functions where most of the time goes, with a second Intel tool called VTune. Then they hand-tune the loops, using techniques such as loop reversal, loop fission, type casting and fewer procedure calls. These rearrangements help the compiler see how to do the work in bulk.</p>
+<p>To verify the results, the outputs of the modified program were compared against the original with a file-comparison tool.</p>
+<h2>What the paper does and does not show</h2>
+<p>The case study is MT-ClustalW, the authors' earlier multithreaded version of the sequence-alignment program ClustalW. The authors also say they tested the idea on a program called STRUCTURE, but no results are shown.</p>
+<p>This is where a reader should be careful. The paper contains no datasets and no measured speed-ups. Its claims are qualitative: following the strategies lets an application gain higher speed on multicore hardware. It also states that two common compilers of the time, Visual C/C++ 6.0 and gcc, do not generate good SIMD code automatically, and that the Intel compiler optimises only simple loops by itself.</p>
+<p>The authors also suggest, without demonstrating it, that a multicore PC could suit some jobs better than a small cluster, because cores communicate faster than networked computers do.</p>
+<h2>Why it matters</h2>
+<p>The authors argue that many compute-heavy tools, such as sequence alignment and the analysis of population structure, were not multicore-aware, and that a general recipe helps developers get more from ordinary PCs without buying a cluster.</p>
+<p>A note of context, which is mine and not a finding of the paper: multicore chips are now standard in everyday computers, so the problem it addresses has become much more common. The paper is best read as an early, practical method note from my high-performance bioinformatics work, not as a performance study.</p>
+<h2>Where to read it</h2>
+<p>The paper appeared in Bioinformation in 2007 (volume 2, issue 5, pages 182-184). You can reach it through its <a href="https://doi.org/10.6026/97320630002182">DOI link</a> or the <a href="https://pubmed.ncbi.nlm.nih.gov/18305826/">PubMed record</a>. A free copy is on PubMed Central.</p></div>
+  
+  <section class="terms" aria-labelledby="terms-h"><h2 id="terms-h">Key terms</h2>
+    <dl><div><dt>Multicore processor</dt><dd>One CPU chip containing two or more independent processing units.</dd></div><div><dt>Multithreading</dt><dd>Splitting a program into pieces, called threads, that run at the same time on different cores.</dd></div><div><dt>Vectorizing (SIMD)</dt><dd>Making one instruction work on several numbers at once.</dd></div><div><dt>Compiler</dt><dd>The tool that turns source code into a runnable program.</dd></div><div><dt>Profiling</dt><dd>Measuring where a program spends its time, to find the slow spots.</dd></div><div><dt>Mutex</dt><dd>A lock that stops two threads from changing the same data at the same moment.</dd></div></dl>
+  </section>
+  
+  <p class="kw"><span>Keywords</span> multicore · performance · multithreading · vectorization · bioinformatics software · C/C++</p>
+  <section class="share" aria-labelledby="share-h">
+    <h2 id="share-h">Share this article</h2>
+    <ul class="share-list">
+      <li><button type="button" class="sh sh-native" hidden aria-label="Share this article using an app on your device">Share&hellip;</button></li>
+      <li><button type="button" class="sh sh-copy" hidden>Copy link</button></li>
+      <li><a class="sh" href="mailto:?subject=Multicore%20speed-up%3A%20a%202007%20recipe%20for%20programmers&amp;body=Multicore%20speed-up%3A%20a%202007%20recipe%20for%20programmers%0A%0Ahttps%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-multicore-speedup%2F" aria-label="Share by email">Email</a></li>
+      <li><a class="sh" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-multicore-speedup%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn (opens in a new tab)">LinkedIn</a></li><li><a class="sh" href="https://bsky.app/intent/compose?text=Multicore%20speed-up%3A%20a%202007%20recipe%20for%20programmers%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-multicore-speedup%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Bluesky (opens in a new tab)">Bluesky</a></li><li><a class="sh" href="https://wa.me/?text=Multicore%20speed-up%3A%20a%202007%20recipe%20for%20programmers%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-multicore-speedup%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp (opens in a new tab)">WhatsApp</a></li>
+    </ul>
+    <details class="share-more"><summary>More</summary>
+      <ul class="share-list"><li><a class="sh" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-multicore-speedup%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook (opens in a new tab)">Facebook</a></li><li><a class="sh" href="https://x.com/intent/post?text=Multicore%20speed-up%3A%20a%202007%20recipe%20for%20programmers&amp;url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-multicore-speedup%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on X (opens in a new tab)">X</a></li><li><a class="sh" href="https://www.reddit.com/submit?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-multicore-speedup%2F&amp;title=Multicore%20speed-up%3A%20a%202007%20recipe%20for%20programmers" target="_blank" rel="noopener noreferrer" aria-label="Share on Reddit (opens in a new tab)">Reddit</a></li><li><a class="sh" href="https://t.me/share/url?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-multicore-speedup%2F&amp;text=Multicore%20speed-up%3A%20a%202007%20recipe%20for%20programmers" target="_blank" rel="noopener noreferrer" aria-label="Share on Telegram (opens in a new tab)">Telegram</a></li><li><a class="sh" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-multicore-speedup%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LINE (opens in a new tab)">LINE</a></li></ul>
+    </details>
+    <input class="sh-url" type="text" readonly hidden value="https://www.biostatgen.org/post/explained-multicore-speedup/" aria-label="Link to this article">
+    <p class="share-status" role="status" aria-live="polite"></p>
+  </section>
+  
+  <section class="src"><h2>Sources</h2><ol><li>Chaichoompu K, Kittitornkun S, Tongsima S. Speedup bioinformatics applications on multicore-based processor using vectorizing and multithreading strategies. Bioinformation 2007;2(5):182-184. doi:10.6026/97320630002182</li><li>Full text in PubMed Central, PMC2241925: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2241925/" rel="noopener">https://pmc.ncbi.nlm.nih.gov/articles/PMC2241925/</a></li><li>PubMed record, PMID 18305826: <a href="https://pubmed.ncbi.nlm.nih.gov/18305826/" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/18305826/</a></li></ol></section>
+  
+  <details class="cite"><summary>Cite this</summary><p>Chaichoompu, K. (2026). Multicore speed-up: a 2007 recipe for programmers. Biostatgen, 20 Jan 2026. https://www.biostatgen.org/post/explained-multicore-speedup/</p></details>
+  <aside class="bio" aria-label="About the author"><img src="../../img/portrait_small.jpeg" alt="" width="48" height="48" loading="lazy"><p><b>Kridsadakorn Chaichoompu</b> is a biostatistician and bioinformatician and the author of this site. <a href="../../about/">About the author &rarr;</a></p></aside>
+  
+  <section class="rel"><h2>Related</h2>
+    <a href="../../post/explained-ipcaps/"><span class="kicker" style="--c:var(--c-tools)">Bioinformatics Tools</span>IPCAPS: a free R tool for hidden population groups</a><a href="../../post/explained-wasp/"><span class="kicker" style="--c:var(--c-tools)">Bioinformatics Tools</span>A web tool for designing a simple DNA variant test</a><a href="../../post/explained-mt-clustalw-intel/"><span class="kicker" style="--c:var(--c-tools)">Bioinformatics Tools</span>Speeding up ClustalW on Intel multicore chips</a>
+  </section>
+  
+  <nav class="pn" aria-label="Previous and next article">
+    <a href="../../post/explained-wasp/" rel="prev">&larr; Previous: A web tool for designing a simple DNA variant test</a>
+    <a href="../../post/explained-ippca/" rel="next">Next: Finding hidden groups in DNA, one layer at a time &rarr;</a>
+  </nav>
+</article>
+<script>
+(function(){
+var u=(document.querySelector('link[rel=canonical]')||{}).href||location.href.split(/[?#]/)[0],
+t=(document.querySelector('h1')||document).textContent,
+d=(document.querySelector('meta[name=description]')||{}).content||'',
+s=document.querySelector('.share-status'),i=document.querySelector('.sh-url'),
+n=document.querySelectorAll('.sh-native'),c=document.querySelector('.sh-copy'),m,k;
+function say(x){s.textContent=x;clearTimeout(m);m=setTimeout(function(){s.textContent=''},4000)}
+function fail(){i.hidden=false;i.focus();i.select();say('Could not copy. The address is selected, copy it manually.')}
+if(navigator.share){for(k=0;k<n.length;k++){n[k].hidden=false;n[k].addEventListener('click',function(){
+navigator.share({title:t,text:d,url:u}).catch(function(e){if(!e||e.name!=='AbortError')say('Sharing failed. Use the links instead.')})})}}
+if(c){c.hidden=false;c.addEventListener('click',function(){
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(function(){say('Link copied')},fail)}else{fail()}})}
+i.addEventListener('focus',function(){i.select()});
+})();
+</script>
+
+</main>
+
+<footer class="ft"><div class="in">
+  <div><h2>Biostatgen</h2><p>Biostatistics, bioinformatics and genomic AI. Written by Kridsadakorn Chaichoompu.</p></div>
+  <div><h2>Read</h2><ul><li><a href="../../">Home</a></li><li><a href="../../archive/">Archive</a></li></ul></div>
+  <div><h2>Research</h2><ul><li><a href="../../research/">Research &amp; software</a></li><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li></ul></div>
+  <div><h2>Site</h2><ul><li><a href="../../index.xml">RSS</a></li><li><a href="../../follow/">Follow</a></li><li><a href="../../privacy/">Privacy</a></li><li>&copy; 2026 Kridsadakorn Chaichoompu</li></ul></div>
+</div></footer>
+</body>
+</html>

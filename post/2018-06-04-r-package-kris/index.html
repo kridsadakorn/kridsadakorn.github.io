@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R Package KRIS | Biostatgen</title>
+<meta name="description" content="KRIS is an R package of everyday helpers for genetic data analysis: principal components, Fst, PLINK files, 3D scatter plots and quick outlier detection.">
+<link rel="canonical" href="https://www.biostatgen.org/post/2018-06-04-r-package-kris/">
+
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="Biostatgen">
+<meta property="og:type" content="article">
+<meta property="og:title" content="R Package KRIS | Biostatgen">
+<meta property="og:description" content="KRIS is an R package of everyday helpers for genetic data analysis: principal components, Fst, PLINK files, 3D scatter plots and quick outlier detection.">
+<meta property="og:url" content="https://www.biostatgen.org/post/2018-06-04-r-package-kris/">
+<meta property="og:image" content="https://www.biostatgen.org/img/portrait_small.jpeg">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="alternate" type="application/rss+xml" title="Biostatgen" href="../../index.xml">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="article:published_time" content="2018-06-04">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "R Package KRIS", "description": "KRIS is an R package of everyday helpers for genetic data analysis: principal components, Fst, PLINK files, 3D scatter plots and quick outlier detection.", "datePublished": "2018-06-04", "dateModified": "2018-06-04", "mainEntityOfPage": "https://www.biostatgen.org/post/2018-06-04-r-package-kris/", "url": "https://www.biostatgen.org/post/2018-06-04-r-package-kris/", "author": {"@type": "Person", "name": "Kridsadakorn Chaichoompu", "url": "https://www.biostatgen.org/about/"}, "publisher": {"@type": "Person", "name": "Kridsadakorn Chaichoompu"}, "keywords": "KRIS, IPCAPS", "image": "https://www.biostatgen.org/img/covers/2018-06-04-r-package-kris.svg", "inLanguage": "en"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="in">
+    <a class="brand" href="../../" aria-label="Biostatgen home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+        <rect width="34" height="34" rx="8" fill="#0b1220"/>
+        <path d="M10 6c0 8 14 8 14 11s-14 3-14 11" stroke="#8ea4ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M24 6c0 8-14 8-14 11s14 3 14 11" stroke="#fbfcfd" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>
+        <circle cx="17" cy="17" r="2.6" fill="#8ea4ff"/>
+      </svg>
+      <span><b>Biostatgen</b><small>Biostatistics · Bioinformatics · Genomic AI</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="../../archive/" aria-current="page">Articles</a>
+      <a href="../../research/">Research</a>
+      <a href="../../about/">About</a>
+      <a class="subscribe" href="../../follow/">Follow</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="art cat-c-bioinformatics-tools">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol>
+    <li><a href="../../">Home</a></li>
+    <li><a href="../../category/bioinformatics-tools/">Bioinformatics Tools</a></li>
+    <li aria-current="page">R Package KRIS</li>
+  </ol></nav>
+  <span class="kicker">Bioinformatics Tools · News</span>
+  <h1>R Package KRIS</h1>
+  <p class="dek">KRIS is an R package of everyday helpers for genetic data analysis: principal components, Fst, PLINK files, 3D scatter plots and quick outlier detection.</p>
+  <div class="by"><img src="../../img/portrait_small.jpeg" alt="" width="38" height="38" loading="lazy"><div><b><a href="../../about/">Kridsadakorn Chaichoompu</a></b><br>Published <time datetime="2018-06-04">4 Jun 2018</time> · 1 min read</div>
+    <button type="button" class="sh sh-native sh-compact" hidden>Share</button></div>
+
+  <figure class="fig" id="fig-1"><svg viewBox="0 0 600 400" role="img" aria-labelledby="f1t f1d" focusable="false"><title id="f1t">Figure 1</title><desc id="f1d">An open toolbox with three tools standing in it, labelled on the front: PCA, drawn as a scatter of dots with an axis line; Fst, drawn as two overlapping circles; and PLINK, drawn as a stack of three file sheets. The heading reads KRIS.</desc>
+<rect class="f-bg" width="600" height="400"/>
+<text class="f-h" x="30" y="44" text-anchor="start">KRIS</text>
+<rect class="f-nd" x="68" y="70" width="124" height="176" rx="12"/>
+<rect class="f-nd" x="238" y="70" width="124" height="176" rx="12"/>
+<rect class="f-nd" x="408" y="70" width="124" height="176" rx="12"/>
+<path class="f-lnt" d="M96 200L166 110"/>
+<circle class="f-acf" cx="100" cy="130" r="8"/>
+<circle class="f-acf" cx="122" cy="150" r="8"/>
+<circle class="f-acf" cx="146" cy="126" r="8"/>
+<circle class="f-hol" cx="112" cy="176" r="8"/>
+<circle class="f-hol" cx="142" cy="184" r="8"/>
+<circle class="f-hol" cx="160" cy="160" r="8"/>
+<circle class="f-hol" cx="280" cy="150" r="34"/>
+<circle class="f-ac" cx="320" cy="150" r="34"/>
+<path class="f-ln" d="M262 214H338"/>
+<rect class="f-hol" x="440" y="130" width="56" height="74" rx="6"/>
+<rect class="f-hol" x="454" y="116" width="56" height="74" rx="6"/>
+<rect class="f-ac" x="468" y="102" width="56" height="74" rx="6"/>
+<path class="f-ln" d="M478 128h36M478 144h36M478 160h22"/>
+<rect class="f-gr2" x="24" y="232" width="552" height="22" rx="8"/>
+<rect class="f-nd" x="40" y="254" width="520" height="120" rx="12"/>
+<text class="f-l" x="130" y="328" text-anchor="middle">PCA</text>
+<text class="f-l" x="300" y="328" text-anchor="middle">Fst</text>
+<text class="f-l" x="470" y="328" text-anchor="middle">PLINK</text>
+</svg><figcaption><b>Figure 1.</b> KRIS bundles several tools for genetic data, including principal components, the Fst distance between populations and reading PLINK files (schematic). <span class="cr">Illustration: Biostatgen</span></figcaption></figure>
+
+  <div class="prose"><p>KRIS (Keen and Reliable Interface Subroutines for Bioinformatic Analysis) is an R package of helper functions for bioinformatic analysis of genetic data.</p>
+<p>What it does:</p>
+<ul>
+<li>calculates linear principal components from numeric data or SNP datasets (SNPs are single-letter DNA differences between people)</li>
+<li>computes the fixation index (Fst) with the Hudson method, a measure of how genetically different two populations are</li>
+<li>reads and writes PLINK binary files, the common format for genotype data</li>
+<li>draws scatter plots in three views</li>
+<li>detects rough groups and outliers with unsupervised clustering</li>
+<li>multiplies large matrices faster, which helps with big datasets</li>
+</ul>
+<p>KRIS also does the groundwork for IPCAPS: the outlier and rough-cluster step in IPCAPS uses the KRIS function <code>rubikclust()</code>.</p>
+<p><strong>Get it:</strong> source code and installation on <a href="https://github.com/kridsadakorn/kris">GitHub</a> or from <a href="https://cran.r-project.org/package=KRIS">CRAN</a>. The reference manual is at <a href="https://www.biostatgen.org/kris/">biostatgen.org/kris</a>, <a href="https://rdrr.io/cran/KRIS/">rdrr.io</a> and <a href="https://www.rdocumentation.org/packages/KRIS">rdocumentation.org</a>.</p></div>
+  
+  
+  <section class="share" aria-labelledby="share-h">
+    <h2 id="share-h">Share this article</h2>
+    <ul class="share-list">
+      <li><button type="button" class="sh sh-native" hidden aria-label="Share this article using an app on your device">Share&hellip;</button></li>
+      <li><button type="button" class="sh sh-copy" hidden>Copy link</button></li>
+      <li><a class="sh" href="mailto:?subject=R%20Package%20KRIS&amp;body=R%20Package%20KRIS%0A%0Ahttps%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2018-06-04-r-package-kris%2F" aria-label="Share by email">Email</a></li>
+      <li><a class="sh" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2018-06-04-r-package-kris%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn (opens in a new tab)">LinkedIn</a></li><li><a class="sh" href="https://bsky.app/intent/compose?text=R%20Package%20KRIS%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2018-06-04-r-package-kris%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Bluesky (opens in a new tab)">Bluesky</a></li><li><a class="sh" href="https://wa.me/?text=R%20Package%20KRIS%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2018-06-04-r-package-kris%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp (opens in a new tab)">WhatsApp</a></li>
+    </ul>
+    <details class="share-more"><summary>More</summary>
+      <ul class="share-list"><li><a class="sh" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2018-06-04-r-package-kris%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook (opens in a new tab)">Facebook</a></li><li><a class="sh" href="https://x.com/intent/post?text=R%20Package%20KRIS&amp;url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2018-06-04-r-package-kris%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on X (opens in a new tab)">X</a></li><li><a class="sh" href="https://www.reddit.com/submit?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2018-06-04-r-package-kris%2F&amp;title=R%20Package%20KRIS" target="_blank" rel="noopener noreferrer" aria-label="Share on Reddit (opens in a new tab)">Reddit</a></li><li><a class="sh" href="https://t.me/share/url?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2018-06-04-r-package-kris%2F&amp;text=R%20Package%20KRIS" target="_blank" rel="noopener noreferrer" aria-label="Share on Telegram (opens in a new tab)">Telegram</a></li><li><a class="sh" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2018-06-04-r-package-kris%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LINE (opens in a new tab)">LINE</a></li></ul>
+    </details>
+    <input class="sh-url" type="text" readonly hidden value="https://www.biostatgen.org/post/2018-06-04-r-package-kris/" aria-label="Link to this article">
+    <p class="share-status" role="status" aria-live="polite"></p>
+  </section>
+  
+  <details class="cite"><summary>Cite this</summary><p>Chaichoompu, K. (2018). R Package KRIS. Biostatgen, 4 Jun 2018. https://www.biostatgen.org/post/2018-06-04-r-package-kris/</p></details>
+  <aside class="bio" aria-label="About the author"><img src="../../img/portrait_small.jpeg" alt="" width="48" height="48" loading="lazy"><p><b>Kridsadakorn Chaichoompu</b> is a biostatistician and bioinformatician and the author of this site. <a href="../../about/">About the author &rarr;</a></p></aside>
+  
+  <section class="rel"><h2>Related</h2>
+    <a href="../../post/explained-ipcaps/"><span class="kicker" style="--c:var(--c-tools)">Bioinformatics Tools</span>IPCAPS: a free R tool for hidden population groups</a><a href="../../post/explained-multicore-speedup/"><span class="kicker" style="--c:var(--c-tools)">Bioinformatics Tools</span>Multicore speed-up: a 2007 recipe for programmers</a><a href="../../post/explained-wasp/"><span class="kicker" style="--c:var(--c-tools)">Bioinformatics Tools</span>A web tool for designing a simple DNA variant test</a>
+  </section>
+  
+  <nav class="pn" aria-label="Previous and next article">
+    <a href="../../post/2013-12-18-sub-populations-of-thailand/" rel="prev">&larr; Previous: Sub-populations of Thailand</a>
+    <a href="../../post/2018-06-11-r-package-ipcaps/" rel="next">Next: R Package IPCAPS &rarr;</a>
+  </nav>
+</article>
+<script>
+(function(){
+var u=(document.querySelector('link[rel=canonical]')||{}).href||location.href.split(/[?#]/)[0],
+t=(document.querySelector('h1')||document).textContent,
+d=(document.querySelector('meta[name=description]')||{}).content||'',
+s=document.querySelector('.share-status'),i=document.querySelector('.sh-url'),
+n=document.querySelectorAll('.sh-native'),c=document.querySelector('.sh-copy'),m,k;
+function say(x){s.textContent=x;clearTimeout(m);m=setTimeout(function(){s.textContent=''},4000)}
+function fail(){i.hidden=false;i.focus();i.select();say('Could not copy. The address is selected, copy it manually.')}
+if(navigator.share){for(k=0;k<n.length;k++){n[k].hidden=false;n[k].addEventListener('click',function(){
+navigator.share({title:t,text:d,url:u}).catch(function(e){if(!e||e.name!=='AbortError')say('Sharing failed. Use the links instead.')})})}}
+if(c){c.hidden=false;c.addEventListener('click',function(){
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(function(){say('Link copied')},fail)}else{fail()}})}
+i.addEventListener('focus',function(){i.select()});
+})();
+</script>
+
+</main>
+
+<footer class="ft"><div class="in">
+  <div><h2>Biostatgen</h2><p>Biostatistics, bioinformatics and genomic AI. Written by Kridsadakorn Chaichoompu.</p></div>
+  <div><h2>Read</h2><ul><li><a href="../../">Home</a></li><li><a href="../../archive/">Archive</a></li></ul></div>
+  <div><h2>Research</h2><ul><li><a href="../../research/">Research &amp; software</a></li><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li></ul></div>
+  <div><h2>Site</h2><ul><li><a href="../../index.xml">RSS</a></li><li><a href="../../follow/">Follow</a></li><li><a href="../../privacy/">Privacy</a></li><li>&copy; 2026 Kridsadakorn Chaichoompu</li></ul></div>
+</div></footer>
+</body>
+</html>

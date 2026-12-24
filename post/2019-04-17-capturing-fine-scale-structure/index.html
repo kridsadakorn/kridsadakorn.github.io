@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capturing fine-scale structure | Biostatgen</title>
+<meta name="description" content="IPCAPS, a free R package for finding groups of genetically similar people, is now described in Source Code for Biology and Medicine.">
+<link rel="canonical" href="https://www.biostatgen.org/post/2019-04-17-capturing-fine-scale-structure/">
+
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="Biostatgen">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Capturing fine-scale structure | Biostatgen">
+<meta property="og:description" content="IPCAPS, a free R package for finding groups of genetically similar people, is now described in Source Code for Biology and Medicine.">
+<meta property="og:url" content="https://www.biostatgen.org/post/2019-04-17-capturing-fine-scale-structure/">
+<meta property="og:image" content="https://www.biostatgen.org/img/portrait_small.jpeg">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="alternate" type="application/rss+xml" title="Biostatgen" href="../../index.xml">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="article:published_time" content="2019-04-17">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Capturing fine-scale structure", "description": "IPCAPS, a free R package for finding groups of genetically similar people, is now described in Source Code for Biology and Medicine.", "datePublished": "2019-04-17", "dateModified": "2019-04-17", "mainEntityOfPage": "https://www.biostatgen.org/post/2019-04-17-capturing-fine-scale-structure/", "url": "https://www.biostatgen.org/post/2019-04-17-capturing-fine-scale-structure/", "author": {"@type": "Person", "name": "Kridsadakorn Chaichoompu", "url": "https://www.biostatgen.org/about/"}, "publisher": {"@type": "Person", "name": "Kridsadakorn Chaichoompu"}, "keywords": "IPCAPS", "image": "https://www.biostatgen.org/img/covers/2019-04-17-capturing-fine-scale-structure.svg", "inLanguage": "en"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="in">
+    <a class="brand" href="../../" aria-label="Biostatgen home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+        <rect width="34" height="34" rx="8" fill="#0b1220"/>
+        <path d="M10 6c0 8 14 8 14 11s-14 3-14 11" stroke="#8ea4ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M24 6c0 8-14 8-14 11s14 3 14 11" stroke="#fbfcfd" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>
+        <circle cx="17" cy="17" r="2.6" fill="#8ea4ff"/>
+      </svg>
+      <span><b>Biostatgen</b><small>Biostatistics · Bioinformatics · Genomic AI</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="../../archive/" aria-current="page">Articles</a>
+      <a href="../../research/">Research</a>
+      <a href="../../about/">About</a>
+      <a class="subscribe" href="../../follow/">Follow</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="art cat-c-population-genetics">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol>
+    <li><a href="../../">Home</a></li>
+    <li><a href="../../category/population-genetics/">Population Genetics</a></li>
+    <li aria-current="page">Capturing fine-scale structure</li>
+  </ol></nav>
+  <span class="kicker">Population Genetics · News</span>
+  <h1>Capturing fine-scale structure</h1>
+  <p class="dek">IPCAPS, a free R package for finding groups of genetically similar people, is now described in Source Code for Biology and Medicine.</p>
+  <div class="by"><img src="../../img/portrait_small.jpeg" alt="" width="38" height="38" loading="lazy"><div><b><a href="../../about/">Kridsadakorn Chaichoompu</a></b><br>Published <time datetime="2019-04-17">17 Apr 2019</time> · 1 min read</div>
+    <button type="button" class="sh sh-native sh-compact" hidden>Share</button></div>
+
+  <figure class="fig" id="fig-1"><svg viewBox="0 0 600 400" role="img" aria-labelledby="f1t f1d" focusable="false"><title id="f1t">Figure 1</title><desc id="f1d">Schematic. On the left, a paper page under the heading New paper, 2019. On the right, a code line reading library(IPCAPS) above a small tree that splits one group into two and then into four. Label: Free R package.</desc>
+<rect class="f-bg" width="600" height="400"/>
+<text class="f-h" x="30" y="52">New paper, 2019</text>
+<path class="f-nd" d="M40 96H170L210 136V356H40Z"/>
+<path class="f-ln" d="M170 96V136H210"/>
+<path class="f-ln" d="M62 168H162"/>
+<path class="f-ln" d="M62 194H202"/>
+<path class="f-ln" d="M62 220H202"/>
+<path class="f-ln" d="M62 246H162"/>
+<path class="f-ln" d="M62 272H202"/>
+<path class="f-ln" d="M62 298H202"/>
+<path class="f-ln" d="M62 324H162"/>
+<rect class="f-soft" x="246" y="96" width="326" height="64" rx="12"/>
+<text class="f-ch" x="268" y="138">library(IPCAPS)</text>
+<path class="f-lnt" d="M409 196V226M409 226H329V256M409 226H489V256M329 256L289 296M329 256L369 296M489 256L449 296M489 256L529 296"/>
+<circle class="f-nd" cx="409" cy="192" r="16"/>
+<circle class="f-acf" cx="289" cy="306" r="16"/>
+<circle class="f-hol" cx="369" cy="306" r="16"/>
+<circle class="f-acf" cx="449" cy="306" r="16"/>
+<circle class="f-hol" cx="529" cy="306" r="16"/>
+<text class="f-l" x="409" y="370" text-anchor="middle">Free R package</text>
+</svg><figcaption><b>Figure 1.</b> IPCAPS splits samples into groups step by step (schematic). <span class="cr">Illustration: Biostatgen</span></figcaption></figure>
+
+  <div class="prose"><p>Our paper on IPCAPS came out in <em>Source Code for Biology and Medicine</em> in March 2019. IPCAPS is a free R package that finds groups of genetically similar people in ordinary SNP data, including groups that are closely related or live in a small area.</p>
+<p>The method builds on iterative pruning PCA. It summarises the genetic data with principal components, splits the samples into groups, and then repeats the analysis inside each group. At every round it sets aside outliers, people who do not fit any group well, so they do not distort the result. Splitting stops when a group gets too small, when two groups are too similar, or when the data show no clear split.</p>
+<p>The earlier version of this idea ran in MATLAB, was not freely available and was sensitive to outliers. IPCAPS fixes all three. In the paper's tests it assigned every non-outlying individual in a simulated dataset to the right group. In HapMap data it separated four populations, including the very similar Han Chinese and Japanese samples, with one person misclassified.</p>
+<p>Besides the group labels, the package draws PCA plots and a tree of the splits, and it can list the SNPs that best tell chosen groups apart. It reads PLINK files or plain text genotype files.</p>
+<p>For a longer plain-language walk through the method, see <a href="../explained-ipcaps/">the explainer of this paper</a>.</p>
+<p>Read the paper (free to read): Chaichoompu K, Abegaz F, Tongsima S, Shaw PJ, Sakuntabhai A, Pereira L, Van Steen K. IPCAPS: an R package for iterative pruning to capture population structure. <em>Source Code for Biology and Medicine</em> 2019;14:2. <a href="https://doi.org/10.1186/s13029-019-0072-6">doi:10.1186/s13029-019-0072-6</a></p></div>
+  
+  
+  <section class="share" aria-labelledby="share-h">
+    <h2 id="share-h">Share this article</h2>
+    <ul class="share-list">
+      <li><button type="button" class="sh sh-native" hidden aria-label="Share this article using an app on your device">Share&hellip;</button></li>
+      <li><button type="button" class="sh sh-copy" hidden>Copy link</button></li>
+      <li><a class="sh" href="mailto:?subject=Capturing%20fine-scale%20structure&amp;body=Capturing%20fine-scale%20structure%0A%0Ahttps%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2019-04-17-capturing-fine-scale-structure%2F" aria-label="Share by email">Email</a></li>
+      <li><a class="sh" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2019-04-17-capturing-fine-scale-structure%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn (opens in a new tab)">LinkedIn</a></li><li><a class="sh" href="https://bsky.app/intent/compose?text=Capturing%20fine-scale%20structure%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2019-04-17-capturing-fine-scale-structure%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Bluesky (opens in a new tab)">Bluesky</a></li><li><a class="sh" href="https://wa.me/?text=Capturing%20fine-scale%20structure%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2019-04-17-capturing-fine-scale-structure%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp (opens in a new tab)">WhatsApp</a></li>
+    </ul>
+    <details class="share-more"><summary>More</summary>
+      <ul class="share-list"><li><a class="sh" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2019-04-17-capturing-fine-scale-structure%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook (opens in a new tab)">Facebook</a></li><li><a class="sh" href="https://x.com/intent/post?text=Capturing%20fine-scale%20structure&amp;url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2019-04-17-capturing-fine-scale-structure%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on X (opens in a new tab)">X</a></li><li><a class="sh" href="https://www.reddit.com/submit?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2019-04-17-capturing-fine-scale-structure%2F&amp;title=Capturing%20fine-scale%20structure" target="_blank" rel="noopener noreferrer" aria-label="Share on Reddit (opens in a new tab)">Reddit</a></li><li><a class="sh" href="https://t.me/share/url?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2019-04-17-capturing-fine-scale-structure%2F&amp;text=Capturing%20fine-scale%20structure" target="_blank" rel="noopener noreferrer" aria-label="Share on Telegram (opens in a new tab)">Telegram</a></li><li><a class="sh" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2019-04-17-capturing-fine-scale-structure%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LINE (opens in a new tab)">LINE</a></li></ul>
+    </details>
+    <input class="sh-url" type="text" readonly hidden value="https://www.biostatgen.org/post/2019-04-17-capturing-fine-scale-structure/" aria-label="Link to this article">
+    <p class="share-status" role="status" aria-live="polite"></p>
+  </section>
+  
+  <details class="cite"><summary>Cite this</summary><p>Chaichoompu, K. (2019). Capturing fine-scale structure. Biostatgen, 17 Apr 2019. https://www.biostatgen.org/post/2019-04-17-capturing-fine-scale-structure/</p></details>
+  <aside class="bio" aria-label="About the author"><img src="../../img/portrait_small.jpeg" alt="" width="48" height="48" loading="lazy"><p><b>Kridsadakorn Chaichoompu</b> is a biostatistician and bioinformatician and the author of this site. <a href="../../about/">About the author &rarr;</a></p></aside>
+  
+  <section class="rel"><h2>Related</h2>
+    <a href="../../post/explained-rab32-parkinsons/"><span class="kicker" style="--c:var(--c-pop)">Population Genetics</span>Does a rare Parkinson&#39;s variant share one ancestor?</a><a href="../../post/explained-psb-1000-genomes/"><span class="kicker" style="--c:var(--c-pop)">Population Genetics</span>Hidden genetic subgroups, one split at a time</a><a href="../../post/explained-western-african/"><span class="kicker" style="--c:var(--c-pop)">Population Genetics</span>Do ethnic labels match genetics in Western Africa?</a>
+  </section>
+  
+  <nav class="pn" aria-label="Previous and next article">
+    <a href="../../post/2018-06-14-r-package-filest/" rel="prev">&larr; Previous: R package FILEST</a>
+    <a href="../../post/2020-08-15-western-african/" rel="next">Next: Western African inhabitants &rarr;</a>
+  </nav>
+</article>
+<script>
+(function(){
+var u=(document.querySelector('link[rel=canonical]')||{}).href||location.href.split(/[?#]/)[0],
+t=(document.querySelector('h1')||document).textContent,
+d=(document.querySelector('meta[name=description]')||{}).content||'',
+s=document.querySelector('.share-status'),i=document.querySelector('.sh-url'),
+n=document.querySelectorAll('.sh-native'),c=document.querySelector('.sh-copy'),m,k;
+function say(x){s.textContent=x;clearTimeout(m);m=setTimeout(function(){s.textContent=''},4000)}
+function fail(){i.hidden=false;i.focus();i.select();say('Could not copy. The address is selected, copy it manually.')}
+if(navigator.share){for(k=0;k<n.length;k++){n[k].hidden=false;n[k].addEventListener('click',function(){
+navigator.share({title:t,text:d,url:u}).catch(function(e){if(!e||e.name!=='AbortError')say('Sharing failed. Use the links instead.')})})}}
+if(c){c.hidden=false;c.addEventListener('click',function(){
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(function(){say('Link copied')},fail)}else{fail()}})}
+i.addEventListener('focus',function(){i.select()});
+})();
+</script>
+
+</main>
+
+<footer class="ft"><div class="in">
+  <div><h2>Biostatgen</h2><p>Biostatistics, bioinformatics and genomic AI. Written by Kridsadakorn Chaichoompu.</p></div>
+  <div><h2>Read</h2><ul><li><a href="../../">Home</a></li><li><a href="../../archive/">Archive</a></li></ul></div>
+  <div><h2>Research</h2><ul><li><a href="../../research/">Research &amp; software</a></li><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li></ul></div>
+  <div><h2>Site</h2><ul><li><a href="../../index.xml">RSS</a></li><li><a href="../../follow/">Follow</a></li><li><a href="../../privacy/">Privacy</a></li><li>&copy; 2026 Kridsadakorn Chaichoompu</li></ul></div>
+</div></footer>
+</body>
+</html>

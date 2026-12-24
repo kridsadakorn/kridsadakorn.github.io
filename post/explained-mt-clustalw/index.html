@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teaching ClustalW to share work across cores | Biostatgen</title>
+<meta name="description" content="A plain explanation of MT-ClustalW, a 2006 version of ClustalW that spreads one slow stage of sequence alignment across several processor cores of one PC.">
+<link rel="canonical" href="https://www.biostatgen.org/post/explained-mt-clustalw/">
+
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="Biostatgen">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Teaching ClustalW to share work across cores | Biostatgen">
+<meta property="og:description" content="A plain explanation of MT-ClustalW, a 2006 version of ClustalW that spreads one slow stage of sequence alignment across several processor cores of one PC.">
+<meta property="og:url" content="https://www.biostatgen.org/post/explained-mt-clustalw/">
+<meta property="og:image" content="https://www.biostatgen.org/img/portrait_small.jpeg">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="alternate" type="application/rss+xml" title="Biostatgen" href="../../index.xml">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="article:published_time" content="2025-10-21">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Teaching ClustalW to share work across cores", "description": "A plain explanation of MT-ClustalW, a 2006 version of ClustalW that spreads one slow stage of sequence alignment across several processor cores of one PC.", "datePublished": "2025-10-21", "dateModified": "2025-10-21", "mainEntityOfPage": "https://www.biostatgen.org/post/explained-mt-clustalw/", "url": "https://www.biostatgen.org/post/explained-mt-clustalw/", "author": {"@type": "Person", "name": "Kridsadakorn Chaichoompu", "url": "https://www.biostatgen.org/about/"}, "publisher": {"@type": "Person", "name": "Kridsadakorn Chaichoompu"}, "keywords": "ClustalW, multithreading, sequence alignment, parallel computing, multicore, bioinformatics software", "image": "https://www.biostatgen.org/img/covers/explained-mt-clustalw.svg", "inLanguage": "en", "about": {"@type": "ScholarlyArticle", "name": "MT-ClustalW: multithreading multiple sequence alignment", "url": "https://doi.org/10.1109/IPDPS.2006.1639537", "sameAs": "https://doi.org/10.1109/IPDPS.2006.1639537", "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1109/IPDPS.2006.1639537"}, "datePublished": "2006", "isPartOf": {"@type": "Periodical", "name": "Proceedings 20th IEEE International Parallel & Distributed Processing Symposium (IPDPS 2006)"}}, "citation": {"@type": "ScholarlyArticle", "name": "MT-ClustalW: multithreading multiple sequence alignment", "url": "https://doi.org/10.1109/IPDPS.2006.1639537", "sameAs": "https://doi.org/10.1109/IPDPS.2006.1639537", "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1109/IPDPS.2006.1639537"}, "datePublished": "2006", "isPartOf": {"@type": "Periodical", "name": "Proceedings 20th IEEE International Parallel & Distributed Processing Symposium (IPDPS 2006)"}}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="in">
+    <a class="brand" href="../../" aria-label="Biostatgen home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+        <rect width="34" height="34" rx="8" fill="#0b1220"/>
+        <path d="M10 6c0 8 14 8 14 11s-14 3-14 11" stroke="#8ea4ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M24 6c0 8-14 8-14 11s14 3 14 11" stroke="#fbfcfd" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>
+        <circle cx="17" cy="17" r="2.6" fill="#8ea4ff"/>
+      </svg>
+      <span><b>Biostatgen</b><small>Biostatistics · Bioinformatics · Genomic AI</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="../../archive/" aria-current="page">Articles</a>
+      <a href="../../research/">Research</a>
+      <a href="../../about/">About</a>
+      <a class="subscribe" href="../../follow/">Follow</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="art cat-c-bioinformatics-tools">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol>
+    <li><a href="../../">Home</a></li>
+    <li><a href="../../category/bioinformatics-tools/">Bioinformatics Tools</a></li>
+    <li aria-current="page">Teaching ClustalW to share work across cores</li>
+  </ol></nav>
+  <span class="kicker">Bioinformatics Tools · Paper explainer</span>
+  <h1>Teaching ClustalW to share work across cores</h1>
+  <p class="dek">A plain explanation of MT-ClustalW, a 2006 version of ClustalW that spreads one slow stage of sequence alignment across several processor cores of one PC.</p>
+  <div class="by"><img src="../../img/portrait_small.jpeg" alt="" width="38" height="38" loading="lazy"><div><b><a href="../../about/">Kridsadakorn Chaichoompu</a></b><br>Published <time datetime="2025-10-21">21 Oct 2025</time> · 3 min read</div>
+    <button type="button" class="sh sh-native sh-compact" hidden>Share</button></div>
+
+  <section class="tldr" aria-labelledby="short-h"><h2 id="short-h">In short</h2>
+    <ul><li>In an earlier multithreaded ClustalW, one stage still ran on a single core and became a bottleneck for large jobs. MT-ClustalW runs that stage in parallel too.</li><li>On the authors&#39; test machine it was faster than both ClustalW and the earlier multithreaded version, especially with many sequences.</li></ul>
+  </section>
+  <figure class="fig" id="fig-1"><svg viewBox="0 0 600 400" role="img" aria-labelledby="f1t f1d" focusable="false"><title id="f1t">Figure 1</title><desc id="f1d">On the left, a branching tree labelled Family tree, highlighted in the accent colour. On the right, six rows of small coloured blocks lined up in columns, labelled Lined-up sequences; some columns are shaded alike across all rows, and a few short dashes mark gaps.</desc>
+<rect class="f-bg" width="600" height="400"/>
+<rect class="f-pan" x="236" y="57" width="24" height="30" rx="4"/>
+<rect class="f-soft" x="264" y="57" width="24" height="30" rx="4"/>
+<rect class="f-acs" x="292" y="57" width="24" height="30" rx="4"/>
+<rect class="f-acs" x="320" y="57" width="24" height="30" rx="4"/>
+<rect class="f-pan" x="348" y="57" width="24" height="30" rx="4"/>
+<rect class="f-pan" x="376" y="57" width="24" height="30" rx="4"/>
+<rect class="f-soft" x="404" y="57" width="24" height="30" rx="4"/>
+<rect class="f-acs" x="432" y="57" width="24" height="30" rx="4"/>
+<rect class="f-soft" x="460" y="57" width="24" height="30" rx="4"/>
+<rect class="f-gr" x="488" y="57" width="24" height="30" rx="4"/>
+<rect class="f-acs" x="516" y="57" width="24" height="30" rx="4"/>
+<rect class="f-gr" x="544" y="57" width="24" height="30" rx="4"/>
+<rect class="f-soft" x="236" y="101" width="24" height="30" rx="4"/>
+<rect class="f-pan" x="264" y="101" width="24" height="30" rx="4"/>
+<rect class="f-acs" x="292" y="101" width="24" height="30" rx="4"/>
+<rect class="f-acs" x="320" y="101" width="24" height="30" rx="4"/>
+<rect class="f-soft" x="348" y="101" width="24" height="30" rx="4"/>
+<path class="f-ln" d="M378 116H398"/>
+<rect class="f-soft" x="404" y="101" width="24" height="30" rx="4"/>
+<rect class="f-acs" x="432" y="101" width="24" height="30" rx="4"/>
+<rect class="f-gr" x="460" y="101" width="24" height="30" rx="4"/>
+<rect class="f-gr" x="488" y="101" width="24" height="30" rx="4"/>
+<rect class="f-acs" x="516" y="101" width="24" height="30" rx="4"/>
+<rect class="f-pan" x="544" y="101" width="24" height="30" rx="4"/>
+<path class="f-ln" d="M238 160H258"/>
+<rect class="f-pan" x="264" y="145" width="24" height="30" rx="4"/>
+<rect class="f-acs" x="292" y="145" width="24" height="30" rx="4"/>
+<rect class="f-acs" x="320" y="145" width="24" height="30" rx="4"/>
+<rect class="f-gr" x="348" y="145" width="24" height="30" rx="4"/>
+<rect class="f-gr" x="376" y="145" width="24" height="30" rx="4"/>
+<rect class="f-soft" x="404" y="145" width="24" height="30" rx="4"/>
+<rect class="f-acs" x="432" y="145" width="24" height="30" rx="4"/>
+<rect class="f-soft" x="460" y="145" width="24" height="30" rx="4"/>
+<rect class="f-soft" x="488" y="145" width="24" height="30" rx="4"/>
+<rect class="f-acs" x="516" y="145" width="24" height="30" rx="4"/>
+<rect class="f-gr" x="544" y="145" width="24" height="30" rx="4"/>
+<rect class="f-soft" x="236" y="189" width="24" height="30" rx="4"/>
+<rect class="f-pan" x="264" y="189" width="24" height="30" rx="4"/>
+<rect class="f-acs" x="292" y="189" width="24" height="30" rx="4"/>
+<rect class="f-acs" x="320" y="189" width="24" height="30" rx="4"/>
+<rect class="f-pan" x="348" y="189" width="24" height="30" rx="4"/>
+<rect class="f-soft" x="376" y="189" width="24" height="30" rx="4"/>
+<rect class="f-soft" x="404" y="189" width="24" height="30" rx="4"/>
+<rect class="f-acs" x="432" y="189" width="24" height="30" rx="4"/>
+<rect class="f-soft" x="460" y="189" width="24" height="30" rx="4"/>
+<rect class="f-soft" x="488" y="189" width="24" height="30" rx="4"/>
+<rect class="f-acs" x="516" y="189" width="24" height="30" rx="4"/>
+<rect class="f-gr" x="544" y="189" width="24" height="30" rx="4"/>
+<rect class="f-soft" x="236" y="233" width="24" height="30" rx="4"/>
+<rect class="f-gr" x="264" y="233" width="24" height="30" rx="4"/>
+<rect class="f-acs" x="292" y="233" width="24" height="30" rx="4"/>
+<rect class="f-acs" x="320" y="233" width="24" height="30" rx="4"/>
+<rect class="f-soft" x="348" y="233" width="24" height="30" rx="4"/>
+<rect class="f-gr" x="376" y="233" width="24" height="30" rx="4"/>
+<path class="f-ln" d="M406 248H426"/>
+<path class="f-ln" d="M434 248H454"/>
+<rect class="f-gr" x="460" y="233" width="24" height="30" rx="4"/>
+<rect class="f-gr" x="488" y="233" width="24" height="30" rx="4"/>
+<rect class="f-acs" x="516" y="233" width="24" height="30" rx="4"/>
+<rect class="f-gr" x="544" y="233" width="24" height="30" rx="4"/>
+<rect class="f-gr" x="236" y="277" width="24" height="30" rx="4"/>
+<rect class="f-soft" x="264" y="277" width="24" height="30" rx="4"/>
+<rect class="f-acs" x="292" y="277" width="24" height="30" rx="4"/>
+<rect class="f-acs" x="320" y="277" width="24" height="30" rx="4"/>
+<rect class="f-gr" x="348" y="277" width="24" height="30" rx="4"/>
+<rect class="f-pan" x="376" y="277" width="24" height="30" rx="4"/>
+<rect class="f-pan" x="404" y="277" width="24" height="30" rx="4"/>
+<rect class="f-acs" x="432" y="277" width="24" height="30" rx="4"/>
+<rect class="f-pan" x="460" y="277" width="24" height="30" rx="4"/>
+<rect class="f-soft" x="488" y="277" width="24" height="30" rx="4"/>
+<rect class="f-acs" x="516" y="277" width="24" height="30" rx="4"/>
+<rect class="f-gr" x="544" y="277" width="24" height="30" rx="4"/>
+<path class="f-ln" d="M200 72H230"/>
+<path class="f-ln" d="M200 116H230"/>
+<path class="f-ln" d="M200 160H230"/>
+<path class="f-ln" d="M200 204H230"/>
+<path class="f-ln" d="M200 248H230"/>
+<path class="f-ln" d="M200 292H230"/>
+<path class="f-acl" d="M200 72H150V116H200M150 94.0H120M200 160H160V204H200M160 182.0H120M200 248H140V292H200M140 270.0H80M120 94.0V182.0M120 138.0H80M80 138.0V270.0M80 204.0H40"/>
+<text class="f-l" x="120" y="352" text-anchor="middle">Family tree</text>
+<text class="f-l" x="404" y="352" text-anchor="middle">Lined-up sequences</text>
+</svg><figcaption><b>Figure 1.</b> A tree of how related the sequences are decides the order in which they are lined up; the paper makes every stage use several threads (schematic). <span class="cr">Illustration: Biostatgen, based on <a href="https://doi.org/10.1109/IPDPS.2006.1639537" rel="noopener">MT-ClustalW: multithreading multiple sequence alignment</a></span></figcaption></figure>
+  <section class="glance" aria-label="Paper at a glance">
+    <span>Proceedings 20th IEEE International Parallel &amp; Distributed Processing Symposium (IPDPS 2006), 2006</span>
+    <span aria-hidden="true">&middot;</span><span>Behind a paywall</span>
+    <a class="btn" href="https://doi.org/10.1109/IPDPS.2006.1639537" rel="noopener">Read the paper<span class="sr"> (opens the publisher site via DOI)</span> <span aria-hidden="true">&rarr;</span></a>
+  </section>
+
+  <div class="prose"><p>ClustalW is the most widely used tool for aligning many protein or DNA sequences, which means lining them up to reveal the regions they share. It is also slow on large jobs. This paper asks whether all of its stages can run in parallel on an affordable multicore PC, a computer whose processor chip holds several independent processing units, called cores.</p>
+<p>I am the first of the three authors.</p>
+<h2>Finding the stage left behind</h2>
+<p>ClustalW works in three stages. It compares all pairs of sequences, builds a guide tree that records how similar the sequences are, and then aligns them step by step following that tree. An existing multithreaded version, ClustalW-SMP, split two of those stages across threads. A thread is one stream of instructions, and several can run at once on different cores.</p>
+<p>The authors profiled ClustalW-SMP, measuring where it spent its time with the Intel Thread Profiler. They found that the guide-tree stage, which uses a method called neighbour joining, was still running on a single core. Only the pair comparison and the step-by-step alignment were parallel.</p>
+<p>The numbers show why this matters. In ClustalW-SMP, neighbour joining took 1 second for 200 sequences but between 1,044 and 1,050 seconds for 800 sequences. A stage that is negligible on small jobs becomes a bottleneck, the slowest step that sets the overall speed, on big ones. For 800 sequences of 800 amino acids each, ClustalW took 8,539 seconds (about 2.4 hours). ClustalW-SMP took 7,500 seconds with 2 threads, 7,480 with 4 and 7,520 with 8, so adding threads changed almost nothing.</p>
+<h2>The change</h2>
+<p>MT-ClustalW parallelises the neighbour-joining stage by splitting its two inner loops across threads. The threads are created once and reused, to avoid paying the start-up cost repeatedly, and locks called mutexes keep threads from changing the same data at the same moment.</p>
+<p>The authors timed each stage and the whole run for ClustalW, ClustalW-SMP and MT-ClustalW. The test data were protein sequences from NCBI, in sets of 200 to 800 sequences with average lengths of 200 to 800 amino acids, run with 2, 4 or 8 threads. Timing used a 2.8 GHz Intel Pentium D, a dual-core chip, with 2 GB of memory under Windows XP.</p>
+<h2>What they found</h2>
+<p>MT-ClustalW cut the neighbour-joining time and was faster than ClustalW-SMP, most clearly with many sequences. I read these from the paper's charts and do not quote exact values here. Speedup was larger for shorter sequences, since with long sequences the other stages dominate. It rose when going from 2 to 4 threads and then fell beyond 4, which the authors attribute to limited machine resources.</p>
+<p>The authors summarise this as a considerable speedup over both sequential ClustalW and ClustalW-SMP. They argue that labs could get higher alignment throughput on an inexpensive dual-core workstation instead of a high-end multiprocessor or a PC cluster.</p>
+<p>The results come from one type of machine and one kind of data, protein sets from NCBI.</p>
+<p>As context, not as a finding of the paper: multicore processors are now standard in everyday computers, so the idea of rewriting a program to share its work across cores applies far more widely today.</p>
+<h2>Where to read it</h2>
+<p>The paper was presented at the 20th IEEE International Parallel &amp; Distributed Processing Symposium (IPDPS 2006) in Rhodes Island, Greece, and published by IEEE. It is not open access. You can reach it through its <a href="https://doi.org/10.1109/IPDPS.2006.1639537">DOI link</a>.</p></div>
+  
+  <section class="terms" aria-labelledby="terms-h"><h2 id="terms-h">Key terms</h2>
+    <dl><div><dt>Multiple sequence alignment</dt><dd>Lining up several sequences to reveal the regions they share.</dd></div><div><dt>Guide tree</dt><dd>A diagram of how similar the sequences are, which sets the order in which they are aligned.</dd></div><div><dt>Neighbour joining</dt><dd>A method for building a tree from the pairwise distances between sequences.</dd></div><div><dt>Thread</dt><dd>One stream of instructions. Many can run at once on different cores.</dd></div><div><dt>Speedup</dt><dd>How much faster a program runs compared with a baseline.</dd></div><div><dt>Bottleneck</dt><dd>The slowest step, which limits the overall speed.</dd></div></dl>
+  </section>
+  
+  <p class="kw"><span>Keywords</span> ClustalW · multithreading · sequence alignment · parallel computing · multicore · bioinformatics software</p>
+  <section class="share" aria-labelledby="share-h">
+    <h2 id="share-h">Share this article</h2>
+    <ul class="share-list">
+      <li><button type="button" class="sh sh-native" hidden aria-label="Share this article using an app on your device">Share&hellip;</button></li>
+      <li><button type="button" class="sh sh-copy" hidden>Copy link</button></li>
+      <li><a class="sh" href="mailto:?subject=Teaching%20ClustalW%20to%20share%20work%20across%20cores&amp;body=Teaching%20ClustalW%20to%20share%20work%20across%20cores%0A%0Ahttps%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-mt-clustalw%2F" aria-label="Share by email">Email</a></li>
+      <li><a class="sh" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-mt-clustalw%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn (opens in a new tab)">LinkedIn</a></li><li><a class="sh" href="https://bsky.app/intent/compose?text=Teaching%20ClustalW%20to%20share%20work%20across%20cores%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-mt-clustalw%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Bluesky (opens in a new tab)">Bluesky</a></li><li><a class="sh" href="https://wa.me/?text=Teaching%20ClustalW%20to%20share%20work%20across%20cores%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-mt-clustalw%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp (opens in a new tab)">WhatsApp</a></li>
+    </ul>
+    <details class="share-more"><summary>More</summary>
+      <ul class="share-list"><li><a class="sh" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-mt-clustalw%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook (opens in a new tab)">Facebook</a></li><li><a class="sh" href="https://x.com/intent/post?text=Teaching%20ClustalW%20to%20share%20work%20across%20cores&amp;url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-mt-clustalw%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on X (opens in a new tab)">X</a></li><li><a class="sh" href="https://www.reddit.com/submit?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-mt-clustalw%2F&amp;title=Teaching%20ClustalW%20to%20share%20work%20across%20cores" target="_blank" rel="noopener noreferrer" aria-label="Share on Reddit (opens in a new tab)">Reddit</a></li><li><a class="sh" href="https://t.me/share/url?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-mt-clustalw%2F&amp;text=Teaching%20ClustalW%20to%20share%20work%20across%20cores" target="_blank" rel="noopener noreferrer" aria-label="Share on Telegram (opens in a new tab)">Telegram</a></li><li><a class="sh" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-mt-clustalw%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LINE (opens in a new tab)">LINE</a></li></ul>
+    </details>
+    <input class="sh-url" type="text" readonly hidden value="https://www.biostatgen.org/post/explained-mt-clustalw/" aria-label="Link to this article">
+    <p class="share-status" role="status" aria-live="polite"></p>
+  </section>
+  
+  <section class="src"><h2>Sources</h2><ol><li>Chaichoompu K, Kittitornkun S, Tongsima S. MT-ClustalW: multithreading multiple sequence alignment. In: Proceedings 20th IEEE International Parallel &amp; Distributed Processing Symposium (IPDPS 2006), Rhodes Island, Greece, 25-29 April 2006, IEEE. doi:10.1109/IPDPS.2006.1639537</li><li>Conference copy of the paper: <a href="https://www.cecs.uci.edu/~papers/ipdps06/pdfs/062-HiCOMB-paper-1.pdf" rel="noopener">https://www.cecs.uci.edu/~papers/ipdps06/pdfs/062-HiCOMB-paper-1.pdf</a></li></ol></section>
+  
+  <details class="cite"><summary>Cite this</summary><p>Chaichoompu, K. (2025). Teaching ClustalW to share work across cores. Biostatgen, 21 Oct 2025. https://www.biostatgen.org/post/explained-mt-clustalw/</p></details>
+  <aside class="bio" aria-label="About the author"><img src="../../img/portrait_small.jpeg" alt="" width="48" height="48" loading="lazy"><p><b>Kridsadakorn Chaichoompu</b> is a biostatistician and bioinformatician and the author of this site. <a href="../../about/">About the author &rarr;</a></p></aside>
+  
+  <section class="rel"><h2>Related</h2>
+    <a href="../../post/explained-ipcaps/"><span class="kicker" style="--c:var(--c-tools)">Bioinformatics Tools</span>IPCAPS: a free R tool for hidden population groups</a><a href="../../post/explained-multicore-speedup/"><span class="kicker" style="--c:var(--c-tools)">Bioinformatics Tools</span>Multicore speed-up: a 2007 recipe for programmers</a><a href="../../post/explained-wasp/"><span class="kicker" style="--c:var(--c-tools)">Bioinformatics Tools</span>A web tool for designing a simple DNA variant test</a>
+  </section>
+  
+  <nav class="pn" aria-label="Previous and next article">
+    <a href="../../post/2020-11-30-python-package-episcanpy/" rel="prev">&larr; Previous: Python Package EpiScanpy</a>
+    <a href="../../post/explained-mt-clustalw-intel/" rel="next">Next: Speeding up ClustalW on Intel multicore chips &rarr;</a>
+  </nav>
+</article>
+<script>
+(function(){
+var u=(document.querySelector('link[rel=canonical]')||{}).href||location.href.split(/[?#]/)[0],
+t=(document.querySelector('h1')||document).textContent,
+d=(document.querySelector('meta[name=description]')||{}).content||'',
+s=document.querySelector('.share-status'),i=document.querySelector('.sh-url'),
+n=document.querySelectorAll('.sh-native'),c=document.querySelector('.sh-copy'),m,k;
+function say(x){s.textContent=x;clearTimeout(m);m=setTimeout(function(){s.textContent=''},4000)}
+function fail(){i.hidden=false;i.focus();i.select();say('Could not copy. The address is selected, copy it manually.')}
+if(navigator.share){for(k=0;k<n.length;k++){n[k].hidden=false;n[k].addEventListener('click',function(){
+navigator.share({title:t,text:d,url:u}).catch(function(e){if(!e||e.name!=='AbortError')say('Sharing failed. Use the links instead.')})})}}
+if(c){c.hidden=false;c.addEventListener('click',function(){
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(function(){say('Link copied')},fail)}else{fail()}})}
+i.addEventListener('focus',function(){i.select()});
+})();
+</script>
+
+</main>
+
+<footer class="ft"><div class="in">
+  <div><h2>Biostatgen</h2><p>Biostatistics, bioinformatics and genomic AI. Written by Kridsadakorn Chaichoompu.</p></div>
+  <div><h2>Read</h2><ul><li><a href="../../">Home</a></li><li><a href="../../archive/">Archive</a></li></ul></div>
+  <div><h2>Research</h2><ul><li><a href="../../research/">Research &amp; software</a></li><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li></ul></div>
+  <div><h2>Site</h2><ul><li><a href="../../index.xml">RSS</a></li><li><a href="../../follow/">Follow</a></li><li><a href="../../privacy/">Privacy</a></li><li>&copy; 2026 Kridsadakorn Chaichoompu</li></ul></div>
+</div></footer>
+</body>
+</html>

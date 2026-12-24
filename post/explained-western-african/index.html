@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Do ethnic labels match genetics in Western Africa? | Biostatgen</title>
+<meta name="description" content="A fast method found 12 genetic groups among 1,396 people labelled as 25 ethnic groups in Western Africa, including structure that standard PCA missed.">
+<link rel="canonical" href="https://www.biostatgen.org/post/explained-western-african/">
+
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="Biostatgen">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Do ethnic labels match genetics in Western Africa? | Biostatgen">
+<meta property="og:description" content="A fast method found 12 genetic groups among 1,396 people labelled as 25 ethnic groups in Western Africa, including structure that standard PCA missed.">
+<meta property="og:url" content="https://www.biostatgen.org/post/explained-western-african/">
+<meta property="og:image" content="https://www.biostatgen.org/img/portrait_small.jpeg">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="alternate" type="application/rss+xml" title="Biostatgen" href="../../index.xml">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="article:published_time" content="2026-07-21">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Do ethnic labels match genetics in Western Africa?", "description": "A fast method found 12 genetic groups among 1,396 people labelled as 25 ethnic groups in Western Africa, including structure that standard PCA missed.", "datePublished": "2026-07-21", "dateModified": "2026-07-21", "mainEntityOfPage": "https://www.biostatgen.org/post/explained-western-african/", "url": "https://www.biostatgen.org/post/explained-western-african/", "author": {"@type": "Person", "name": "Kridsadakorn Chaichoompu", "url": "https://www.biostatgen.org/about/"}, "publisher": {"@type": "Person", "name": "Kridsadakorn Chaichoompu"}, "keywords": "population genetics, West Africa, fine-scale structure, IPCAPS, ancestry, GWAS", "image": "https://www.biostatgen.org/img/covers/explained-western-african.svg", "inLanguage": "en", "about": {"@type": "ScholarlyArticle", "name": "A different view on fine-scale population structure in Western African populations", "url": "https://doi.org/10.1007/s00439-019-02069-7", "sameAs": "https://doi.org/10.1007/s00439-019-02069-7", "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1007/s00439-019-02069-7"}, "datePublished": "2020", "isPartOf": {"@type": "Periodical", "name": "Human Genetics"}}, "citation": {"@type": "ScholarlyArticle", "name": "A different view on fine-scale population structure in Western African populations", "url": "https://doi.org/10.1007/s00439-019-02069-7", "sameAs": "https://doi.org/10.1007/s00439-019-02069-7", "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1007/s00439-019-02069-7"}, "datePublished": "2020", "isPartOf": {"@type": "Periodical", "name": "Human Genetics"}}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="in">
+    <a class="brand" href="../../" aria-label="Biostatgen home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+        <rect width="34" height="34" rx="8" fill="#0b1220"/>
+        <path d="M10 6c0 8 14 8 14 11s-14 3-14 11" stroke="#8ea4ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M24 6c0 8-14 8-14 11s14 3 14 11" stroke="#fbfcfd" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>
+        <circle cx="17" cy="17" r="2.6" fill="#8ea4ff"/>
+      </svg>
+      <span><b>Biostatgen</b><small>Biostatistics · Bioinformatics · Genomic AI</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="../../archive/" aria-current="page">Articles</a>
+      <a href="../../research/">Research</a>
+      <a href="../../about/">About</a>
+      <a class="subscribe" href="../../follow/">Follow</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="art cat-c-population-genetics">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol>
+    <li><a href="../../">Home</a></li>
+    <li><a href="../../category/population-genetics/">Population Genetics</a></li>
+    <li aria-current="page">Do ethnic labels match genetics in Western Africa?</li>
+  </ol></nav>
+  <span class="kicker">Population Genetics · Paper explainer</span>
+  <h1>Do ethnic labels match genetics in Western Africa?</h1>
+  <p class="dek">A fast method found 12 genetic groups among 1,396 people labelled as 25 ethnic groups in Western Africa, including structure that standard PCA missed.</p>
+  <div class="by"><img src="../../img/portrait_small.jpeg" alt="" width="38" height="38" loading="lazy"><div><b><a href="../../about/">Kridsadakorn Chaichoompu</a></b><br>Published <time datetime="2026-07-21">21 Jul 2026</time> · 3 min read</div>
+    <button type="button" class="sh sh-native sh-compact" hidden>Share</button></div>
+
+  <section class="tldr" aria-labelledby="short-h"><h2 id="short-h">In short</h2>
+    <ul><li>In 1,396 people labelled as 25 ethnic groups, IPCAPS found 12 genetic groups, in under 2 hours on a single thread.</li><li>Labels such as country or ethnicity can hide genetic subgroups, which matters for studies that map genes to traits.</li></ul>
+  </section>
+  <figure class="fig" id="fig-1"><svg viewBox="0 0 600 400" role="img" aria-labelledby="f1t f1d" focusable="false"><title id="f1t">Figure 1</title><desc id="f1d">Schematic, not a map. On the left, under the label 25 labels, a wall of 25 grey tags in five rows. An arrow leads right to the label 12 groups: twelve round bubbles, drawn in four different fills.</desc>
+<rect class="f-bg" width="600" height="400"/>
+<text class="f-l" x="30" y="60" text-anchor="start">25 labels</text>
+<text class="f-l" x="570" y="60" text-anchor="end">12 groups</text>
+<rect class="f-nd" x="30" y="96" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M39 118h26"/>
+<rect class="f-nd" x="82" y="96" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M91 118h26"/>
+<rect class="f-nd" x="134" y="96" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M143 118h26"/>
+<rect class="f-nd" x="186" y="96" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M195 118h26"/>
+<rect class="f-nd" x="238" y="96" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M247 118h26"/>
+<rect class="f-nd" x="30" y="148" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M39 170h26"/>
+<rect class="f-nd" x="82" y="148" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M91 170h26"/>
+<rect class="f-nd" x="134" y="148" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M143 170h26"/>
+<rect class="f-nd" x="186" y="148" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M195 170h26"/>
+<rect class="f-nd" x="238" y="148" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M247 170h26"/>
+<rect class="f-nd" x="30" y="200" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M39 222h26"/>
+<rect class="f-nd" x="82" y="200" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M91 222h26"/>
+<rect class="f-nd" x="134" y="200" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M143 222h26"/>
+<rect class="f-nd" x="186" y="200" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M195 222h26"/>
+<rect class="f-nd" x="238" y="200" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M247 222h26"/>
+<rect class="f-nd" x="30" y="252" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M39 274h26"/>
+<rect class="f-nd" x="82" y="252" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M91 274h26"/>
+<rect class="f-nd" x="134" y="252" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M143 274h26"/>
+<rect class="f-nd" x="186" y="252" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M195 274h26"/>
+<rect class="f-nd" x="238" y="252" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M247 274h26"/>
+<rect class="f-nd" x="30" y="304" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M39 326h26"/>
+<rect class="f-nd" x="82" y="304" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M91 326h26"/>
+<rect class="f-nd" x="134" y="304" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M143 326h26"/>
+<rect class="f-nd" x="186" y="304" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M195 326h26"/>
+<rect class="f-nd" x="238" y="304" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M247 326h26"/>
+<path class="f-lnt" d="M296 222H332M322 212l10 10-10 10"/>
+<circle class="f-ac" cx="372" cy="164" r="25"/>
+<circle class="f-nd" cx="430" cy="164" r="25"/>
+<circle class="f-acf" cx="488" cy="164" r="25"/>
+<circle class="f-hol" cx="546" cy="164" r="25"/>
+<circle class="f-acf" cx="386" cy="222" r="25"/>
+<circle class="f-hol" cx="444" cy="222" r="25"/>
+<circle class="f-ac" cx="502" cy="222" r="25"/>
+<circle class="f-nd" cx="560" cy="222" r="25"/>
+<circle class="f-ac" cx="372" cy="280" r="25"/>
+<circle class="f-nd" cx="430" cy="280" r="25"/>
+<circle class="f-acf" cx="488" cy="280" r="25"/>
+<circle class="f-hol" cx="546" cy="280" r="25"/>
+</svg><figcaption><b>Figure 1.</b> The method regrouped 25 ethnic labels into 12 genetic groups (schematic tags and bubbles, not a map and not real data). <span class="cr">Illustration: Biostatgen, based on <a href="https://doi.org/10.1007/s00439-019-02069-7" rel="noopener">A different view on fine-scale population structure in Western African populations</a></span></figcaption></figure>
+  <section class="glance" aria-label="Paper at a glance">
+    <span>Human Genetics, 2020</span>
+    <span aria-hidden="true">&middot;</span><span>Free to read</span>
+    
+    <a class="btn" href="https://doi.org/10.1007/s00439-019-02069-7" rel="noopener">Read the paper<span class="sr"> (opens the publisher site via DOI)</span> <span aria-hidden="true">&rarr;</span></a>
+  </section>
+
+  <div class="prose"><p>Africa holds the greatest human genetic diversity. Telling apart closely related groups within it is hard, and with standard methods it is also slow. This study asked whether a fast method could find fine-scale structure in Western African samples, and what the answer means for gene-mapping studies.</p>
+<p>Population structure means genetic differences between subgroups within a larger population. Fine-scale structure means very small differences between neighbouring or related groups.</p>
+<h2>The people and the method</h2>
+<p>The team pooled 1,396 individuals from 25 ethnic groups. The data came from three sources: the 1000 Genomes Project, a 2015 study by Triska and colleagues, and a 2016 study by Busby and colleagues. The samples cover Burkina Faso, Cameroon, Gambia, Ghana, Mali, Nigeria and Sierra Leone. They also include two African American descendant groups: one from Barbados (ACB) and one from the Southwest USA (ASW). After quality control, 138,111 SNPs remained, and no individuals were removed. A SNP, pronounced "snip", is a single position in DNA where people commonly differ by one letter.</p>
+<p>The method is IPCAPS. It uses principal component analysis (PCA), a way of summarising many SNPs into a few axes of difference. It splits the samples into groups step by step, and sets aside outliers, people who do not fit any group well. It does not need haplotypes, the sets of neighbouring DNA variants inherited together, which methods based on them need and which are slow to work out.</p>
+<p>For comparison, the team also ran two established methods. ADMIXTURE estimates ancestry proportions from a chosen number of ancestral groups. fineSTRUCTURE is based on haplotypes.</p>
+<h2>What the groups looked like</h2>
+<p>Ordinary PCA on all the samples clearly separated only one group, the Fula I from Gambia. IPCAPS found 12 groups instead of the 25 ethnic labels. A further 22 individuals, in 9 tiny groups of fewer than 5 people, were treated as outliers.</p>
+<p>It found fine-scale structure within Cameroon, Gambia, Mali, Southwest USA and Barbados. Within a country, though, most self-identified ethnic groups could not be separated. The authors attribute this to extensive gene flow, the movement of genes between groups through mixing, which blurs differences.</p>
+<p>fineSTRUCTURE gave 29 groups. Of 1,374 individuals placed in the same IPCAPS group, 43 (3%) were not in the same fineSTRUCTURE group.</p>
+<p>The difference in time was large. IPCAPS took under 2 hours on a single thread. The haplotype-based pipeline took about 30 hours on a computer cluster.</p>
+<p>The team also looked for the SNPs that best tell the groups apart, and checked which traits found in genome-wide association studies (GWAS) these SNPs relate to. A GWAS scans the genomes of many people to find variants linked to a trait. In three of the comparisons between groups, the distinguishing SNPs were enriched for traits such as obesity-related traits and body mass index. The authors say this suggests functional relevance. It is a statistical association, not proof.</p>
+<h2>Why it matters, and what to keep in mind</h2>
+<p>The authors argue that labelling people by country or ethnicity can bias gene-mapping studies. Subgroups should be detected first and handled separately. IPCAPS offers a way to do that without the heavy cost of haplotype methods. The abstract describes the aim as raising awareness for fine-scale structure resolution, and says the findings helped to explain evolutionary processes.</p>
+<p>The paper is open about its limits. Results depend on the chosen threshold. IPCAPS was not validated on real disease subtyping, and its advantage comes from simulations. The data come from mixed sources and different genotyping chips, and missing genotypes were filled in with a single imputation. Groups under 5 individuals were excluded.</p>
+<p>The study was published in Human Genetics, online on 19 October 2019 and in the January 2020 issue (volume 139, issue 1). It is free to read. Kridsadakorn Chaichoompu is the first author.</p></div>
+  
+  <section class="terms" aria-labelledby="terms-h"><h2 id="terms-h">Key terms</h2>
+    <dl><div><dt>Population structure</dt><dd>Genetic differences between subgroups within a larger population.</dd></div><div><dt>Fine-scale structure</dt><dd>Very small genetic differences between neighbouring or related groups.</dd></div><div><dt>Gene flow</dt><dd>Movement of genes between groups through mixing, which blurs differences.</dd></div><div><dt>Haplotype</dt><dd>A set of neighbouring DNA variants inherited together; methods based on them are powerful but slow.</dd></div><div><dt>GWAS</dt><dd>A genome-wide association study, which scans the genomes of many people to find DNA variants linked to a trait.</dd></div><div><dt>Outlier</dt><dd>A person who does not fit any group well.</dd></div></dl>
+  </section>
+  
+  <p class="kw"><span>Keywords</span> population genetics · West Africa · fine-scale structure · IPCAPS · ancestry · GWAS</p>
+  <section class="share" aria-labelledby="share-h">
+    <h2 id="share-h">Share this article</h2>
+    <ul class="share-list">
+      <li><button type="button" class="sh sh-native" hidden aria-label="Share this article using an app on your device">Share&hellip;</button></li>
+      <li><button type="button" class="sh sh-copy" hidden>Copy link</button></li>
+      <li><a class="sh" href="mailto:?subject=Do%20ethnic%20labels%20match%20genetics%20in%20Western%20Africa%3F&amp;body=Do%20ethnic%20labels%20match%20genetics%20in%20Western%20Africa%3F%0A%0Ahttps%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-western-african%2F" aria-label="Share by email">Email</a></li>
+      <li><a class="sh" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-western-african%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn (opens in a new tab)">LinkedIn</a></li><li><a class="sh" href="https://bsky.app/intent/compose?text=Do%20ethnic%20labels%20match%20genetics%20in%20Western%20Africa%3F%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-western-african%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Bluesky (opens in a new tab)">Bluesky</a></li><li><a class="sh" href="https://wa.me/?text=Do%20ethnic%20labels%20match%20genetics%20in%20Western%20Africa%3F%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-western-african%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp (opens in a new tab)">WhatsApp</a></li>
+    </ul>
+    <details class="share-more"><summary>More</summary>
+      <ul class="share-list"><li><a class="sh" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-western-african%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook (opens in a new tab)">Facebook</a></li><li><a class="sh" href="https://x.com/intent/post?text=Do%20ethnic%20labels%20match%20genetics%20in%20Western%20Africa%3F&amp;url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-western-african%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on X (opens in a new tab)">X</a></li><li><a class="sh" href="https://www.reddit.com/submit?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-western-african%2F&amp;title=Do%20ethnic%20labels%20match%20genetics%20in%20Western%20Africa%3F" target="_blank" rel="noopener noreferrer" aria-label="Share on Reddit (opens in a new tab)">Reddit</a></li><li><a class="sh" href="https://t.me/share/url?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-western-african%2F&amp;text=Do%20ethnic%20labels%20match%20genetics%20in%20Western%20Africa%3F" target="_blank" rel="noopener noreferrer" aria-label="Share on Telegram (opens in a new tab)">Telegram</a></li><li><a class="sh" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-western-african%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LINE (opens in a new tab)">LINE</a></li></ul>
+    </details>
+    <input class="sh-url" type="text" readonly hidden value="https://www.biostatgen.org/post/explained-western-african/" aria-label="Link to this article">
+    <p class="share-status" role="status" aria-live="polite"></p>
+  </section>
+  
+  <section class="src"><h2>Sources</h2><ol><li>Chaichoompu K, Abegaz F, Cavadas B, Fernandes V, Müller-Myhsok B, Pereira L, Van Steen K. A different view on fine-scale population structure in Western African populations. Human Genetics 2020;139(1):45-59. <a href="https://doi.org/10.1007/s00439-019-02069-7" rel="noopener">doi:10.1007/s00439-019-02069-7</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6942040/" rel="noopener">Full text on PubMed Central (PMC6942040)</a></li></ol></section>
+  
+  <details class="cite"><summary>Cite this</summary><p>Chaichoompu, K. (2026). Do ethnic labels match genetics in Western Africa?. Biostatgen, 21 Jul 2026. https://www.biostatgen.org/post/explained-western-african/</p></details>
+  <aside class="bio" aria-label="About the author"><img src="../../img/portrait_small.jpeg" alt="" width="48" height="48" loading="lazy"><p><b>Kridsadakorn Chaichoompu</b> is a biostatistician and bioinformatician and the author of this site. <a href="../../about/">About the author &rarr;</a></p></aside>
+  
+  <section class="rel"><h2>Related</h2>
+    <a href="../../post/explained-rab32-parkinsons/"><span class="kicker" style="--c:var(--c-pop)">Population Genetics</span>Does a rare Parkinson&#39;s variant share one ancestor?</a><a href="../../post/explained-psb-1000-genomes/"><span class="kicker" style="--c:var(--c-pop)">Population Genetics</span>Hidden genetic subgroups, one split at a time</a><a href="../../post/explained-thai-population/"><span class="kicker" style="--c:var(--c-pop)">Population Genetics</span>What DNA says about the people of Thailand</a>
+  </section>
+  
+  <nav class="pn" aria-label="Previous and next article">
+    <a href="../../post/explained-epistasis-structured/" rel="prev">&larr; Previous: Mixed ancestry can create false gene-gene links</a>
+    <a href="../../post/explained-episcanpy/" rel="next">Next: One toolkit for the epigenome in single cells &rarr;</a>
+  </nav>
+</article>
+<script>
+(function(){
+var u=(document.querySelector('link[rel=canonical]')||{}).href||location.href.split(/[?#]/)[0],
+t=(document.querySelector('h1')||document).textContent,
+d=(document.querySelector('meta[name=description]')||{}).content||'',
+s=document.querySelector('.share-status'),i=document.querySelector('.sh-url'),
+n=document.querySelectorAll('.sh-native'),c=document.querySelector('.sh-copy'),m,k;
+function say(x){s.textContent=x;clearTimeout(m);m=setTimeout(function(){s.textContent=''},4000)}
+function fail(){i.hidden=false;i.focus();i.select();say('Could not copy. The address is selected, copy it manually.')}
+if(navigator.share){for(k=0;k<n.length;k++){n[k].hidden=false;n[k].addEventListener('click',function(){
+navigator.share({title:t,text:d,url:u}).catch(function(e){if(!e||e.name!=='AbortError')say('Sharing failed. Use the links instead.')})})}}
+if(c){c.hidden=false;c.addEventListener('click',function(){
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(function(){say('Link copied')},fail)}else{fail()}})}
+i.addEventListener('focus',function(){i.select()});
+})();
+</script>
+
+</main>
+
+<footer class="ft"><div class="in">
+  <div><h2>Biostatgen</h2><p>Biostatistics, bioinformatics and genomic AI. Written by Kridsadakorn Chaichoompu.</p></div>
+  <div><h2>Read</h2><ul><li><a href="../../">Home</a></li><li><a href="../../archive/">Archive</a></li></ul></div>
+  <div><h2>Research</h2><ul><li><a href="../../research/">Research &amp; software</a></li><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li></ul></div>
+  <div><h2>Site</h2><ul><li><a href="../../index.xml">RSS</a></li><li><a href="../../follow/">Follow</a></li><li><a href="../../privacy/">Privacy</a></li><li>&copy; 2026 Kridsadakorn Chaichoompu</li></ul></div>
+</div></footer>
+</body>
+</html>

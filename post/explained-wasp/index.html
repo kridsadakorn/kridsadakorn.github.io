@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A web tool for designing a simple DNA variant test | Biostatgen</title>
+<meta name="description" content="A plain explanation of WASP, a 2007 web tool that designs allele-specific PCR primers for reading a person&#39;s version of a DNA variant from a gene name.">
+<link rel="canonical" href="https://www.biostatgen.org/post/explained-wasp/">
+
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="Biostatgen">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A web tool for designing a simple DNA variant test | Biostatgen">
+<meta property="og:description" content="A plain explanation of WASP, a 2007 web tool that designs allele-specific PCR primers for reading a person&#39;s version of a DNA variant from a gene name.">
+<meta property="og:url" content="https://www.biostatgen.org/post/explained-wasp/">
+<meta property="og:image" content="https://www.biostatgen.org/img/portrait_small.jpeg">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="alternate" type="application/rss+xml" title="Biostatgen" href="../../index.xml">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="article:published_time" content="2025-12-16">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "A web tool for designing a simple DNA variant test", "description": "A plain explanation of WASP, a 2007 web tool that designs allele-specific PCR primers for reading a person's version of a DNA variant from a gene name.", "datePublished": "2025-12-16", "dateModified": "2025-12-16", "mainEntityOfPage": "https://www.biostatgen.org/post/explained-wasp/", "url": "https://www.biostatgen.org/post/explained-wasp/", "author": {"@type": "Person", "name": "Kridsadakorn Chaichoompu", "url": "https://www.biostatgen.org/about/"}, "publisher": {"@type": "Person", "name": "Kridsadakorn Chaichoompu"}, "keywords": "PCR, primer design, SNP, genotyping, web tool, bioinformatics software", "image": "https://www.biostatgen.org/img/covers/explained-wasp.svg", "inLanguage": "en", "about": {"@type": "ScholarlyArticle", "name": "WASP: a Web-based Allele-Specific PCR assay designing tool for detecting SNPs and mutations", "url": "https://doi.org/10.1186/1471-2164-8-275", "sameAs": "https://doi.org/10.1186/1471-2164-8-275", "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1186/1471-2164-8-275"}, "datePublished": "2007", "isPartOf": {"@type": "Periodical", "name": "BMC Genomics"}}, "citation": {"@type": "ScholarlyArticle", "name": "WASP: a Web-based Allele-Specific PCR assay designing tool for detecting SNPs and mutations", "url": "https://doi.org/10.1186/1471-2164-8-275", "sameAs": "https://doi.org/10.1186/1471-2164-8-275", "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1186/1471-2164-8-275"}, "datePublished": "2007", "isPartOf": {"@type": "Periodical", "name": "BMC Genomics"}}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="in">
+    <a class="brand" href="../../" aria-label="Biostatgen home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+        <rect width="34" height="34" rx="8" fill="#0b1220"/>
+        <path d="M10 6c0 8 14 8 14 11s-14 3-14 11" stroke="#8ea4ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M24 6c0 8-14 8-14 11s14 3 14 11" stroke="#fbfcfd" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>
+        <circle cx="17" cy="17" r="2.6" fill="#8ea4ff"/>
+      </svg>
+      <span><b>Biostatgen</b><small>Biostatistics · Bioinformatics · Genomic AI</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="../../archive/" aria-current="page">Articles</a>
+      <a href="../../research/">Research</a>
+      <a href="../../about/">About</a>
+      <a class="subscribe" href="../../follow/">Follow</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="art cat-c-bioinformatics-tools">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol>
+    <li><a href="../../">Home</a></li>
+    <li><a href="../../category/bioinformatics-tools/">Bioinformatics Tools</a></li>
+    <li aria-current="page">A web tool for designing a simple DNA variant test</li>
+  </ol></nav>
+  <span class="kicker">Bioinformatics Tools · Paper explainer</span>
+  <h1>A web tool for designing a simple DNA variant test</h1>
+  <p class="dek">A plain explanation of WASP, a 2007 web tool that designs allele-specific PCR primers for reading a person&#39;s version of a DNA variant from a gene name.</p>
+  <div class="by"><img src="../../img/portrait_small.jpeg" alt="" width="38" height="38" loading="lazy"><div><b><a href="../../about/">Kridsadakorn Chaichoompu</a></b><br>Published <time datetime="2025-12-16">16 Dec 2025</time> · 3 min read</div>
+    <button type="button" class="sh sh-native sh-compact" hidden>Share</button></div>
+
+  <section class="tldr" aria-labelledby="short-h"><h2 id="short-h">In short</h2>
+    <ul><li>WASP looks up a DNA variant, designs the lab primers for an allele-specific PCR test and draws the result, all in one web tool.</li><li>The paper presents a design, not a benchmark: the claims that its primers are more effective than other tools are argued, not measured.</li></ul>
+  </section>
+  <figure class="fig" id="fig-1"><svg viewBox="0 0 600 400" role="img" aria-labelledby="f1t f1d" focusable="false"><title id="f1t">Figure 1</title><desc id="f1d">Top: a row of DNA letters with one unknown letter highlighted. Below it, two markers point at that letter: a grey one that ends in C and an accent-coloured one that ends in T. Bottom: a grey gel with three pairs of lanes, the left lane of each pair for the C marker and the right lane for the T marker. Under the first pair, None: only the C lane has a band. Under the second, One copy: both lanes have bands. Under the third, Two copies: only the T lane has a band.</desc>
+<rect class="f-bg" width="600" height="400"/>
+<rect class="f-nd" x="30" y="22" width="40" height="44" rx="8"/>
+<text class="f-ch" x="50" y="53" text-anchor="middle">A</text>
+<rect class="f-nd" x="80" y="22" width="40" height="44" rx="8"/>
+<text class="f-ch" x="100" y="53" text-anchor="middle">C</text>
+<rect class="f-nd" x="130" y="22" width="40" height="44" rx="8"/>
+<text class="f-ch" x="150" y="53" text-anchor="middle">T</text>
+<rect class="f-nd" x="180" y="22" width="40" height="44" rx="8"/>
+<text class="f-ch" x="200" y="53" text-anchor="middle">G</text>
+<rect class="f-nd" x="230" y="22" width="40" height="44" rx="8"/>
+<text class="f-ch" x="250" y="53" text-anchor="middle">A</text>
+<rect class="f-ac" x="280" y="22" width="40" height="44" rx="8"/>
+<text class="f-ch" x="300" y="53" text-anchor="middle">?</text>
+<rect class="f-nd" x="330" y="22" width="40" height="44" rx="8"/>
+<text class="f-ch" x="350" y="53" text-anchor="middle">C</text>
+<rect class="f-nd" x="380" y="22" width="40" height="44" rx="8"/>
+<text class="f-ch" x="400" y="53" text-anchor="middle">T</text>
+<rect class="f-nd" x="430" y="22" width="40" height="44" rx="8"/>
+<text class="f-ch" x="450" y="53" text-anchor="middle">C</text>
+<rect class="f-nd" x="480" y="22" width="40" height="44" rx="8"/>
+<text class="f-ch" x="500" y="53" text-anchor="middle">A</text>
+<rect class="f-nd" x="530" y="22" width="40" height="44" rx="8"/>
+<text class="f-ch" x="550" y="53" text-anchor="middle">G</text>
+<path class="f-lnt" d="M30 104H276M262 94l14 10-14 10"/>
+<rect class="f-nd" x="282" y="86" width="36" height="36" rx="6"/>
+<text class="f-ch" x="300" y="113" text-anchor="middle">C</text>
+<text class="f-l" x="340" y="113" text-anchor="start">Marker: C</text>
+<path class="f-aclt" d="M30 150H276M262 140l14 10-14 10"/>
+<rect class="f-ac" x="282" y="132" width="36" height="36" rx="6"/>
+<text class="f-ch" x="300" y="159" text-anchor="middle">T</text>
+<text class="f-l" x="340" y="159" text-anchor="start">Marker: T</text>
+<rect class="f-gr" x="30" y="190" width="540" height="164" rx="14"/>
+<rect class="f-hol" x="57" y="200" width="36" height="12" rx="4"/>
+<rect class="f-hol" x="117" y="200" width="36" height="12" rx="4"/>
+<rect class="f-hol" x="237" y="200" width="36" height="12" rx="4"/>
+<rect class="f-hol" x="297" y="200" width="36" height="12" rx="4"/>
+<rect class="f-hol" x="417" y="200" width="36" height="12" rx="4"/>
+<rect class="f-hol" x="477" y="200" width="36" height="12" rx="4"/>
+<rect class="f-gr2" x="57" y="278" width="36" height="12" rx="4"/>
+<rect class="f-gr2" x="237" y="278" width="36" height="12" rx="4"/>
+<rect class="f-acf" x="297" y="278" width="36" height="12" rx="4"/>
+<rect class="f-acf" x="477" y="278" width="36" height="12" rx="4"/>
+<text class="f-ch" x="75" y="340" text-anchor="middle">C</text>
+<text class="f-ch" x="135" y="340" text-anchor="middle">T</text>
+<text class="f-ch" x="255" y="340" text-anchor="middle">C</text>
+<text class="f-ch" x="315" y="340" text-anchor="middle">T</text>
+<text class="f-ch" x="435" y="340" text-anchor="middle">C</text>
+<text class="f-ch" x="495" y="340" text-anchor="middle">T</text>
+<text class="f-l" x="105" y="386" text-anchor="middle">None</text>
+<text class="f-l" x="285" y="386" text-anchor="middle">One copy</text>
+<text class="f-l" x="465" y="386" text-anchor="middle">Two copies</text>
+</svg><figcaption><b>Figure 1.</b> Each marker is built to match one DNA letter, so which gel lanes light up shows how many copies of the T version a person carries (schematic). <span class="cr">Illustration: Biostatgen, based on <a href="https://doi.org/10.1186/1471-2164-8-275" rel="noopener">WASP: a Web-based Allele-Specific PCR assay designing tool for detecting SNPs and mutations</a></span></figcaption></figure>
+  <section class="glance" aria-label="Paper at a glance">
+    <span>BMC Genomics, 2007</span>
+    <span aria-hidden="true">&middot;</span><span>Free to read</span>
+    
+    <a class="btn" href="https://doi.org/10.1186/1471-2164-8-275" rel="noopener">Read the paper<span class="sr"> (opens the publisher site via DOI)</span> <span aria-hidden="true">&rarr;</span></a>
+  </section>
+
+  <div class="prose"><p>People differ from one another at single positions in their DNA. A single-letter difference of this kind is called a SNP. Sometimes a lab needs to find out which version of a SNP a person carries, or whether they carry a mutation, a DNA change that may cause disease.</p>
+<p>Allele-specific PCR is a cheap way to do this. PCR copies a chosen stretch of DNA many times, and the allele-specific version is set up so that copying happens only if a short DNA piece called a primer matches one specific version of the variant. Designing those primers is fiddly, though.</p>
+<h2>The problem with designing primers</h2>
+<p>The paper describes the situation in 2007. Users had to look up the variant elsewhere before they could design anything. Existing tools gave weak specificity, which means primers that could bind in the wrong places, and poor visual output. The question the authors asked was whether one web tool could do the lookup, the design and the display together.</p>
+<p>I am the second of the seven authors. Together with another co-author, I contributed the interactive graphics of the tool, drawn in SVG, a web graphics format that stays sharp when zoomed.</p>
+<h2>What WASP does</h2>
+<p>WASP is a web application built on Ruby on Rails and MySQL, with a program called Primer3 doing the core primer design. It has four parts: input, parsing, assay analysis and graphic display.</p>
+<p>A user can search by gene name or by a SNP's rs number to pull the surrounding sequence from a built-in database of over 10 million SNPs, drawn from NCBI dbSNP, HapMap and JSNP. Or they can paste in their own sequence, which allows designs for new SNPs and mutations.</p>
+<p>The design adds a deliberate second mismatch near the tip of each allele-specific primer, at the second-to-last base of its 3' end. The wild-type and the variant primer both get it. A mismatch is a wrong letter put in on purpose, and here it makes the primer more selective. Each primer pair is then checked against the human genome with an in silico PCR step, a computer check of where the primers would bind, to confirm they match only one place.</p>
+<p>The tool draws the SNP positions on the gene and shows the top five designed primer sets as interactive graphics. Results can be exported as text. The paper's worked example uses SNPs in the human CYP2D6 gene, including a C-to-T change at position +2850.</p>
+<h2>How the test reads out</h2>
+<p>The assay uses two parallel tubes. One holds a primer for the usual version (the wild-type) plus a shared "common" primer. The other holds a primer for the mutant version plus the same common primer. Bands appearing in one tube or both show whether a person has two copies of the usual version, two copies of the variant, or one of each.</p>
+<h2>What the paper shows, and what it does not</h2>
+<p>This is not a data analysis. The paper reports no quantitative performance evaluation. What it shows is that WASP can design allele-specific primers for human SNPs and for mutations.</p>
+<p>The authors state that WASP designs more effective primers than three other tools, Tetra-primer, Primo SNP and Visual-OMP, because of the uniqueness check, the extra mismatch and the matching common primer. They present this as an argument, and the paper does not measure it.</p>
+<p>The authors say the tool removes the awkward step of collecting SNP information from public databases, improves how specific the primers are and gives clearer visuals for adjusting designs. They note that allele-specific PCR is used in population genetics, molecular genetics and pharmacogenomics. In 2007 the graphics needed the Firefox or Opera browser, or a plug-in for others.</p>
+<h2>Where to read it</h2>
+<p>The paper appeared in BMC Genomics in 2007 and is free to read. You can reach it through its <a href="https://doi.org/10.1186/1471-2164-8-275">DOI link</a> or the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1976135/">full text in PubMed Central</a>.</p></div>
+  
+  <section class="terms" aria-labelledby="terms-h"><h2 id="terms-h">Key terms</h2>
+    <dl><div><dt>SNP</dt><dd>A single-letter DNA difference between people.</dd></div><div><dt>PCR</dt><dd>A lab method that copies a chosen stretch of DNA many times.</dd></div><div><dt>Allele-specific PCR</dt><dd>PCR designed so that copying happens only if the primer matches one specific version of a variant.</dd></div><div><dt>Primer</dt><dd>A short piece of DNA that marks where copying starts.</dd></div><div><dt>Mismatch</dt><dd>A deliberately wrong letter placed in a primer to make it more selective.</dd></div><div><dt>In silico PCR</dt><dd>A computer check of where primers would bind in the genome.</dd></div></dl>
+  </section>
+  
+  <p class="kw"><span>Keywords</span> PCR · primer design · SNP · genotyping · web tool · bioinformatics software</p>
+  <section class="share" aria-labelledby="share-h">
+    <h2 id="share-h">Share this article</h2>
+    <ul class="share-list">
+      <li><button type="button" class="sh sh-native" hidden aria-label="Share this article using an app on your device">Share&hellip;</button></li>
+      <li><button type="button" class="sh sh-copy" hidden>Copy link</button></li>
+      <li><a class="sh" href="mailto:?subject=A%20web%20tool%20for%20designing%20a%20simple%20DNA%20variant%20test&amp;body=A%20web%20tool%20for%20designing%20a%20simple%20DNA%20variant%20test%0A%0Ahttps%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-wasp%2F" aria-label="Share by email">Email</a></li>
+      <li><a class="sh" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-wasp%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn (opens in a new tab)">LinkedIn</a></li><li><a class="sh" href="https://bsky.app/intent/compose?text=A%20web%20tool%20for%20designing%20a%20simple%20DNA%20variant%20test%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-wasp%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Bluesky (opens in a new tab)">Bluesky</a></li><li><a class="sh" href="https://wa.me/?text=A%20web%20tool%20for%20designing%20a%20simple%20DNA%20variant%20test%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-wasp%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp (opens in a new tab)">WhatsApp</a></li>
+    </ul>
+    <details class="share-more"><summary>More</summary>
+      <ul class="share-list"><li><a class="sh" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-wasp%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook (opens in a new tab)">Facebook</a></li><li><a class="sh" href="https://x.com/intent/post?text=A%20web%20tool%20for%20designing%20a%20simple%20DNA%20variant%20test&amp;url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-wasp%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on X (opens in a new tab)">X</a></li><li><a class="sh" href="https://www.reddit.com/submit?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-wasp%2F&amp;title=A%20web%20tool%20for%20designing%20a%20simple%20DNA%20variant%20test" target="_blank" rel="noopener noreferrer" aria-label="Share on Reddit (opens in a new tab)">Reddit</a></li><li><a class="sh" href="https://t.me/share/url?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-wasp%2F&amp;text=A%20web%20tool%20for%20designing%20a%20simple%20DNA%20variant%20test" target="_blank" rel="noopener noreferrer" aria-label="Share on Telegram (opens in a new tab)">Telegram</a></li><li><a class="sh" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-wasp%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LINE (opens in a new tab)">LINE</a></li></ul>
+    </details>
+    <input class="sh-url" type="text" readonly hidden value="https://www.biostatgen.org/post/explained-wasp/" aria-label="Link to this article">
+    <p class="share-status" role="status" aria-live="polite"></p>
+  </section>
+  
+  <section class="src"><h2>Sources</h2><ol><li>Wangkumhang P, Chaichoompu K, Ngamphiw C, Ruangrit U, Chanprasert J, Assawamakin A, Tongsima S. WASP: a Web-based Allele-Specific PCR assay designing tool for detecting SNPs and mutations. BMC Genomics 2007;8:275. doi:10.1186/1471-2164-8-275</li><li>Full text in PubMed Central, PMC1976135: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1976135/" rel="noopener">https://pmc.ncbi.nlm.nih.gov/articles/PMC1976135/</a></li><li>PubMed record, PMID 17697334: <a href="https://pubmed.ncbi.nlm.nih.gov/17697334/" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/17697334/</a></li></ol></section>
+  
+  <details class="cite"><summary>Cite this</summary><p>Chaichoompu, K. (2025). A web tool for designing a simple DNA variant test. Biostatgen, 16 Dec 2025. https://www.biostatgen.org/post/explained-wasp/</p></details>
+  <aside class="bio" aria-label="About the author"><img src="../../img/portrait_small.jpeg" alt="" width="48" height="48" loading="lazy"><p><b>Kridsadakorn Chaichoompu</b> is a biostatistician and bioinformatician and the author of this site. <a href="../../about/">About the author &rarr;</a></p></aside>
+  
+  <section class="rel"><h2>Related</h2>
+    <a href="../../post/explained-ipcaps/"><span class="kicker" style="--c:var(--c-tools)">Bioinformatics Tools</span>IPCAPS: a free R tool for hidden population groups</a><a href="../../post/explained-multicore-speedup/"><span class="kicker" style="--c:var(--c-tools)">Bioinformatics Tools</span>Multicore speed-up: a 2007 recipe for programmers</a><a href="../../post/explained-mt-clustalw-intel/"><span class="kicker" style="--c:var(--c-tools)">Bioinformatics Tools</span>Speeding up ClustalW on Intel multicore chips</a>
+  </section>
+  
+  <nav class="pn" aria-label="Previous and next article">
+    <a href="../../post/explained-mt-clustalw-intel/" rel="prev">&larr; Previous: Speeding up ClustalW on Intel multicore chips</a>
+    <a href="../../post/explained-multicore-speedup/" rel="next">Next: Multicore speed-up: a 2007 recipe for programmers &rarr;</a>
+  </nav>
+</article>
+<script>
+(function(){
+var u=(document.querySelector('link[rel=canonical]')||{}).href||location.href.split(/[?#]/)[0],
+t=(document.querySelector('h1')||document).textContent,
+d=(document.querySelector('meta[name=description]')||{}).content||'',
+s=document.querySelector('.share-status'),i=document.querySelector('.sh-url'),
+n=document.querySelectorAll('.sh-native'),c=document.querySelector('.sh-copy'),m,k;
+function say(x){s.textContent=x;clearTimeout(m);m=setTimeout(function(){s.textContent=''},4000)}
+function fail(){i.hidden=false;i.focus();i.select();say('Could not copy. The address is selected, copy it manually.')}
+if(navigator.share){for(k=0;k<n.length;k++){n[k].hidden=false;n[k].addEventListener('click',function(){
+navigator.share({title:t,text:d,url:u}).catch(function(e){if(!e||e.name!=='AbortError')say('Sharing failed. Use the links instead.')})})}}
+if(c){c.hidden=false;c.addEventListener('click',function(){
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(function(){say('Link copied')},fail)}else{fail()}})}
+i.addEventListener('focus',function(){i.select()});
+})();
+</script>
+
+</main>
+
+<footer class="ft"><div class="in">
+  <div><h2>Biostatgen</h2><p>Biostatistics, bioinformatics and genomic AI. Written by Kridsadakorn Chaichoompu.</p></div>
+  <div><h2>Read</h2><ul><li><a href="../../">Home</a></li><li><a href="../../archive/">Archive</a></li></ul></div>
+  <div><h2>Research</h2><ul><li><a href="../../research/">Research &amp; software</a></li><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li></ul></div>
+  <div><h2>Site</h2><ul><li><a href="../../index.xml">RSS</a></li><li><a href="../../follow/">Follow</a></li><li><a href="../../privacy/">Privacy</a></li><li>&copy; 2026 Kridsadakorn Chaichoompu</li></ul></div>
+</div></footer>
+</body>
+</html>

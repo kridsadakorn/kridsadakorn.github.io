@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><style>.f-bg{fill:none}.f-l{fill:#0b1220;font:600 26px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-h{fill:#0b1220;font:700 30px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-s{fill:#0b1220;font:400 22px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;opacity:.85}.f-ln{stroke:#5d6878;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-nd{fill:#f1f4f8;stroke:#5d6878;stroke-width:2}.f-ac{fill:#8a5a00;fill-opacity:.14;stroke:#8a5a00;stroke-width:2.5}.f-dot{fill:#5d6878;stroke:#5d6878;stroke-width:3}.f-acf{fill:#8a5a00;stroke:#8a5a00;stroke-width:2}.f-hol{fill:#ffffff;stroke:#5d6878;stroke-width:2.5}.f-dash{stroke:#5d6878;stroke-width:2;stroke-dasharray:6 6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-acl{stroke:#8a5a00;stroke-width:3;fill:none;stroke-linecap:round}.f-acd{stroke:#8a5a00;stroke-width:3;stroke-dasharray:7 6;fill:none;stroke-linecap:round}.f-soft{fill:#f1f4f8;stroke:none}.f-gr{fill:#5d6878;fill-opacity:.2;stroke:none}.f-gr2{fill:#5d6878;fill-opacity:.45;stroke:none}.f-pan{fill:#8a5a00;fill-opacity:.1;stroke:none}.f-acs{fill:#8a5a00;fill-opacity:.3;stroke:none}.f-gap{stroke:#ffffff;stroke-width:3;stroke-linejoin:round}.f-pp{fill:#5d6878;stroke:none}.f-ppa{fill:#8a5a00;stroke:none}.f-lnt{stroke:#5d6878;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-aclt{stroke:#8a5a00;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-ch{fill:#0b1220;font:700 26px ui-monospace,"SF Mono",Menlo,monospace}.f-big{fill:#8a5a00;font:700 110px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.tb{fill:#ffffff}@media (prefers-color-scheme:dark){.f-bg{fill:none}.f-l{fill:#f1f5fb;font:600 26px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-h{fill:#f1f5fb;font:700 30px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-s{fill:#f1f5fb;font:400 22px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;opacity:.85}.f-ln{stroke:#93a0b2;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-nd{fill:#152031;stroke:#93a0b2;stroke-width:2}.f-ac{fill:#e9b553;fill-opacity:.14;stroke:#e9b553;stroke-width:2.5}.f-dot{fill:#93a0b2;stroke:#93a0b2;stroke-width:3}.f-acf{fill:#e9b553;stroke:#e9b553;stroke-width:2}.f-hol{fill:#111a27;stroke:#93a0b2;stroke-width:2.5}.f-dash{stroke:#93a0b2;stroke-width:2;stroke-dasharray:6 6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-acl{stroke:#e9b553;stroke-width:3;fill:none;stroke-linecap:round}.f-acd{stroke:#e9b553;stroke-width:3;stroke-dasharray:7 6;fill:none;stroke-linecap:round}.f-soft{fill:#152031;stroke:none}.f-gr{fill:#93a0b2;fill-opacity:.2;stroke:none}.f-gr2{fill:#93a0b2;fill-opacity:.45;stroke:none}.f-pan{fill:#e9b553;fill-opacity:.1;stroke:none}.f-acs{fill:#e9b553;fill-opacity:.3;stroke:none}.f-gap{stroke:#111a27;stroke-width:3;stroke-linejoin:round}.f-pp{fill:#93a0b2;stroke:none}.f-ppa{fill:#e9b553;stroke:none}.f-lnt{stroke:#93a0b2;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-aclt{stroke:#e9b553;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-ch{fill:#f1f5fb;font:700 26px ui-monospace,"SF Mono",Menlo,monospace}.f-big{fill:#e9b553;font:700 110px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.tb{fill:#111a27}}</style><rect class="tb" x="0" y="0" width="600" height="400"/>
+<rect class="f-bg" width="600" height="400"/>
+<path class="f-gr f-gap" d="M130 60L180 25L235 35L255 90L235 130L150 135L120 105Z"/>
+<path class="f-acs f-gap" d="M255 90L355 110L365 190L320 252L240 240L225 185L235 130Z"/>
+<path class="f-pan f-gap" d="M150 135L235 130L225 185L240 240L190 252L140 230L135 170Z"/>
+<path class="f-gr2 f-gap" d="M140 230L190 252L240 240L245 300L225 385L170 385L155 310L130 265Z"/>
+<text class="f-l" x="186" y="74" text-anchor="middle">North</text>
+<circle class="f-hol" cx="160" cy="106" r="9"/>
+<circle class="f-hol" cx="186" cy="106" r="9"/>
+<circle class="f-hol" cx="212" cy="106" r="9"/>
+<text class="f-l" x="300" y="132" text-anchor="middle">Northeast</text>
+<rect class="f-acf" x="259" y="163" width="18" height="18" rx="2"/>
+<rect class="f-acf" x="289" y="165" width="18" height="18" rx="2"/>
+<rect class="f-acf" x="319" y="167" width="18" height="18" rx="2"/>
+<text class="f-l" x="186" y="162" text-anchor="middle">Central</text>
+<circle class="f-hol" cx="162" cy="192" r="9"/>
+<rect class="f-acf" x="179" y="183" width="18" height="18" rx="2"/>
+<path class="f-dot" d="M214 183.3l10 17.4h-20z"/>
+<path class="f-ac" d="M166 213l11 11l-11 11l-11 -11z"/>
+<path class="f-ac" d="M194 213l11 11l-11 11l-11 -11z"/>
+<path class="f-ac" d="M222 213l11 11l-11 11l-11 -11z"/>
+<text class="f-l" x="194" y="326" text-anchor="middle">South</text>
+<path class="f-dot" d="M168 346.3l10 17.4h-20z"/>
+<path class="f-dot" d="M194 346.3l10 17.4h-20z"/>
+<path class="f-dot" d="M220 346.3l10 17.4h-20z"/>
+<text class="f-big" x="400" y="190" text-anchor="start">4</text>
+<text class="f-l" x="400" y="234" text-anchor="start">groups</text>
+<circle class="f-hol" cx="412" cy="300" r="10"/>
+<rect class="f-acf" x="452" y="290" width="20" height="20" rx="2"/>
+<path class="f-dot" d="M512 290.4l11 19.1h-22z"/>
+<path class="f-ac" d="M562 287l13 13l-13 13l-13 -13z"/>
+</svg>

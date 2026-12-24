@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><style>.f-bg{fill:none}.f-l{fill:#0b1220;font:600 26px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-h{fill:#0b1220;font:700 30px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-s{fill:#0b1220;font:400 22px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;opacity:.85}.f-ln{stroke:#5d6878;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-nd{fill:#f1f4f8;stroke:#5d6878;stroke-width:2}.f-ac{fill:#6b3fc4;fill-opacity:.14;stroke:#6b3fc4;stroke-width:2.5}.f-dot{fill:#5d6878;stroke:#5d6878;stroke-width:3}.f-acf{fill:#6b3fc4;stroke:#6b3fc4;stroke-width:2}.f-hol{fill:#ffffff;stroke:#5d6878;stroke-width:2.5}.f-dash{stroke:#5d6878;stroke-width:2;stroke-dasharray:6 6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-acl{stroke:#6b3fc4;stroke-width:3;fill:none;stroke-linecap:round}.f-acd{stroke:#6b3fc4;stroke-width:3;stroke-dasharray:7 6;fill:none;stroke-linecap:round}.f-soft{fill:#f1f4f8;stroke:none}.f-gr{fill:#5d6878;fill-opacity:.2;stroke:none}.f-gr2{fill:#5d6878;fill-opacity:.45;stroke:none}.f-pan{fill:#6b3fc4;fill-opacity:.1;stroke:none}.f-acs{fill:#6b3fc4;fill-opacity:.3;stroke:none}.f-gap{stroke:#ffffff;stroke-width:3;stroke-linejoin:round}.f-pp{fill:#5d6878;stroke:none}.f-ppa{fill:#6b3fc4;stroke:none}.f-lnt{stroke:#5d6878;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-aclt{stroke:#6b3fc4;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-ch{fill:#0b1220;font:700 26px ui-monospace,"SF Mono",Menlo,monospace}.f-big{fill:#6b3fc4;font:700 110px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.tb{fill:#ffffff}@media (prefers-color-scheme:dark){.f-bg{fill:none}.f-l{fill:#f1f5fb;font:600 26px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-h{fill:#f1f5fb;font:700 30px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-s{fill:#f1f5fb;font:400 22px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;opacity:.85}.f-ln{stroke:#93a0b2;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-nd{fill:#152031;stroke:#93a0b2;stroke-width:2}.f-ac{fill:#b79bf5;fill-opacity:.14;stroke:#b79bf5;stroke-width:2.5}.f-dot{fill:#93a0b2;stroke:#93a0b2;stroke-width:3}.f-acf{fill:#b79bf5;stroke:#b79bf5;stroke-width:2}.f-hol{fill:#111a27;stroke:#93a0b2;stroke-width:2.5}.f-dash{stroke:#93a0b2;stroke-width:2;stroke-dasharray:6 6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-acl{stroke:#b79bf5;stroke-width:3;fill:none;stroke-linecap:round}.f-acd{stroke:#b79bf5;stroke-width:3;stroke-dasharray:7 6;fill:none;stroke-linecap:round}.f-soft{fill:#152031;stroke:none}.f-gr{fill:#93a0b2;fill-opacity:.2;stroke:none}.f-gr2{fill:#93a0b2;fill-opacity:.45;stroke:none}.f-pan{fill:#b79bf5;fill-opacity:.1;stroke:none}.f-acs{fill:#b79bf5;fill-opacity:.3;stroke:none}.f-gap{stroke:#111a27;stroke-width:3;stroke-linejoin:round}.f-pp{fill:#93a0b2;stroke:none}.f-ppa{fill:#b79bf5;stroke:none}.f-lnt{stroke:#93a0b2;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-aclt{stroke:#b79bf5;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-ch{fill:#f1f5fb;font:700 26px ui-monospace,"SF Mono",Menlo,monospace}.f-big{fill:#b79bf5;font:700 110px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.tb{fill:#111a27}}</style><rect class="tb" x="0" y="0" width="600" height="400"/>
+<rect class="f-bg" width="600" height="400"/>
+<rect class="f-soft" x="20" y="14" width="560" height="174" rx="12"/>
+<rect class="f-soft" x="20" y="212" width="560" height="174" rx="12"/>
+<path class="f-hol" d="M150 36l16 16l-16 16l-16 -16z"/>
+<path class="f-hol" d="M250 36l16 16l-16 16l-16 -16z"/>
+<path class="f-hol" d="M350 36l16 16l-16 16l-16 -16z"/>
+<path class="f-hol" d="M450 36l16 16l-16 16l-16 -16z"/>
+<path class="f-acd" d="M170 52H234"/>
+<path class="f-acd" d="M370 52H434"/>
+<text class="f-l" x="300" y="112" text-anchor="middle">Looks linked</text>
+<circle class="f-pp" cx="48" cy="121.4" r="13.7"/><path class="f-pp" d="M29.1 176V152.7Q29.1 137.2 48 137.2Q66.9 137.2 66.9 152.7V176Z"/>
+<rect class="f-ppa" x="405.4" y="108.8" width="25.2" height="25.2" rx="4.2"/><path class="f-ppa" d="M399.1 176V144.9L405.5 137.2H430.5L436.9 144.9V176Z"/>
+<circle class="f-pp" cx="92" cy="121.4" r="13.7"/><path class="f-pp" d="M73.1 176V152.7Q73.1 137.2 92 137.2Q110.9 137.2 110.9 152.7V176Z"/>
+<rect class="f-ppa" x="449.4" y="108.8" width="25.2" height="25.2" rx="4.2"/><path class="f-ppa" d="M443.1 176V144.9L449.5 137.2H474.5L480.9 144.9V176Z"/>
+<circle class="f-pp" cx="136" cy="121.4" r="13.7"/><path class="f-pp" d="M117.1 176V152.7Q117.1 137.2 136 137.2Q154.9 137.2 154.9 152.7V176Z"/>
+<rect class="f-ppa" x="493.4" y="108.8" width="25.2" height="25.2" rx="4.2"/><path class="f-ppa" d="M487.1 176V144.9L493.5 137.2H518.5L524.9 144.9V176Z"/>
+<circle class="f-pp" cx="180" cy="121.4" r="13.7"/><path class="f-pp" d="M161.1 176V152.7Q161.1 137.2 180 137.2Q198.9 137.2 198.9 152.7V176Z"/>
+<rect class="f-ppa" x="537.4" y="108.8" width="25.2" height="25.2" rx="4.2"/><path class="f-ppa" d="M531.1 176V144.9L537.5 137.2H562.5L568.9 144.9V176Z"/>
+<path class="f-ln" d="M300 192V208M294 200l6 8 6-8"/>
+<path class="f-hol" d="M150 234l16 16l-16 16l-16 -16z"/>
+<path class="f-hol" d="M250 234l16 16l-16 16l-16 -16z"/>
+<path class="f-hol" d="M350 234l16 16l-16 16l-16 -16z"/>
+<path class="f-hol" d="M450 234l16 16l-16 16l-16 -16z"/>
+<path class="f-acd" d="M170 250H234"/>
+<path class="f-acl" d="M370 250H434"/>
+<path class="f-acl" d="M190 232l24 36M214 232l-24 36"/>
+<text class="f-l" x="300" y="298" text-anchor="middle">Fewer false links</text>
+<circle class="f-pp" cx="52" cy="333.2" r="11.7"/><path class="f-pp" d="M35.8 380V360Q35.8 346.7 52 346.7Q68.2 346.7 68.2 360V380Z"/>
+<rect class="f-ppa" x="111.2" y="322.4" width="21.6" height="21.6" rx="3.6"/><path class="f-ppa" d="M105.8 380V353.4L111.3 346.7H132.7L138.2 353.4V380Z"/>
+<circle class="f-pp" cx="192" cy="333.2" r="11.7"/><path class="f-pp" d="M175.8 380V360Q175.8 346.7 192 346.7Q208.2 346.7 208.2 360V380Z"/>
+<rect class="f-ppa" x="251.2" y="322.4" width="21.6" height="21.6" rx="3.6"/><path class="f-ppa" d="M245.8 380V353.4L251.3 346.7H272.7L278.2 353.4V380Z"/>
+<circle class="f-pp" cx="332" cy="333.2" r="11.7"/><path class="f-pp" d="M315.8 380V360Q315.8 346.7 332 346.7Q348.2 346.7 348.2 360V380Z"/>
+<rect class="f-ppa" x="391.2" y="322.4" width="21.6" height="21.6" rx="3.6"/><path class="f-ppa" d="M385.8 380V353.4L391.3 346.7H412.7L418.2 353.4V380Z"/>
+<circle class="f-pp" cx="472" cy="333.2" r="11.7"/><path class="f-pp" d="M455.8 380V360Q455.8 346.7 472 346.7Q488.2 346.7 488.2 360V380Z"/>
+<rect class="f-ppa" x="531.2" y="322.4" width="21.6" height="21.6" rx="3.6"/><path class="f-ppa" d="M525.8 380V353.4L531.3 346.7H552.7L558.2 353.4V380Z"/>
+</svg>

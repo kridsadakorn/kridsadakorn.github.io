@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One toolkit for the epigenome in single cells | Biostatgen</title>
+<meta name="description" content="EpiScanpy is a free Python toolkit that analyses DNA methylation and open chromatin in single cells, using the same workflow popular for gene-expression data.">
+<link rel="canonical" href="https://www.biostatgen.org/post/explained-episcanpy/">
+
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="Biostatgen">
+<meta property="og:type" content="article">
+<meta property="og:title" content="One toolkit for the epigenome in single cells | Biostatgen">
+<meta property="og:description" content="EpiScanpy is a free Python toolkit that analyses DNA methylation and open chromatin in single cells, using the same workflow popular for gene-expression data.">
+<meta property="og:url" content="https://www.biostatgen.org/post/explained-episcanpy/">
+<meta property="og:image" content="https://www.biostatgen.org/img/portrait_small.jpeg">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="alternate" type="application/rss+xml" title="Biostatgen" href="../../index.xml">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="article:published_time" content="2026-08-18">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "One toolkit for the epigenome in single cells", "description": "EpiScanpy is a free Python toolkit that analyses DNA methylation and open chromatin in single cells, using the same workflow popular for gene-expression data.", "datePublished": "2026-08-18", "dateModified": "2026-08-18", "mainEntityOfPage": "https://www.biostatgen.org/post/explained-episcanpy/", "url": "https://www.biostatgen.org/post/explained-episcanpy/", "author": {"@type": "Person", "name": "Kridsadakorn Chaichoompu", "url": "https://www.biostatgen.org/about/"}, "publisher": {"@type": "Person", "name": "Kridsadakorn Chaichoompu"}, "keywords": "single-cell, epigenomics, scATAC-seq, DNA methylation, Python, software", "image": "https://www.biostatgen.org/img/covers/explained-episcanpy.svg", "inLanguage": "en", "about": {"@type": "ScholarlyArticle", "name": "EpiScanpy: integrated single-cell epigenomic analysis", "url": "https://doi.org/10.1038/s41467-021-25131-3", "sameAs": "https://doi.org/10.1038/s41467-021-25131-3", "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1038/s41467-021-25131-3"}, "datePublished": "2021", "isPartOf": {"@type": "Periodical", "name": "Nature Communications"}}, "citation": {"@type": "ScholarlyArticle", "name": "EpiScanpy: integrated single-cell epigenomic analysis", "url": "https://doi.org/10.1038/s41467-021-25131-3", "sameAs": "https://doi.org/10.1038/s41467-021-25131-3", "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1038/s41467-021-25131-3"}, "datePublished": "2021", "isPartOf": {"@type": "Periodical", "name": "Nature Communications"}}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="in">
+    <a class="brand" href="../../" aria-label="Biostatgen home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+        <rect width="34" height="34" rx="8" fill="#0b1220"/>
+        <path d="M10 6c0 8 14 8 14 11s-14 3-14 11" stroke="#8ea4ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M24 6c0 8-14 8-14 11s14 3 14 11" stroke="#fbfcfd" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>
+        <circle cx="17" cy="17" r="2.6" fill="#8ea4ff"/>
+      </svg>
+      <span><b>Biostatgen</b><small>Biostatistics · Bioinformatics · Genomic AI</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="../../archive/" aria-current="page">Articles</a>
+      <a href="../../research/">Research</a>
+      <a href="../../about/">About</a>
+      <a class="subscribe" href="../../follow/">Follow</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="art cat-c-single-cell-epigenomics">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol>
+    <li><a href="../../">Home</a></li>
+    <li><a href="../../category/single-cell-epigenomics/">Single-cell &amp; Epigenomics</a></li>
+    <li aria-current="page">One toolkit for the epigenome in single cells</li>
+  </ol></nav>
+  <span class="kicker">Single-cell &amp; Epigenomics · Paper explainer</span>
+  <h1>One toolkit for the epigenome in single cells</h1>
+  <p class="dek">EpiScanpy is a free Python toolkit that analyses DNA methylation and open chromatin in single cells, using the same workflow popular for gene-expression data.</p>
+  <div class="by"><img src="../../img/portrait_small.jpeg" alt="" width="38" height="38" loading="lazy"><div><b><a href="../../about/">Kridsadakorn Chaichoompu</a></b><br>Published <time datetime="2026-08-18">18 Aug 2026</time> · 3 min read</div>
+    <button type="button" class="sh sh-native sh-compact" hidden>Share</button></div>
+
+  <section class="tldr" aria-labelledby="short-h"><h2 id="short-h">In short</h2>
+    <ul><li>EpiScanpy brings single-cell DNA methylation and open-chromatin data into one familiar toolkit, built on the popular scanpy.</li><li>It identified 17 neuron types from methylation data and ranked among the top tools in a comparison with 11 others.</li></ul>
+  </section>
+  <figure class="fig" id="fig-1"><svg viewBox="0 0 600 400" role="img" aria-labelledby="f1t f1d" focusable="false"><title id="f1t">Figure 1</title><desc id="f1d">Under the heading One tool, three layers, a central circle labelled EpiScanpy is joined to three circles: Expression, drawn as bars; Chromatin, drawn as beads on a string with an open gap; and Methylation, drawn as small lollipops on a line.</desc>
+<rect class="f-bg" width="600" height="400"/>
+<text class="f-h" x="300" y="38" text-anchor="middle">One tool, three layers</text>
+<path class="f-lnt" d="M300 160L300 184"/>
+<path class="f-lnt" d="M226 275L144 289"/>
+<path class="f-lnt" d="M374 275L456 289"/>
+<circle class="f-ac" cx="300" cy="262" r="77"/>
+<text class="f-l" x="300" y="271" text-anchor="middle">EpiScanpy</text>
+<circle class="f-nd" cx="300" cy="110" r="50"/>
+<circle class="f-nd" cx="95" cy="300" r="50"/>
+<circle class="f-nd" cx="505" cy="300" r="50"/>
+<g transform="translate(205 18)"><rect class="f-gr2" x="62" y="96" width="12" height="22" rx="3"/><rect class="f-gr2" x="80" y="74" width="12" height="44" rx="3"/><rect class="f-gr2" x="98" y="88" width="12" height="30" rx="3"/><rect class="f-acf" x="116" y="66" width="12" height="52" rx="3"/></g>
+<g transform="translate(-410 208)"><path class="f-ln" d="M465 92H545"/><circle class="f-hol" cx="475" cy="92" r="9"/><circle class="f-hol" cx="493" cy="92" r="9"/><circle class="f-hol" cx="535" cy="92" r="9"/><path class="f-acl" d="M501 76V62M513 76V62"/></g>
+<g transform="translate(205 -36)"><path class="f-ln" d="M262 350H338"/><path class="f-ln" d="M276 350V330"/><circle class="f-acf" cx="276" cy="324" r="8"/><path class="f-ln" d="M300 350V330"/><circle class="f-acf" cx="300" cy="324" r="8"/><path class="f-ln" d="M324 350V330"/><circle class="f-acf" cx="324" cy="324" r="8"/></g>
+<text class="f-l" x="366" y="118" text-anchor="start">Expression</text>
+<text class="f-l" x="95" y="384" text-anchor="middle">Chromatin</text>
+<text class="f-l" x="505" y="384" text-anchor="middle">Methylation</text>
+</svg><figcaption><b>Figure 1.</b> One toolkit takes in three kinds of single-cell data: gene expression, open chromatin and DNA methylation (schematic). <span class="cr">Illustration: Biostatgen, based on <a href="https://doi.org/10.1038/s41467-021-25131-3" rel="noopener">EpiScanpy: integrated single-cell epigenomic analysis</a></span></figcaption></figure>
+  <section class="glance" aria-label="Paper at a glance">
+    <span>Nature Communications, 2021</span>
+    <span aria-hidden="true">&middot;</span><span>Free to read</span>
+    
+    <a class="btn" href="https://doi.org/10.1038/s41467-021-25131-3" rel="noopener">Read the paper<span class="sr"> (opens the publisher site via DOI)</span> <span aria-hidden="true">&rarr;</span></a>
+  </section>
+
+  <div class="prose"><p>The epigenome is the set of chemical marks and packaging on DNA that influence which genes can be used, without changing the DNA letters.</p>
+<p>Two kinds of epigenomic information can now be measured in individual cells. DNA methylation is a small chemical tag on DNA that usually switches nearby genes down. Chromatin accessibility shows which parts of DNA are open and reachable. The method for the second, scATAC-seq, finds those open parts in each single cell.</p>
+<p>The question behind this study was practical. Analysis tools for such data were scarce and scattered. Could one toolkit handle epigenomic data the way popular tools handle single-cell gene expression?</p>
+<h2>Building on a familiar tool</h2>
+<p>The team built EpiScanpy, a Python package based on scanpy, a widely used Python toolkit for single-cell gene-expression data. Because of that base, familiar steps carry over to epigenomic data. These include clustering, which groups cells with similar profiles, and trajectories, which order cells along a path such as differentiation.</p>
+<p>Epigenomic signals arrive as raw readings along the genome. EpiScanpy turns them into a table of cells against features. The choice of features, called the feature space, is the choice of which genome regions get counted for each cell. EpiScanpy supports windows, promoters, gene bodies, enhancers, peaks or any annotation file.</p>
+<p>The package also covers quality control, finding differences in methylation and openness between groups of cells, linking features to the nearest genes, scoring gene activity, and combining datasets into an atlas using a method called BBKNN.</p>
+<h2>Putting it to work</h2>
+<p>The team applied EpiScanpy to methylation data from neurons in the brain's prefrontal cortex, a dataset from an earlier study by Luo and colleagues. The choice of feature space made a visible difference. A silhouette score, a number showing how well separated cell groups are, was highest for enhancers at an average of 0.41. Windows scored 0.32, promoters 0.28 and gene bodies 0.09. Using marker genes, the team identified 17 neuron cell types.</p>
+<p>On a blood-cell scATAC-seq dataset, six clusters emerged. They were annotated as progenitors, B cells, CD4+ T cells, CD8+ T cells, myeloid cells and natural killer cells. The team then joined that dataset with a second blood-cell dataset from another study. With BBKNN, the two mixed well and matching cell types merged. The paper reports this result qualitatively.</p>
+<p>For a fair comparison, the team used a benchmarking framework from an earlier study by Chen and colleagues. EpiScanpy was tested against 11 other scATAC-seq tools on four datasets. The paper describes it as consistently among the top tools. Only one tool, cisTopic, did better, and only in one dataset. The exact values appear only in the paper's figure.</p>
+<p>Speed and memory were also measured. A mouse atlas of 81,173 cells ran in 18.19 minutes using 14.19 GB of memory.</p>
+<h2>Why it matters</h2>
+<p>The authors say EpiScanpy is the only available tool that covers scATAC-seq, single-cell DNA methylation and gene-expression data in one framework. Building on scanpy gives epigenomic data access to the many methods already written for gene-expression data. They also report lower memory use than cisTopic, and note that R-based tools face memory limits.</p>
+<p>The paper has no separate limitations section, but it shows two caveats. One is the cisTopic result above. The other is that cell counts for some datasets differ between the main text and the figure legends, and the paper does not reconcile them.</p>
+<p>The study was published in Nature Communications in 2021 (volume 12, article 5228), and it is free to read. Kridsadakorn Chaichoompu is a co-author, third of 6 authors.</p></div>
+  
+  <section class="terms" aria-labelledby="terms-h"><h2 id="terms-h">Key terms</h2>
+    <dl><div><dt>Epigenome</dt><dd>Chemical marks and packaging on DNA that influence which genes can be used, without changing the DNA letters.</dd></div><div><dt>DNA methylation</dt><dd>A small chemical tag on DNA that usually switches nearby genes down.</dd></div><div><dt>scATAC-seq</dt><dd>A method that finds the open, accessible parts of DNA in each single cell.</dd></div><div><dt>Feature space</dt><dd>The choice of which genome regions, such as promoters or enhancers, are counted for each cell.</dd></div><div><dt>Clustering</dt><dd>Grouping cells with similar profiles, which usually correspond to cell types.</dd></div><div><dt>Scanpy</dt><dd>A widely used Python toolkit for single-cell gene-expression data.</dd></div></dl>
+  </section>
+  
+  <p class="kw"><span>Keywords</span> single-cell · epigenomics · scATAC-seq · DNA methylation · Python · software</p>
+  <section class="share" aria-labelledby="share-h">
+    <h2 id="share-h">Share this article</h2>
+    <ul class="share-list">
+      <li><button type="button" class="sh sh-native" hidden aria-label="Share this article using an app on your device">Share&hellip;</button></li>
+      <li><button type="button" class="sh sh-copy" hidden>Copy link</button></li>
+      <li><a class="sh" href="mailto:?subject=One%20toolkit%20for%20the%20epigenome%20in%20single%20cells&amp;body=One%20toolkit%20for%20the%20epigenome%20in%20single%20cells%0A%0Ahttps%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-episcanpy%2F" aria-label="Share by email">Email</a></li>
+      <li><a class="sh" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-episcanpy%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn (opens in a new tab)">LinkedIn</a></li><li><a class="sh" href="https://bsky.app/intent/compose?text=One%20toolkit%20for%20the%20epigenome%20in%20single%20cells%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-episcanpy%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Bluesky (opens in a new tab)">Bluesky</a></li><li><a class="sh" href="https://wa.me/?text=One%20toolkit%20for%20the%20epigenome%20in%20single%20cells%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-episcanpy%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp (opens in a new tab)">WhatsApp</a></li>
+    </ul>
+    <details class="share-more"><summary>More</summary>
+      <ul class="share-list"><li><a class="sh" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-episcanpy%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook (opens in a new tab)">Facebook</a></li><li><a class="sh" href="https://x.com/intent/post?text=One%20toolkit%20for%20the%20epigenome%20in%20single%20cells&amp;url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-episcanpy%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on X (opens in a new tab)">X</a></li><li><a class="sh" href="https://www.reddit.com/submit?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-episcanpy%2F&amp;title=One%20toolkit%20for%20the%20epigenome%20in%20single%20cells" target="_blank" rel="noopener noreferrer" aria-label="Share on Reddit (opens in a new tab)">Reddit</a></li><li><a class="sh" href="https://t.me/share/url?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-episcanpy%2F&amp;text=One%20toolkit%20for%20the%20epigenome%20in%20single%20cells" target="_blank" rel="noopener noreferrer" aria-label="Share on Telegram (opens in a new tab)">Telegram</a></li><li><a class="sh" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-episcanpy%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LINE (opens in a new tab)">LINE</a></li></ul>
+    </details>
+    <input class="sh-url" type="text" readonly hidden value="https://www.biostatgen.org/post/explained-episcanpy/" aria-label="Link to this article">
+    <p class="share-status" role="status" aria-live="polite"></p>
+  </section>
+  
+  <section class="src"><h2>Sources</h2><ol><li>Danese A, Richter ML, Chaichoompu K, Fischer DS, Theis FJ, Colomé-Tatché M. EpiScanpy: integrated single-cell epigenomic analysis. Nature Communications 2021;12:5228. <a href="https://doi.org/10.1038/s41467-021-25131-3" rel="noopener">doi:10.1038/s41467-021-25131-3</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8410937/" rel="noopener">Full text on PubMed Central (PMC8410937)</a></li></ol></section>
+  
+  <details class="cite"><summary>Cite this</summary><p>Chaichoompu, K. (2026). One toolkit for the epigenome in single cells. Biostatgen, 18 Aug 2026. https://www.biostatgen.org/post/explained-episcanpy/</p></details>
+  <aside class="bio" aria-label="About the author"><img src="../../img/portrait_small.jpeg" alt="" width="48" height="48" loading="lazy"><p><b>Kridsadakorn Chaichoompu</b> is a biostatistician and bioinformatician and the author of this site. <a href="../../about/">About the author &rarr;</a></p></aside>
+  
+  <section class="rel"><h2>Related</h2>
+    <a href="../../post/explained-scib-benchmark/"><span class="kicker" style="--c:var(--c-sc)">Single-cell &amp; Epigenomics</span>Which tools merge single-cell data from many labs?</a><a href="../../post/2020-11-30-python-package-episcanpy/"><span class="kicker" style="--c:var(--c-sc)">Single-cell &amp; Epigenomics</span>Python Package EpiScanpy</a>
+  </section>
+  
+  <nav class="pn" aria-label="Previous and next article">
+    <a href="../../post/explained-western-african/" rel="prev">&larr; Previous: Do ethnic labels match genetics in Western Africa?</a>
+    <a href="../../post/explained-scib-benchmark/" rel="next">Next: Which tools merge single-cell data from many labs? &rarr;</a>
+  </nav>
+</article>
+<script>
+(function(){
+var u=(document.querySelector('link[rel=canonical]')||{}).href||location.href.split(/[?#]/)[0],
+t=(document.querySelector('h1')||document).textContent,
+d=(document.querySelector('meta[name=description]')||{}).content||'',
+s=document.querySelector('.share-status'),i=document.querySelector('.sh-url'),
+n=document.querySelectorAll('.sh-native'),c=document.querySelector('.sh-copy'),m,k;
+function say(x){s.textContent=x;clearTimeout(m);m=setTimeout(function(){s.textContent=''},4000)}
+function fail(){i.hidden=false;i.focus();i.select();say('Could not copy. The address is selected, copy it manually.')}
+if(navigator.share){for(k=0;k<n.length;k++){n[k].hidden=false;n[k].addEventListener('click',function(){
+navigator.share({title:t,text:d,url:u}).catch(function(e){if(!e||e.name!=='AbortError')say('Sharing failed. Use the links instead.')})})}}
+if(c){c.hidden=false;c.addEventListener('click',function(){
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(function(){say('Link copied')},fail)}else{fail()}})}
+i.addEventListener('focus',function(){i.select()});
+})();
+</script>
+
+</main>
+
+<footer class="ft"><div class="in">
+  <div><h2>Biostatgen</h2><p>Biostatistics, bioinformatics and genomic AI. Written by Kridsadakorn Chaichoompu.</p></div>
+  <div><h2>Read</h2><ul><li><a href="../../">Home</a></li><li><a href="../../archive/">Archive</a></li></ul></div>
+  <div><h2>Research</h2><ul><li><a href="../../research/">Research &amp; software</a></li><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li></ul></div>
+  <div><h2>Site</h2><ul><li><a href="../../index.xml">RSS</a></li><li><a href="../../follow/">Follow</a></li><li><a href="../../privacy/">Privacy</a></li><li>&copy; 2026 Kridsadakorn Chaichoompu</li></ul></div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><style>.f-bg{fill:none}.f-l{fill:#0b1220;font:600 26px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-h{fill:#0b1220;font:700 30px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-s{fill:#0b1220;font:400 22px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;opacity:.85}.f-ln{stroke:#5d6878;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-nd{fill:#f1f4f8;stroke:#5d6878;stroke-width:2}.f-ac{fill:#0a7462;fill-opacity:.14;stroke:#0a7462;stroke-width:2.5}.f-dot{fill:#5d6878;stroke:#5d6878;stroke-width:3}.f-acf{fill:#0a7462;stroke:#0a7462;stroke-width:2}.f-hol{fill:#ffffff;stroke:#5d6878;stroke-width:2.5}.f-dash{stroke:#5d6878;stroke-width:2;stroke-dasharray:6 6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-acl{stroke:#0a7462;stroke-width:3;fill:none;stroke-linecap:round}.f-acd{stroke:#0a7462;stroke-width:3;stroke-dasharray:7 6;fill:none;stroke-linecap:round}.f-soft{fill:#f1f4f8;stroke:none}.f-gr{fill:#5d6878;fill-opacity:.2;stroke:none}.f-gr2{fill:#5d6878;fill-opacity:.45;stroke:none}.f-pan{fill:#0a7462;fill-opacity:.1;stroke:none}.f-acs{fill:#0a7462;fill-opacity:.3;stroke:none}.f-gap{stroke:#ffffff;stroke-width:3;stroke-linejoin:round}.f-pp{fill:#5d6878;stroke:none}.f-ppa{fill:#0a7462;stroke:none}.f-lnt{stroke:#5d6878;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-aclt{stroke:#0a7462;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-ch{fill:#0b1220;font:700 26px ui-monospace,"SF Mono",Menlo,monospace}.f-big{fill:#0a7462;font:700 110px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.tb{fill:#ffffff}@media (prefers-color-scheme:dark){.f-bg{fill:none}.f-l{fill:#f1f5fb;font:600 26px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-h{fill:#f1f5fb;font:700 30px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-s{fill:#f1f5fb;font:400 22px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;opacity:.85}.f-ln{stroke:#93a0b2;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-nd{fill:#152031;stroke:#93a0b2;stroke-width:2}.f-ac{fill:#4fd1b4;fill-opacity:.14;stroke:#4fd1b4;stroke-width:2.5}.f-dot{fill:#93a0b2;stroke:#93a0b2;stroke-width:3}.f-acf{fill:#4fd1b4;stroke:#4fd1b4;stroke-width:2}.f-hol{fill:#111a27;stroke:#93a0b2;stroke-width:2.5}.f-dash{stroke:#93a0b2;stroke-width:2;stroke-dasharray:6 6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-acl{stroke:#4fd1b4;stroke-width:3;fill:none;stroke-linecap:round}.f-acd{stroke:#4fd1b4;stroke-width:3;stroke-dasharray:7 6;fill:none;stroke-linecap:round}.f-soft{fill:#152031;stroke:none}.f-gr{fill:#93a0b2;fill-opacity:.2;stroke:none}.f-gr2{fill:#93a0b2;fill-opacity:.45;stroke:none}.f-pan{fill:#4fd1b4;fill-opacity:.1;stroke:none}.f-acs{fill:#4fd1b4;fill-opacity:.3;stroke:none}.f-gap{stroke:#111a27;stroke-width:3;stroke-linejoin:round}.f-pp{fill:#93a0b2;stroke:none}.f-ppa{fill:#4fd1b4;stroke:none}.f-lnt{stroke:#93a0b2;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-aclt{stroke:#4fd1b4;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-ch{fill:#f1f5fb;font:700 26px ui-monospace,"SF Mono",Menlo,monospace}.f-big{fill:#4fd1b4;font:700 110px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.tb{fill:#111a27}}</style><rect class="tb" x="0" y="0" width="600" height="400"/>
+<rect class="f-bg" width="600" height="400"/>
+<rect class="f-nd" x="30" y="22" width="40" height="44" rx="8"/>
+<text class="f-ch" x="50" y="53" text-anchor="middle">A</text>
+<rect class="f-nd" x="80" y="22" width="40" height="44" rx="8"/>
+<text class="f-ch" x="100" y="53" text-anchor="middle">C</text>
+<rect class="f-nd" x="130" y="22" width="40" height="44" rx="8"/>
+<text class="f-ch" x="150" y="53" text-anchor="middle">T</text>
+<rect class="f-nd" x="180" y="22" width="40" height="44" rx="8"/>
+<text class="f-ch" x="200" y="53" text-anchor="middle">G</text>
+<rect class="f-nd" x="230" y="22" width="40" height="44" rx="8"/>
+<text class="f-ch" x="250" y="53" text-anchor="middle">A</text>
+<rect class="f-ac" x="280" y="22" width="40" height="44" rx="8"/>
+<text class="f-ch" x="300" y="53" text-anchor="middle">?</text>
+<rect class="f-nd" x="330" y="22" width="40" height="44" rx="8"/>
+<text class="f-ch" x="350" y="53" text-anchor="middle">C</text>
+<rect class="f-nd" x="380" y="22" width="40" height="44" rx="8"/>
+<text class="f-ch" x="400" y="53" text-anchor="middle">T</text>
+<rect class="f-nd" x="430" y="22" width="40" height="44" rx="8"/>
+<text class="f-ch" x="450" y="53" text-anchor="middle">C</text>
+<rect class="f-nd" x="480" y="22" width="40" height="44" rx="8"/>
+<text class="f-ch" x="500" y="53" text-anchor="middle">A</text>
+<rect class="f-nd" x="530" y="22" width="40" height="44" rx="8"/>
+<text class="f-ch" x="550" y="53" text-anchor="middle">G</text>
+<path class="f-lnt" d="M30 104H276M262 94l14 10-14 10"/>
+<rect class="f-nd" x="282" y="86" width="36" height="36" rx="6"/>
+<text class="f-ch" x="300" y="113" text-anchor="middle">C</text>
+<text class="f-l" x="340" y="113" text-anchor="start">Marker: C</text>
+<path class="f-aclt" d="M30 150H276M262 140l14 10-14 10"/>
+<rect class="f-ac" x="282" y="132" width="36" height="36" rx="6"/>
+<text class="f-ch" x="300" y="159" text-anchor="middle">T</text>
+<text class="f-l" x="340" y="159" text-anchor="start">Marker: T</text>
+<rect class="f-gr" x="30" y="190" width="540" height="164" rx="14"/>
+<rect class="f-hol" x="57" y="200" width="36" height="12" rx="4"/>
+<rect class="f-hol" x="117" y="200" width="36" height="12" rx="4"/>
+<rect class="f-hol" x="237" y="200" width="36" height="12" rx="4"/>
+<rect class="f-hol" x="297" y="200" width="36" height="12" rx="4"/>
+<rect class="f-hol" x="417" y="200" width="36" height="12" rx="4"/>
+<rect class="f-hol" x="477" y="200" width="36" height="12" rx="4"/>
+<rect class="f-gr2" x="57" y="278" width="36" height="12" rx="4"/>
+<rect class="f-gr2" x="237" y="278" width="36" height="12" rx="4"/>
+<rect class="f-acf" x="297" y="278" width="36" height="12" rx="4"/>
+<rect class="f-acf" x="477" y="278" width="36" height="12" rx="4"/>
+<text class="f-ch" x="75" y="340" text-anchor="middle">C</text>
+<text class="f-ch" x="135" y="340" text-anchor="middle">T</text>
+<text class="f-ch" x="255" y="340" text-anchor="middle">C</text>
+<text class="f-ch" x="315" y="340" text-anchor="middle">T</text>
+<text class="f-ch" x="435" y="340" text-anchor="middle">C</text>
+<text class="f-ch" x="495" y="340" text-anchor="middle">T</text>
+<text class="f-l" x="105" y="386" text-anchor="middle">None</text>
+<text class="f-l" x="285" y="386" text-anchor="middle">One copy</text>
+<text class="f-l" x="465" y="386" text-anchor="middle">Two copies</text>
+</svg>

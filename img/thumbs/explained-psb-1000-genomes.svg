@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><style>.f-bg{fill:none}.f-l{fill:#0b1220;font:600 26px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-h{fill:#0b1220;font:700 30px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-s{fill:#0b1220;font:400 22px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;opacity:.85}.f-ln{stroke:#5d6878;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-nd{fill:#f1f4f8;stroke:#5d6878;stroke-width:2}.f-ac{fill:#8a5a00;fill-opacity:.14;stroke:#8a5a00;stroke-width:2.5}.f-dot{fill:#5d6878;stroke:#5d6878;stroke-width:3}.f-acf{fill:#8a5a00;stroke:#8a5a00;stroke-width:2}.f-hol{fill:#ffffff;stroke:#5d6878;stroke-width:2.5}.f-dash{stroke:#5d6878;stroke-width:2;stroke-dasharray:6 6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-acl{stroke:#8a5a00;stroke-width:3;fill:none;stroke-linecap:round}.f-acd{stroke:#8a5a00;stroke-width:3;stroke-dasharray:7 6;fill:none;stroke-linecap:round}.f-soft{fill:#f1f4f8;stroke:none}.f-gr{fill:#5d6878;fill-opacity:.2;stroke:none}.f-gr2{fill:#5d6878;fill-opacity:.45;stroke:none}.f-pan{fill:#8a5a00;fill-opacity:.1;stroke:none}.f-acs{fill:#8a5a00;fill-opacity:.3;stroke:none}.f-gap{stroke:#ffffff;stroke-width:3;stroke-linejoin:round}.f-pp{fill:#5d6878;stroke:none}.f-ppa{fill:#8a5a00;stroke:none}.f-lnt{stroke:#5d6878;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-aclt{stroke:#8a5a00;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-ch{fill:#0b1220;font:700 26px ui-monospace,"SF Mono",Menlo,monospace}.f-big{fill:#8a5a00;font:700 110px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.tb{fill:#ffffff}@media (prefers-color-scheme:dark){.f-bg{fill:none}.f-l{fill:#f1f5fb;font:600 26px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-h{fill:#f1f5fb;font:700 30px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-s{fill:#f1f5fb;font:400 22px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;opacity:.85}.f-ln{stroke:#93a0b2;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-nd{fill:#152031;stroke:#93a0b2;stroke-width:2}.f-ac{fill:#e9b553;fill-opacity:.14;stroke:#e9b553;stroke-width:2.5}.f-dot{fill:#93a0b2;stroke:#93a0b2;stroke-width:3}.f-acf{fill:#e9b553;stroke:#e9b553;stroke-width:2}.f-hol{fill:#111a27;stroke:#93a0b2;stroke-width:2.5}.f-dash{stroke:#93a0b2;stroke-width:2;stroke-dasharray:6 6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-acl{stroke:#e9b553;stroke-width:3;fill:none;stroke-linecap:round}.f-acd{stroke:#e9b553;stroke-width:3;stroke-dasharray:7 6;fill:none;stroke-linecap:round}.f-soft{fill:#152031;stroke:none}.f-gr{fill:#93a0b2;fill-opacity:.2;stroke:none}.f-gr2{fill:#93a0b2;fill-opacity:.45;stroke:none}.f-pan{fill:#e9b553;fill-opacity:.1;stroke:none}.f-acs{fill:#e9b553;fill-opacity:.3;stroke:none}.f-gap{stroke:#111a27;stroke-width:3;stroke-linejoin:round}.f-pp{fill:#93a0b2;stroke:none}.f-ppa{fill:#e9b553;stroke:none}.f-lnt{stroke:#93a0b2;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-aclt{stroke:#e9b553;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-ch{fill:#f1f5fb;font:700 26px ui-monospace,"SF Mono",Menlo,monospace}.f-big{fill:#e9b553;font:700 110px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.tb{fill:#111a27}}</style><rect class="tb" x="0" y="0" width="600" height="400"/>
+<rect class="f-bg" width="600" height="400"/>
+<text class="f-l" x="20" y="40" text-anchor="start">Split, then zoom in</text>
+<text class="f-l" x="20" y="126" text-anchor="start">2,504 people</text>
+<ellipse class="f-nd" cx="95" cy="200" rx="55" ry="55"/>
+<circle class="f-acf" cx="97.3" cy="230.9" r="6"/>
+<rect class="f-hol" x="67.2" y="218.3" width="11" height="11"/>
+<path class="f-dot" d="M87.4 186.4l-6.5 11h13z"/>
+<circle class="f-acf" cx="133.3" cy="203.2" r="6"/>
+<rect class="f-hol" x="104.5" y="169.7" width="11" height="11"/>
+<path class="f-dot" d="M69.1 164.7l-6.5 11h13z"/>
+<circle class="f-acf" cx="59.2" cy="194.8" r="6"/>
+<rect class="f-hol" x="81.8" y="155.9" width="11" height="11"/>
+<path class="f-dot" d="M56.8 207.9l-6.5 11h13z"/>
+<circle class="f-acf" cx="104.5" cy="191" r="6"/>
+<rect class="f-hol" x="102.3" y="209.3" width="11" height="11"/>
+<path class="f-dot" d="M126.9 213.8l-6.5 11h13z"/>
+<circle class="f-acf" cx="81.2" cy="208.7" r="6"/>
+<rect class="f-hol" x="117.3" y="183.6" width="11" height="11"/>
+<path class="f-dot" d="M113.3 231.6l-6.5 11h13z"/>
+<circle class="f-acf" cx="82.1" cy="237.5" r="6"/>
+<rect class="f-hol" x="121.2" y="167.7" width="11" height="11"/>
+<path class="f-dot" d="M104.4 154l-6.5 11h13z"/>
+<circle class="f-acf" cx="94.7" cy="176.3" r="6"/>
+<rect class="f-hol" x="67.8" y="180.6" width="11" height="11"/>
+<path class="f-dot" d="M114.6 194.8l-6.5 11h13z"/>
+<circle class="f-acf" cx="95.8" cy="204.5" r="6"/>
+<path class="f-ln" d="M150 200H187V100H222M187 200V265H222"/>
+<ellipse class="f-nd" cx="260" cy="100" rx="38" ry="38"/>
+<circle class="f-acf" cx="244" cy="84.4" r="6"/>
+<circle class="f-acf" cx="267.1" cy="75.8" r="6"/>
+<circle class="f-acf" cx="277.4" cy="103.2" r="6"/>
+<circle class="f-acf" cx="267.1" cy="94.9" r="6"/>
+<circle class="f-acf" cx="247.3" cy="102.5" r="6"/>
+<circle class="f-acf" cx="255.4" cy="124.5" r="6"/>
+<circle class="f-acf" cx="263" cy="111.7" r="6"/>
+<circle class="f-acf" cx="270.7" cy="123.1" r="6"/>
+<circle class="f-acf" cx="282.8" cy="89.2" r="6"/>
+<ellipse class="f-nd" cx="260" cy="265" rx="38" ry="38"/>
+<rect class="f-hol" x="260.8" y="236.8" width="11" height="11"/>
+<path class="f-dot" d="M246.8 260.2l-6.5 11h13z"/>
+<rect class="f-hol" x="275.7" y="259.6" width="11" height="11"/>
+<path class="f-dot" d="M244.1 275.3l-6.5 11h13z"/>
+<rect class="f-hol" x="251.2" y="282.5" width="11" height="11"/>
+<path class="f-dot" d="M269.6 265.4l-6.5 11h13z"/>
+<rect class="f-hol" x="241.1" y="242.4" width="11" height="11"/>
+<path class="f-dot" d="M260.6 255.7l-6.5 11h13z"/>
+<rect class="f-hol" x="272.7" y="278.1" width="11" height="11"/>
+<path class="f-dot" d="M281 245.9l-6.5 11h13z"/>
+<circle class="f-ln" cx="298" cy="296" r="11"/>
+<path class="f-ln" d="M306 304l9 9"/>
+<text class="f-l" x="304" y="338" text-anchor="middle">Zoom in</text>
+<path class="f-ln" d="M298 265H345V215H404M345 265V300H404"/>
+<ellipse class="f-nd" cx="430" cy="215" rx="26" ry="26"/>
+<rect class="f-hol" x="421.7" y="215.1" width="11" height="11"/>
+<rect class="f-hol" x="435.1" y="213.6" width="11" height="11"/>
+<rect class="f-hol" x="413.7" y="198.3" width="11" height="11"/>
+<rect class="f-hol" x="428.2" y="196.6" width="11" height="11"/>
+<rect class="f-hol" x="409.1" y="211.6" width="11" height="11"/>
+<rect class="f-hol" x="426.8" y="225" width="11" height="11"/>
+<ellipse class="f-nd" cx="430" cy="300" rx="26" ry="26"/>
+<path class="f-dot" d="M432.3 309.5l-6.5 11h13z"/>
+<path class="f-dot" d="M436.8 298.1l-6.5 11h13z"/>
+<path class="f-dot" d="M423.2 285.6l-6.5 11h13z"/>
+<path class="f-dot" d="M419.2 297.3l-6.5 11h13z"/>
+<path class="f-dot" d="M436.3 284.5l-6.5 11h13z"/>
+<path class="f-dot" d="M445.5 291l-6.5 11h13z"/>
+<rect class="f-acf" x="309" y="85" width="6" height="30" rx="2"/>
+<rect class="f-acf" x="467" y="200" width="6" height="30" rx="2"/>
+<rect class="f-acf" x="467" y="285" width="6" height="30" rx="2"/>
+<text class="f-l" x="330" y="108" text-anchor="start">Stop: too alike</text>
+<path class="f-dash" d="M95 258V312"/>
+<path class="f-ln" d="M87 304l8 9 8-9"/>
+<rect class="f-nd" x="25" y="316" width="190" height="68" rx="12"/>
+<circle class="f-dot" cx="75" cy="338" r="3.5"/>
+<circle class="f-dot" cx="120" cy="338" r="3.5"/>
+<circle class="f-dot" cx="165" cy="338" r="3.5"/>
+<text class="f-l" x="120" y="374" text-anchor="middle">Odd ones out</text>
+<text class="f-l" x="580" y="385" text-anchor="end">24 groups in all</text>
+</svg>

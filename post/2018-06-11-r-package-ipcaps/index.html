@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R Package IPCAPS | Biostatgen</title>
+<meta name="description" content="IPCAPS is an R package that finds fine-level population structure in SNP data by splitting samples into groups step by step, without labels.">
+<link rel="canonical" href="https://www.biostatgen.org/post/2018-06-11-r-package-ipcaps/">
+
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="Biostatgen">
+<meta property="og:type" content="article">
+<meta property="og:title" content="R Package IPCAPS | Biostatgen">
+<meta property="og:description" content="IPCAPS is an R package that finds fine-level population structure in SNP data by splitting samples into groups step by step, without labels.">
+<meta property="og:url" content="https://www.biostatgen.org/post/2018-06-11-r-package-ipcaps/">
+<meta property="og:image" content="https://www.biostatgen.org/img/portrait_small.jpeg">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="alternate" type="application/rss+xml" title="Biostatgen" href="../../index.xml">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="article:published_time" content="2018-06-11">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "R Package IPCAPS", "description": "IPCAPS is an R package that finds fine-level population structure in SNP data by splitting samples into groups step by step, without labels.", "datePublished": "2018-06-11", "dateModified": "2018-06-11", "mainEntityOfPage": "https://www.biostatgen.org/post/2018-06-11-r-package-ipcaps/", "url": "https://www.biostatgen.org/post/2018-06-11-r-package-ipcaps/", "author": {"@type": "Person", "name": "Kridsadakorn Chaichoompu", "url": "https://www.biostatgen.org/about/"}, "publisher": {"@type": "Person", "name": "Kridsadakorn Chaichoompu"}, "keywords": "IPCAPS", "image": "https://www.biostatgen.org/img/covers/2018-06-11-r-package-ipcaps.svg", "inLanguage": "en"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="in">
+    <a class="brand" href="../../" aria-label="Biostatgen home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+        <rect width="34" height="34" rx="8" fill="#0b1220"/>
+        <path d="M10 6c0 8 14 8 14 11s-14 3-14 11" stroke="#8ea4ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M24 6c0 8-14 8-14 11s14 3 14 11" stroke="#fbfcfd" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>
+        <circle cx="17" cy="17" r="2.6" fill="#8ea4ff"/>
+      </svg>
+      <span><b>Biostatgen</b><small>Biostatistics · Bioinformatics · Genomic AI</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="../../archive/" aria-current="page">Articles</a>
+      <a href="../../research/">Research</a>
+      <a href="../../about/">About</a>
+      <a class="subscribe" href="../../follow/">Follow</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="art cat-c-bioinformatics-tools">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol>
+    <li><a href="../../">Home</a></li>
+    <li><a href="../../category/bioinformatics-tools/">Bioinformatics Tools</a></li>
+    <li aria-current="page">R Package IPCAPS</li>
+  </ol></nav>
+  <span class="kicker">Bioinformatics Tools · News</span>
+  <h1>R Package IPCAPS</h1>
+  <p class="dek">IPCAPS is an R package that finds fine-level population structure in SNP data by splitting samples into groups step by step, without labels.</p>
+  <div class="by"><img src="../../img/portrait_small.jpeg" alt="" width="38" height="38" loading="lazy"><div><b><a href="../../about/">Kridsadakorn Chaichoompu</a></b><br>Published <time datetime="2018-06-11">11 Jun 2018</time> · 1 min read</div>
+    <button type="button" class="sh sh-native sh-compact" hidden>Share</button></div>
+
+  <figure class="fig" id="fig-1"><svg viewBox="0 0 600 400" role="img" aria-labelledby="f1t f1d" focusable="false"><title id="f1t">Figure 1</title><desc id="f1d">A mixed handful of circles, squares and triangles falls into a wide funnel with two dashed sieve lines. Three pipes lead from the bottom of the funnel to three bins, each holding only one kind of symbol. The heading reads IPCAPS.</desc>
+<rect class="f-bg" width="600" height="400"/>
+<text class="f-h" x="30" y="44" text-anchor="start">IPCAPS</text>
+<circle class="f-acf" cx="150" cy="84" r="9"/>
+<rect class="f-hol" x="201" y="91" width="18" height="18" rx="2"/>
+<path class="f-dot" d="M266 71.9l10.5 18.3h-21z"/>
+<circle class="f-acf" cx="322" cy="98" r="9"/>
+<rect class="f-hol" x="371" y="75" width="18" height="18" rx="2"/>
+<path class="f-dot" d="M440 89.9l10.5 18.3h-21z"/>
+<path class="f-dot" d="M176 111.9l10.5 18.3h-21z"/>
+<circle class="f-acf" cx="238" cy="130" r="9"/>
+<rect class="f-hol" x="287" y="117" width="18" height="18" rx="2"/>
+<path class="f-dot" d="M352 119.9l10.5 18.3h-21z"/>
+<circle class="f-acf" cx="410" cy="124" r="9"/>
+<rect class="f-hol" x="459" y="119" width="18" height="18" rx="2"/>
+<path class="f-nd" d="M110 160H490L366 262H234Z"/>
+<path class="f-dash" d="M168 206H432"/>
+<path class="f-dash" d="M206 234H394"/>
+<path class="f-lnt" d="M262 262L130 304"/>
+<path class="f-lnt" d="M300 262V304"/>
+<path class="f-lnt" d="M338 262L470 304"/>
+<rect class="f-nd" x="58" y="304" width="144" height="72" rx="12"/>
+<circle class="f-acf" cx="100" cy="326" r="9"/>
+<circle class="f-acf" cx="130" cy="324" r="9"/>
+<circle class="f-acf" cx="160" cy="326" r="9"/>
+<circle class="f-acf" cx="115" cy="356" r="9"/>
+<circle class="f-acf" cx="145" cy="356" r="9"/>
+<rect class="f-nd" x="228" y="304" width="144" height="72" rx="12"/>
+<path class="f-dot" d="M270 315.9l10.5 18.3h-21z"/>
+<path class="f-dot" d="M300 313.9l10.5 18.3h-21z"/>
+<path class="f-dot" d="M330 315.9l10.5 18.3h-21z"/>
+<path class="f-dot" d="M285 345.9l10.5 18.3h-21z"/>
+<path class="f-dot" d="M315 345.9l10.5 18.3h-21z"/>
+<rect class="f-nd" x="398" y="304" width="144" height="72" rx="12"/>
+<rect class="f-hol" x="431" y="317" width="18" height="18" rx="2"/>
+<rect class="f-hol" x="461" y="315" width="18" height="18" rx="2"/>
+<rect class="f-hol" x="491" y="317" width="18" height="18" rx="2"/>
+<rect class="f-hol" x="446" y="347" width="18" height="18" rx="2"/>
+<rect class="f-hol" x="476" y="347" width="18" height="18" rx="2"/>
+</svg><figcaption><b>Figure 1.</b> IPCAPS sorts people into groups without being told the groups in advance, pruning step by step (schematic, illustrative symbols). <span class="cr">Illustration: Biostatgen</span></figcaption></figure>
+
+  <div class="prose"><p>IPCAPS (iterative pruning to capture population structure) is an R package for finding groups of genetically similar people in SNP data without telling it the groups in advance. It works directly on genotype data and is meant for fine-level structure, the small differences between closely related groups.</p>
+<p>IPCAPS builds on the iterative pruning PCA (ipPCA) algorithm (Intarapanich et al., 2009; Limpiti et al., 2011). Each round it summarises the data with principal components and splits the samples using Gaussian mixture models and EM clustering, following Lebret et al. (2015). Then it repeats the process inside each new group. Before splitting, every round sets aside rough clusters and outliers with the <code>rubikclust()</code> function from the <a href="../2018-06-04-r-package-kris/">KRIS</a> package, so unusual individuals do not pull the groups apart.</p>
+<p>The method and its tests are described in a paper in <em>Source Code for Biology and Medicine</em> (2019, <a href="https://doi.org/10.1186/s13029-019-0072-6">doi:10.1186/s13029-019-0072-6</a>). For a plain-language walk through it, see <a href="../explained-ipcaps/">the explainer of this paper</a>.</p>
+<p><strong>Get it:</strong> source code and installation on <a href="https://github.com/kridsadakorn/ipcaps">GitHub</a>. The reference manual is at <a href="https://www.biostatgen.org/ipcaps/">biostatgen.org/ipcaps</a> and <a href="https://rdrr.io/cran/IPCAPS/">rdrr.io</a>.</p></div>
+  
+  
+  <section class="share" aria-labelledby="share-h">
+    <h2 id="share-h">Share this article</h2>
+    <ul class="share-list">
+      <li><button type="button" class="sh sh-native" hidden aria-label="Share this article using an app on your device">Share&hellip;</button></li>
+      <li><button type="button" class="sh sh-copy" hidden>Copy link</button></li>
+      <li><a class="sh" href="mailto:?subject=R%20Package%20IPCAPS&amp;body=R%20Package%20IPCAPS%0A%0Ahttps%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2018-06-11-r-package-ipcaps%2F" aria-label="Share by email">Email</a></li>
+      <li><a class="sh" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2018-06-11-r-package-ipcaps%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn (opens in a new tab)">LinkedIn</a></li><li><a class="sh" href="https://bsky.app/intent/compose?text=R%20Package%20IPCAPS%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2018-06-11-r-package-ipcaps%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Bluesky (opens in a new tab)">Bluesky</a></li><li><a class="sh" href="https://wa.me/?text=R%20Package%20IPCAPS%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2018-06-11-r-package-ipcaps%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp (opens in a new tab)">WhatsApp</a></li>
+    </ul>
+    <details class="share-more"><summary>More</summary>
+      <ul class="share-list"><li><a class="sh" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2018-06-11-r-package-ipcaps%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook (opens in a new tab)">Facebook</a></li><li><a class="sh" href="https://x.com/intent/post?text=R%20Package%20IPCAPS&amp;url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2018-06-11-r-package-ipcaps%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on X (opens in a new tab)">X</a></li><li><a class="sh" href="https://www.reddit.com/submit?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2018-06-11-r-package-ipcaps%2F&amp;title=R%20Package%20IPCAPS" target="_blank" rel="noopener noreferrer" aria-label="Share on Reddit (opens in a new tab)">Reddit</a></li><li><a class="sh" href="https://t.me/share/url?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2018-06-11-r-package-ipcaps%2F&amp;text=R%20Package%20IPCAPS" target="_blank" rel="noopener noreferrer" aria-label="Share on Telegram (opens in a new tab)">Telegram</a></li><li><a class="sh" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2018-06-11-r-package-ipcaps%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LINE (opens in a new tab)">LINE</a></li></ul>
+    </details>
+    <input class="sh-url" type="text" readonly hidden value="https://www.biostatgen.org/post/2018-06-11-r-package-ipcaps/" aria-label="Link to this article">
+    <p class="share-status" role="status" aria-live="polite"></p>
+  </section>
+  
+  <details class="cite"><summary>Cite this</summary><p>Chaichoompu, K. (2018). R Package IPCAPS. Biostatgen, 11 Jun 2018. https://www.biostatgen.org/post/2018-06-11-r-package-ipcaps/</p></details>
+  <aside class="bio" aria-label="About the author"><img src="../../img/portrait_small.jpeg" alt="" width="48" height="48" loading="lazy"><p><b>Kridsadakorn Chaichoompu</b> is a biostatistician and bioinformatician and the author of this site. <a href="../../about/">About the author &rarr;</a></p></aside>
+  
+  <section class="rel"><h2>Related</h2>
+    <a href="../../post/explained-ipcaps/"><span class="kicker" style="--c:var(--c-tools)">Bioinformatics Tools</span>IPCAPS: a free R tool for hidden population groups</a><a href="../../post/explained-multicore-speedup/"><span class="kicker" style="--c:var(--c-tools)">Bioinformatics Tools</span>Multicore speed-up: a 2007 recipe for programmers</a><a href="../../post/explained-wasp/"><span class="kicker" style="--c:var(--c-tools)">Bioinformatics Tools</span>A web tool for designing a simple DNA variant test</a>
+  </section>
+  
+  <nav class="pn" aria-label="Previous and next article">
+    <a href="../../post/2018-06-04-r-package-kris/" rel="prev">&larr; Previous: R Package KRIS</a>
+    <a href="../../post/2018-06-14-r-package-filest/" rel="next">Next: R package FILEST &rarr;</a>
+  </nav>
+</article>
+<script>
+(function(){
+var u=(document.querySelector('link[rel=canonical]')||{}).href||location.href.split(/[?#]/)[0],
+t=(document.querySelector('h1')||document).textContent,
+d=(document.querySelector('meta[name=description]')||{}).content||'',
+s=document.querySelector('.share-status'),i=document.querySelector('.sh-url'),
+n=document.querySelectorAll('.sh-native'),c=document.querySelector('.sh-copy'),m,k;
+function say(x){s.textContent=x;clearTimeout(m);m=setTimeout(function(){s.textContent=''},4000)}
+function fail(){i.hidden=false;i.focus();i.select();say('Could not copy. The address is selected, copy it manually.')}
+if(navigator.share){for(k=0;k<n.length;k++){n[k].hidden=false;n[k].addEventListener('click',function(){
+navigator.share({title:t,text:d,url:u}).catch(function(e){if(!e||e.name!=='AbortError')say('Sharing failed. Use the links instead.')})})}}
+if(c){c.hidden=false;c.addEventListener('click',function(){
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(function(){say('Link copied')},fail)}else{fail()}})}
+i.addEventListener('focus',function(){i.select()});
+})();
+</script>
+
+</main>
+
+<footer class="ft"><div class="in">
+  <div><h2>Biostatgen</h2><p>Biostatistics, bioinformatics and genomic AI. Written by Kridsadakorn Chaichoompu.</p></div>
+  <div><h2>Read</h2><ul><li><a href="../../">Home</a></li><li><a href="../../archive/">Archive</a></li></ul></div>
+  <div><h2>Research</h2><ul><li><a href="../../research/">Research &amp; software</a></li><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li></ul></div>
+  <div><h2>Site</h2><ul><li><a href="../../index.xml">RSS</a></li><li><a href="../../follow/">Follow</a></li><li><a href="../../privacy/">Privacy</a></li><li>&copy; 2026 Kridsadakorn Chaichoompu</li></ul></div>
+</div></footer>
+</body>
+</html>

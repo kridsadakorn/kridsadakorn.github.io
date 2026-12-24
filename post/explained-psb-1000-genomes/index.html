@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hidden genetic subgroups, one split at a time | Biostatgen</title>
+<meta name="description" content="A method called IPCAPS splits people into finer genetic groups without heavy computing. The study tests it on simulated data and on the 1000 Genomes Project.">
+<link rel="canonical" href="https://www.biostatgen.org/post/explained-psb-1000-genomes/">
+
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="Biostatgen">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hidden genetic subgroups, one split at a time | Biostatgen">
+<meta property="og:description" content="A method called IPCAPS splits people into finer genetic groups without heavy computing. The study tests it on simulated data and on the 1000 Genomes Project.">
+<meta property="og:url" content="https://www.biostatgen.org/post/explained-psb-1000-genomes/">
+<meta property="og:image" content="https://www.biostatgen.org/img/portrait_small.jpeg">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="alternate" type="application/rss+xml" title="Biostatgen" href="../../index.xml">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="article:published_time" content="2026-10-20">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Hidden genetic subgroups, one split at a time", "description": "A method called IPCAPS splits people into finer genetic groups without heavy computing. The study tests it on simulated data and on the 1000 Genomes Project.", "datePublished": "2026-10-20", "dateModified": "2026-10-20", "mainEntityOfPage": "https://www.biostatgen.org/post/explained-psb-1000-genomes/", "url": "https://www.biostatgen.org/post/explained-psb-1000-genomes/", "author": {"@type": "Person", "name": "Kridsadakorn Chaichoompu", "url": "https://www.biostatgen.org/about/"}, "publisher": {"@type": "Person", "name": "Kridsadakorn Chaichoompu"}, "keywords": "population structure, fine-scale clustering, IPCAPS, 1000 Genomes, unsupervised learning, PCA", "image": "https://www.biostatgen.org/img/covers/explained-psb-1000-genomes.svg", "inLanguage": "en", "about": {"@type": "ScholarlyArticle", "name": "Fine-scale subpopulation detection via an SNP-based unsupervised method: A case study on the 1000 Genomes Project resources", "url": "https://doi.org/10.1142/9789811270611_0023", "sameAs": "https://doi.org/10.1142/9789811270611_0023", "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1142/9789811270611_0023"}, "datePublished": "2023", "isPartOf": {"@type": "Periodical", "name": "Pacific Symposium on Biocomputing"}}, "citation": {"@type": "ScholarlyArticle", "name": "Fine-scale subpopulation detection via an SNP-based unsupervised method: A case study on the 1000 Genomes Project resources", "url": "https://doi.org/10.1142/9789811270611_0023", "sameAs": "https://doi.org/10.1142/9789811270611_0023", "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1142/9789811270611_0023"}, "datePublished": "2023", "isPartOf": {"@type": "Periodical", "name": "Pacific Symposium on Biocomputing"}}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="in">
+    <a class="brand" href="../../" aria-label="Biostatgen home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+        <rect width="34" height="34" rx="8" fill="#0b1220"/>
+        <path d="M10 6c0 8 14 8 14 11s-14 3-14 11" stroke="#8ea4ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M24 6c0 8-14 8-14 11s14 3 14 11" stroke="#fbfcfd" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>
+        <circle cx="17" cy="17" r="2.6" fill="#8ea4ff"/>
+      </svg>
+      <span><b>Biostatgen</b><small>Biostatistics · Bioinformatics · Genomic AI</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="../../archive/" aria-current="page">Articles</a>
+      <a href="../../research/">Research</a>
+      <a href="../../about/">About</a>
+      <a class="subscribe" href="../../follow/">Follow</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="art cat-c-population-genetics">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol>
+    <li><a href="../../">Home</a></li>
+    <li><a href="../../category/population-genetics/">Population Genetics</a></li>
+    <li aria-current="page">Hidden genetic subgroups, one split at a time</li>
+  </ol></nav>
+  <span class="kicker">Population Genetics · Paper explainer</span>
+  <h1>Hidden genetic subgroups, one split at a time</h1>
+  <p class="dek">A method called IPCAPS splits people into finer genetic groups without heavy computing. The study tests it on simulated data and on the 1000 Genomes Project.</p>
+  <div class="by"><img src="../../img/portrait_small.jpeg" alt="" width="38" height="38" loading="lazy"><div><b><a href="../../about/">Kridsadakorn Chaichoompu</a></b><br>Published <time datetime="2026-10-20">20 Oct 2026</time> · 3 min read</div>
+    <button type="button" class="sh sh-native sh-compact" hidden>Share</button></div>
+
+  <section class="tldr" aria-labelledby="short-h"><h2 id="short-h">In short</h2>
+    <ul><li>IPCAPS can find very small genetic subgroups without first working out haplotypes, which saves a lot of computing time.</li><li>On 1000 Genomes data it found 24 groups, a sign that the project&#39;s population labels are not uniform inside.</li></ul>
+  </section>
+  <figure class="fig" id="fig-1"><svg viewBox="0 0 600 400" role="img" aria-labelledby="f1t f1d" focusable="false"><title id="f1t">Figure 1</title><desc id="f1d">Schematic tree. A circle of 2,504 mixed people splits into two smaller groups; one stops, and the other is zoomed in on and splits again into two uniform groups. Unusual individuals are moved to a box labelled Odd ones out, and each end group is marked with a stop bar. The tree ends in 24 groups.</desc>
+<rect class="f-bg" width="600" height="400"/>
+<text class="f-l" x="20" y="40" text-anchor="start">Split, then zoom in</text>
+<text class="f-l" x="20" y="126" text-anchor="start">2,504 people</text>
+<ellipse class="f-nd" cx="95" cy="200" rx="55" ry="55"/>
+<circle class="f-acf" cx="97.3" cy="230.9" r="6"/>
+<rect class="f-hol" x="67.2" y="218.3" width="11" height="11"/>
+<path class="f-dot" d="M87.4 186.4l-6.5 11h13z"/>
+<circle class="f-acf" cx="133.3" cy="203.2" r="6"/>
+<rect class="f-hol" x="104.5" y="169.7" width="11" height="11"/>
+<path class="f-dot" d="M69.1 164.7l-6.5 11h13z"/>
+<circle class="f-acf" cx="59.2" cy="194.8" r="6"/>
+<rect class="f-hol" x="81.8" y="155.9" width="11" height="11"/>
+<path class="f-dot" d="M56.8 207.9l-6.5 11h13z"/>
+<circle class="f-acf" cx="104.5" cy="191" r="6"/>
+<rect class="f-hol" x="102.3" y="209.3" width="11" height="11"/>
+<path class="f-dot" d="M126.9 213.8l-6.5 11h13z"/>
+<circle class="f-acf" cx="81.2" cy="208.7" r="6"/>
+<rect class="f-hol" x="117.3" y="183.6" width="11" height="11"/>
+<path class="f-dot" d="M113.3 231.6l-6.5 11h13z"/>
+<circle class="f-acf" cx="82.1" cy="237.5" r="6"/>
+<rect class="f-hol" x="121.2" y="167.7" width="11" height="11"/>
+<path class="f-dot" d="M104.4 154l-6.5 11h13z"/>
+<circle class="f-acf" cx="94.7" cy="176.3" r="6"/>
+<rect class="f-hol" x="67.8" y="180.6" width="11" height="11"/>
+<path class="f-dot" d="M114.6 194.8l-6.5 11h13z"/>
+<circle class="f-acf" cx="95.8" cy="204.5" r="6"/>
+<path class="f-ln" d="M150 200H187V100H222M187 200V265H222"/>
+<ellipse class="f-nd" cx="260" cy="100" rx="38" ry="38"/>
+<circle class="f-acf" cx="244" cy="84.4" r="6"/>
+<circle class="f-acf" cx="267.1" cy="75.8" r="6"/>
+<circle class="f-acf" cx="277.4" cy="103.2" r="6"/>
+<circle class="f-acf" cx="267.1" cy="94.9" r="6"/>
+<circle class="f-acf" cx="247.3" cy="102.5" r="6"/>
+<circle class="f-acf" cx="255.4" cy="124.5" r="6"/>
+<circle class="f-acf" cx="263" cy="111.7" r="6"/>
+<circle class="f-acf" cx="270.7" cy="123.1" r="6"/>
+<circle class="f-acf" cx="282.8" cy="89.2" r="6"/>
+<ellipse class="f-nd" cx="260" cy="265" rx="38" ry="38"/>
+<rect class="f-hol" x="260.8" y="236.8" width="11" height="11"/>
+<path class="f-dot" d="M246.8 260.2l-6.5 11h13z"/>
+<rect class="f-hol" x="275.7" y="259.6" width="11" height="11"/>
+<path class="f-dot" d="M244.1 275.3l-6.5 11h13z"/>
+<rect class="f-hol" x="251.2" y="282.5" width="11" height="11"/>
+<path class="f-dot" d="M269.6 265.4l-6.5 11h13z"/>
+<rect class="f-hol" x="241.1" y="242.4" width="11" height="11"/>
+<path class="f-dot" d="M260.6 255.7l-6.5 11h13z"/>
+<rect class="f-hol" x="272.7" y="278.1" width="11" height="11"/>
+<path class="f-dot" d="M281 245.9l-6.5 11h13z"/>
+<circle class="f-ln" cx="298" cy="296" r="11"/>
+<path class="f-ln" d="M306 304l9 9"/>
+<text class="f-l" x="304" y="338" text-anchor="middle">Zoom in</text>
+<path class="f-ln" d="M298 265H345V215H404M345 265V300H404"/>
+<ellipse class="f-nd" cx="430" cy="215" rx="26" ry="26"/>
+<rect class="f-hol" x="421.7" y="215.1" width="11" height="11"/>
+<rect class="f-hol" x="435.1" y="213.6" width="11" height="11"/>
+<rect class="f-hol" x="413.7" y="198.3" width="11" height="11"/>
+<rect class="f-hol" x="428.2" y="196.6" width="11" height="11"/>
+<rect class="f-hol" x="409.1" y="211.6" width="11" height="11"/>
+<rect class="f-hol" x="426.8" y="225" width="11" height="11"/>
+<ellipse class="f-nd" cx="430" cy="300" rx="26" ry="26"/>
+<path class="f-dot" d="M432.3 309.5l-6.5 11h13z"/>
+<path class="f-dot" d="M436.8 298.1l-6.5 11h13z"/>
+<path class="f-dot" d="M423.2 285.6l-6.5 11h13z"/>
+<path class="f-dot" d="M419.2 297.3l-6.5 11h13z"/>
+<path class="f-dot" d="M436.3 284.5l-6.5 11h13z"/>
+<path class="f-dot" d="M445.5 291l-6.5 11h13z"/>
+<rect class="f-acf" x="309" y="85" width="6" height="30" rx="2"/>
+<rect class="f-acf" x="467" y="200" width="6" height="30" rx="2"/>
+<rect class="f-acf" x="467" y="285" width="6" height="30" rx="2"/>
+<text class="f-l" x="330" y="108" text-anchor="start">Stop: too alike</text>
+<path class="f-dash" d="M95 258V312"/>
+<path class="f-ln" d="M87 304l8 9 8-9"/>
+<rect class="f-nd" x="25" y="316" width="190" height="68" rx="12"/>
+<circle class="f-dot" cx="75" cy="338" r="3.5"/>
+<circle class="f-dot" cx="120" cy="338" r="3.5"/>
+<circle class="f-dot" cx="165" cy="338" r="3.5"/>
+<text class="f-l" x="120" y="374" text-anchor="middle">Odd ones out</text>
+<text class="f-l" x="580" y="385" text-anchor="end">24 groups in all</text>
+</svg><figcaption><b>Figure 1.</b> The method splits people into groups, zooms into each group and repeats until the groups are too alike to separate (illustrative dots, not real data). <span class="cr">Illustration: Biostatgen, based on <a href="https://doi.org/10.1142/9789811270611_0023" rel="noopener">Fine-scale subpopulation detection via an SNP-based unsupervised method: A case study on the 1000 Genomes Project resources</a></span></figcaption></figure>
+  <section class="glance" aria-label="Paper at a glance">
+    <span>Pacific Symposium on Biocomputing, 2023</span>
+    <span aria-hidden="true">&middot;</span><span>Free to read</span>
+    
+    <a class="btn" href="https://doi.org/10.1142/9789811270611_0023" rel="noopener">Read the paper<span class="sr"> (opens the publisher site via DOI)</span> <span aria-hidden="true">&rarr;</span></a>
+  </section>
+
+  <div class="prose"><p>Some groups of people are so genetically alike that ordinary methods cannot tell them apart. They might come from the same region, for example. The differences are tiny, but they matter when researchers want to study a disease in a uniform group.</p>
+<p>The usual route to finding such groups starts with haplotypes. A haplotype is a set of neighbouring DNA variants that are inherited together on one copy of a chromosome. Working these out takes a lot of computing time. This study asked whether a method could find fine-scale subgroups from SNP data alone, without that step. A SNP, pronounced "snip", is a single position in DNA where people commonly differ by one letter.</p>
+<h2>A method that keeps zooming in</h2>
+<p>The method is called IPCAPS. It uses principal component analysis, or PCA, a way of summarising thousands of SNPs into a few axes that capture the main differences between people. IPCAPS runs PCA, splits the people into groups, and then repeats the process inside each group.</p>
+<p>At each round it sets aside outliers, people who do not fit any group well, using a method called RubikClust. That keeps them from distorting the groups. The method is also unsupervised, which means it finds groups without being told in advance who belongs where.</p>
+<p>Three stopping rules decide when to stop splitting. One is a flatness check on the PCA results, called EigenFit. The second is a minimum genetic distance between groups, measured by a number called FST. The third is a minimum group size.</p>
+<h2>Tested on simulated people first</h2>
+<p>The team built artificial data with their own tool, FILEST, so that the true groups were known. Each population had 500 individuals and 10,000 SNPs, and each setting was repeated 100 times. They compared IPCAPS with three other methods that also split groups step by step: ipPCA, SHIPS and iNJclust. A score called the adjusted Rand index measured how well each method matched the truth, with 1 meaning a perfect match.</p>
+<p>The first test used one homogeneous population, where the right answer is a single group. Only IPCAPS and SHIPS returned one group, with an average score of 1. The method ipPCA forced two groups. The method iNJclust returned 174.79 groups on average.</p>
+<p>The second test used populations that differed by small amounts. IPCAPS reached full accuracy at an FST of 0.002 in all the settings, while the other methods did less well at that distance. Every method lost accuracy as the groups became more alike, and IPCAPS lost the least. When outliers were added, IPCAPS stayed close to its performance without them and found the most outliers.</p>
+<p>Speed was the third test. With 10,000 individuals, ipPCA took more than 24,000 seconds and IPCAPS about 2,000 seconds. With 100,000 SNPs, both took under about 150 seconds.</p>
+<h2>What it found in the 1000 Genomes Project</h2>
+<p>The 1000 Genomes Project is a public reference collection of human genomes. The team started with 3,609 individuals from 26 populations. After quality control, 2,504 individuals and 127,526 SNPs remained.</p>
+<p>IPCAPS produced 24 groups, with outliers left out. Some matched the project's labels and some did not. Peruvian (PEL) samples split into two groups, linked to differing European ancestry. Finnish (FIN) samples formed their own group. The British (GBR) and CEU samples fell together. Two Chinese populations, CHB and CHS, were not separated.</p>
+<p>The team compared these groups with ADMIXTURE, a program that estimates each person's ancestry proportions. The authors say the fine structure points to heterogeneity inside the 1000 Genomes labels.</p>
+<h2>Why it matters, and the limits</h2>
+<p>The authors say that finding uniform subgroups matters for precision medicine, for genome-wide association studies (scans that look for DNA variants linked to a trait), and for drug-target work. IPCAPS gives a way to see fine structure without the heavy haplotype computing. They recommend using ADMIXTURE alongside it to interpret the groups.</p>
+<p>The paper also names limits. Performance falls when groups are closer than an FST of 0.002. Results depend on settings such as the group-size cutoff and the FST threshold, which trade many small groups against fewer large ones. Finding the SNPs that tell the groups apart was beyond the scope of the study.</p>
+<p>The study was published in the Pacific Symposium on Biocomputing, volume 28, in 2023, and it is free to read. Kridsadakorn Chaichoompu is the first author.</p></div>
+  
+  <section class="terms" aria-labelledby="terms-h"><h2 id="terms-h">Key terms</h2>
+    <dl><div><dt>SNP</dt><dd>A single position in DNA where people commonly differ by one letter.</dd></div><div><dt>Population substructure</dt><dd>Subtle genetic groupings inside what looks like one population.</dd></div><div><dt>PCA (principal component analysis)</dt><dd>A way of summarising thousands of SNPs into a few axes that capture the main differences between people.</dd></div><div><dt>FST</dt><dd>A number measuring how genetically different two groups are, where 0 means identical and larger values mean more different.</dd></div><div><dt>Outlier</dt><dd>A person who does not fit any group well.</dd></div><div><dt>Unsupervised</dt><dd>A way of finding groups without being told in advance who belongs where.</dd></div></dl>
+  </section>
+  
+  <p class="kw"><span>Keywords</span> population structure · fine-scale clustering · IPCAPS · 1000 Genomes · unsupervised learning · PCA</p>
+  <section class="share" aria-labelledby="share-h">
+    <h2 id="share-h">Share this article</h2>
+    <ul class="share-list">
+      <li><button type="button" class="sh sh-native" hidden aria-label="Share this article using an app on your device">Share&hellip;</button></li>
+      <li><button type="button" class="sh sh-copy" hidden>Copy link</button></li>
+      <li><a class="sh" href="mailto:?subject=Hidden%20genetic%20subgroups%2C%20one%20split%20at%20a%20time&amp;body=Hidden%20genetic%20subgroups%2C%20one%20split%20at%20a%20time%0A%0Ahttps%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-psb-1000-genomes%2F" aria-label="Share by email">Email</a></li>
+      <li><a class="sh" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-psb-1000-genomes%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn (opens in a new tab)">LinkedIn</a></li><li><a class="sh" href="https://bsky.app/intent/compose?text=Hidden%20genetic%20subgroups%2C%20one%20split%20at%20a%20time%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-psb-1000-genomes%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Bluesky (opens in a new tab)">Bluesky</a></li><li><a class="sh" href="https://wa.me/?text=Hidden%20genetic%20subgroups%2C%20one%20split%20at%20a%20time%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-psb-1000-genomes%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp (opens in a new tab)">WhatsApp</a></li>
+    </ul>
+    <details class="share-more"><summary>More</summary>
+      <ul class="share-list"><li><a class="sh" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-psb-1000-genomes%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook (opens in a new tab)">Facebook</a></li><li><a class="sh" href="https://x.com/intent/post?text=Hidden%20genetic%20subgroups%2C%20one%20split%20at%20a%20time&amp;url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-psb-1000-genomes%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on X (opens in a new tab)">X</a></li><li><a class="sh" href="https://www.reddit.com/submit?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-psb-1000-genomes%2F&amp;title=Hidden%20genetic%20subgroups%2C%20one%20split%20at%20a%20time" target="_blank" rel="noopener noreferrer" aria-label="Share on Reddit (opens in a new tab)">Reddit</a></li><li><a class="sh" href="https://t.me/share/url?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-psb-1000-genomes%2F&amp;text=Hidden%20genetic%20subgroups%2C%20one%20split%20at%20a%20time" target="_blank" rel="noopener noreferrer" aria-label="Share on Telegram (opens in a new tab)">Telegram</a></li><li><a class="sh" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-psb-1000-genomes%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LINE (opens in a new tab)">LINE</a></li></ul>
+    </details>
+    <input class="sh-url" type="text" readonly hidden value="https://www.biostatgen.org/post/explained-psb-1000-genomes/" aria-label="Link to this article">
+    <p class="share-status" role="status" aria-live="polite"></p>
+  </section>
+  
+  <section class="src"><h2>Sources</h2><ol><li>Chaichoompu K, Wilantho A, Wangkumhang P, Tongsima S, Cavadas B, Pereira L, Van Steen K. Fine-scale subpopulation detection via an SNP-based unsupervised method: A case study on the 1000 Genomes Project resources. Pacific Symposium on Biocomputing 2023;28:245-256. <a href="https://doi.org/10.1142/9789811270611_0023" rel="noopener">doi:10.1142/9789811270611_0023</a></li><li><a href="https://orbi.uliege.be/handle/2268/300388" rel="noopener">Open access full text on ORBi, University of Liege</a></li></ol></section>
+  
+  <details class="cite"><summary>Cite this</summary><p>Chaichoompu, K. (2026). Hidden genetic subgroups, one split at a time. Biostatgen, 20 Oct 2026. https://www.biostatgen.org/post/explained-psb-1000-genomes/</p></details>
+  <aside class="bio" aria-label="About the author"><img src="../../img/portrait_small.jpeg" alt="" width="48" height="48" loading="lazy"><p><b>Kridsadakorn Chaichoompu</b> is a biostatistician and bioinformatician and the author of this site. <a href="../../about/">About the author &rarr;</a></p></aside>
+  
+  <section class="rel"><h2>Related</h2>
+    <a href="../../post/explained-rab32-parkinsons/"><span class="kicker" style="--c:var(--c-pop)">Population Genetics</span>Does a rare Parkinson&#39;s variant share one ancestor?</a><a href="../../post/explained-western-african/"><span class="kicker" style="--c:var(--c-pop)">Population Genetics</span>Do ethnic labels match genetics in Western Africa?</a><a href="../../post/explained-thai-population/"><span class="kicker" style="--c:var(--c-pop)">Population Genetics</span>What DNA says about the people of Thailand</a>
+  </section>
+  
+  <nav class="pn" aria-label="Previous and next article">
+    <a href="../../post/explained-scib-benchmark/" rel="prev">&larr; Previous: Which tools merge single-cell data from many labs?</a>
+    <a href="../../post/explained-rab32-parkinsons/" rel="next">Next: Does a rare Parkinson&#39;s variant share one ancestor? &rarr;</a>
+  </nav>
+</article>
+<script>
+(function(){
+var u=(document.querySelector('link[rel=canonical]')||{}).href||location.href.split(/[?#]/)[0],
+t=(document.querySelector('h1')||document).textContent,
+d=(document.querySelector('meta[name=description]')||{}).content||'',
+s=document.querySelector('.share-status'),i=document.querySelector('.sh-url'),
+n=document.querySelectorAll('.sh-native'),c=document.querySelector('.sh-copy'),m,k;
+function say(x){s.textContent=x;clearTimeout(m);m=setTimeout(function(){s.textContent=''},4000)}
+function fail(){i.hidden=false;i.focus();i.select();say('Could not copy. The address is selected, copy it manually.')}
+if(navigator.share){for(k=0;k<n.length;k++){n[k].hidden=false;n[k].addEventListener('click',function(){
+navigator.share({title:t,text:d,url:u}).catch(function(e){if(!e||e.name!=='AbortError')say('Sharing failed. Use the links instead.')})})}}
+if(c){c.hidden=false;c.addEventListener('click',function(){
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(function(){say('Link copied')},fail)}else{fail()}})}
+i.addEventListener('focus',function(){i.select()});
+})();
+</script>
+
+</main>
+
+<footer class="ft"><div class="in">
+  <div><h2>Biostatgen</h2><p>Biostatistics, bioinformatics and genomic AI. Written by Kridsadakorn Chaichoompu.</p></div>
+  <div><h2>Read</h2><ul><li><a href="../../">Home</a></li><li><a href="../../archive/">Archive</a></li></ul></div>
+  <div><h2>Research</h2><ul><li><a href="../../research/">Research &amp; software</a></li><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li></ul></div>
+  <div><h2>Site</h2><ul><li><a href="../../index.xml">RSS</a></li><li><a href="../../follow/">Follow</a></li><li><a href="../../privacy/">Privacy</a></li><li>&copy; 2026 Kridsadakorn Chaichoompu</li></ul></div>
+</div></footer>
+</body>
+</html>

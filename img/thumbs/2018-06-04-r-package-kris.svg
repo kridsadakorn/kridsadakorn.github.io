@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><style>.f-bg{fill:none}.f-l{fill:#0b1220;font:600 26px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-h{fill:#0b1220;font:700 30px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-s{fill:#0b1220;font:400 22px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;opacity:.85}.f-ln{stroke:#5d6878;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-nd{fill:#f1f4f8;stroke:#5d6878;stroke-width:2}.f-ac{fill:#0a7462;fill-opacity:.14;stroke:#0a7462;stroke-width:2.5}.f-dot{fill:#5d6878;stroke:#5d6878;stroke-width:3}.f-acf{fill:#0a7462;stroke:#0a7462;stroke-width:2}.f-hol{fill:#ffffff;stroke:#5d6878;stroke-width:2.5}.f-dash{stroke:#5d6878;stroke-width:2;stroke-dasharray:6 6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-acl{stroke:#0a7462;stroke-width:3;fill:none;stroke-linecap:round}.f-acd{stroke:#0a7462;stroke-width:3;stroke-dasharray:7 6;fill:none;stroke-linecap:round}.f-soft{fill:#f1f4f8;stroke:none}.f-gr{fill:#5d6878;fill-opacity:.2;stroke:none}.f-gr2{fill:#5d6878;fill-opacity:.45;stroke:none}.f-pan{fill:#0a7462;fill-opacity:.1;stroke:none}.f-acs{fill:#0a7462;fill-opacity:.3;stroke:none}.f-gap{stroke:#ffffff;stroke-width:3;stroke-linejoin:round}.f-pp{fill:#5d6878;stroke:none}.f-ppa{fill:#0a7462;stroke:none}.f-lnt{stroke:#5d6878;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-aclt{stroke:#0a7462;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-ch{fill:#0b1220;font:700 26px ui-monospace,"SF Mono",Menlo,monospace}.f-big{fill:#0a7462;font:700 110px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.tb{fill:#ffffff}@media (prefers-color-scheme:dark){.f-bg{fill:none}.f-l{fill:#f1f5fb;font:600 26px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-h{fill:#f1f5fb;font:700 30px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-s{fill:#f1f5fb;font:400 22px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;opacity:.85}.f-ln{stroke:#93a0b2;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-nd{fill:#152031;stroke:#93a0b2;stroke-width:2}.f-ac{fill:#4fd1b4;fill-opacity:.14;stroke:#4fd1b4;stroke-width:2.5}.f-dot{fill:#93a0b2;stroke:#93a0b2;stroke-width:3}.f-acf{fill:#4fd1b4;stroke:#4fd1b4;stroke-width:2}.f-hol{fill:#111a27;stroke:#93a0b2;stroke-width:2.5}.f-dash{stroke:#93a0b2;stroke-width:2;stroke-dasharray:6 6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-acl{stroke:#4fd1b4;stroke-width:3;fill:none;stroke-linecap:round}.f-acd{stroke:#4fd1b4;stroke-width:3;stroke-dasharray:7 6;fill:none;stroke-linecap:round}.f-soft{fill:#152031;stroke:none}.f-gr{fill:#93a0b2;fill-opacity:.2;stroke:none}.f-gr2{fill:#93a0b2;fill-opacity:.45;stroke:none}.f-pan{fill:#4fd1b4;fill-opacity:.1;stroke:none}.f-acs{fill:#4fd1b4;fill-opacity:.3;stroke:none}.f-gap{stroke:#111a27;stroke-width:3;stroke-linejoin:round}.f-pp{fill:#93a0b2;stroke:none}.f-ppa{fill:#4fd1b4;stroke:none}.f-lnt{stroke:#93a0b2;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-aclt{stroke:#4fd1b4;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-ch{fill:#f1f5fb;font:700 26px ui-monospace,"SF Mono",Menlo,monospace}.f-big{fill:#4fd1b4;font:700 110px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.tb{fill:#111a27}}</style><rect class="tb" x="0" y="0" width="600" height="400"/>
+<rect class="f-bg" width="600" height="400"/>
+<text class="f-h" x="30" y="44" text-anchor="start">KRIS</text>
+<rect class="f-nd" x="68" y="70" width="124" height="176" rx="12"/>
+<rect class="f-nd" x="238" y="70" width="124" height="176" rx="12"/>
+<rect class="f-nd" x="408" y="70" width="124" height="176" rx="12"/>
+<path class="f-lnt" d="M96 200L166 110"/>
+<circle class="f-acf" cx="100" cy="130" r="8"/>
+<circle class="f-acf" cx="122" cy="150" r="8"/>
+<circle class="f-acf" cx="146" cy="126" r="8"/>
+<circle class="f-hol" cx="112" cy="176" r="8"/>
+<circle class="f-hol" cx="142" cy="184" r="8"/>
+<circle class="f-hol" cx="160" cy="160" r="8"/>
+<circle class="f-hol" cx="280" cy="150" r="34"/>
+<circle class="f-ac" cx="320" cy="150" r="34"/>
+<path class="f-ln" d="M262 214H338"/>
+<rect class="f-hol" x="440" y="130" width="56" height="74" rx="6"/>
+<rect class="f-hol" x="454" y="116" width="56" height="74" rx="6"/>
+<rect class="f-ac" x="468" y="102" width="56" height="74" rx="6"/>
+<path class="f-ln" d="M478 128h36M478 144h36M478 160h22"/>
+<rect class="f-gr2" x="24" y="232" width="552" height="22" rx="8"/>
+<rect class="f-nd" x="40" y="254" width="520" height="120" rx="12"/>
+<text class="f-l" x="130" y="328" text-anchor="middle">PCA</text>
+<text class="f-l" x="300" y="328" text-anchor="middle">Fst</text>
+<text class="f-l" x="470" y="328" text-anchor="middle">PLINK</text>
+</svg>

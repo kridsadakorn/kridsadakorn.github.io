@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Biostatgen</title>
+<link>https://www.biostatgen.org/</link>
+<description>Biostatgen is the website of Dr. Kridsadakorn Chaichoompu: articles, software and publications in biostatistics, bioinformatics and statistical genetics.</description>
+<language>en</language>
+<atom:link href="https://www.biostatgen.org/index.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>Thu, 24 Dec 2026 20:40:21 +0000</lastBuildDate>
+<item>
+<title>Does a rare Parkinson&#39;s variant share one ancestor?</title>
+<link>https://www.biostatgen.org/post/explained-rab32-parkinsons/</link>
+<guid isPermaLink="true">https://www.biostatgen.org/post/explained-rab32-parkinsons/</guid>
+<pubDate>Tue, 17 Nov 2026 12:00:00 +0000</pubDate>
+<category>Population Genetics</category>
+<description>A search of more than 180,000 people shows where a rare RAB32 gene change linked to Parkinson&#39;s disease is found, and why carriers seem to share one ancestor.</description>
+</item>
+<item>
+<title>Hidden genetic subgroups, one split at a time</title>
+<link>https://www.biostatgen.org/post/explained-psb-1000-genomes/</link>
+<guid isPermaLink="true">https://www.biostatgen.org/post/explained-psb-1000-genomes/</guid>
+<pubDate>Tue, 20 Oct 2026 12:00:00 +0000</pubDate>
+<category>Population Genetics</category>
+<description>A method called IPCAPS splits people into finer genetic groups without heavy computing. The study tests it on simulated data and on the 1000 Genomes Project.</description>
+</item>
+<item>
+<title>Which tools merge single-cell data from many labs?</title>
+<link>https://www.biostatgen.org/post/explained-scib-benchmark/</link>
+<guid isPermaLink="true">https://www.biostatgen.org/post/explained-scib-benchmark/</guid>
+<pubDate>Tue, 15 Sep 2026 12:00:00 +0000</pubDate>
+<category>Single-cell &amp; Epigenomics</category>
+<description>A large benchmark compared 16 tools that merge single-cell datasets from different labs, scoring how well each removes technical noise and keeps real biology.</description>
+</item>
+<item>
+<title>One toolkit for the epigenome in single cells</title>
+<link>https://www.biostatgen.org/post/explained-episcanpy/</link>
+<guid isPermaLink="true">https://www.biostatgen.org/post/explained-episcanpy/</guid>
+<pubDate>Tue, 18 Aug 2026 12:00:00 +0000</pubDate>
+<category>Single-cell &amp; Epigenomics</category>
+<description>EpiScanpy is a free Python toolkit that analyses DNA methylation and open chromatin in single cells, using the same workflow popular for gene-expression data.</description>
+</item>
+<item>
+<title>Do ethnic labels match genetics in Western Africa?</title>
+<link>https://www.biostatgen.org/post/explained-western-african/</link>
+<guid isPermaLink="true">https://www.biostatgen.org/post/explained-western-african/</guid>
+<pubDate>Tue, 21 Jul 2026 12:00:00 +0000</pubDate>
+<category>Population Genetics</category>
+<description>A fast method found 12 genetic groups among 1,396 people labelled as 25 ethnic groups in Western Africa, including structure that standard PCA missed.</description>
+</item>
+<item>
+<title>Mixed ancestry can create false gene-gene links</title>
+<link>https://www.biostatgen.org/post/explained-epistasis-structured/</link>
+<guid isPermaLink="true">https://www.biostatgen.org/post/explained-epistasis-structured/</guid>
+<pubDate>Tue, 16 Jun 2026 12:00:00 +0000</pubDate>
+<category>Biostatistics</category>
+<description>Gene-gene interactions may help explain Crohn&#39;s disease, but mixed ancestry can create false ones. An ancestry correction cut the list of pairs from 152 to 109.</description>
+</item>
+<item>
+<title>IPCAPS: a free R tool for hidden population groups</title>
+<link>https://www.biostatgen.org/post/explained-ipcaps/</link>
+<guid isPermaLink="true">https://www.biostatgen.org/post/explained-ipcaps/</guid>
+<pubDate>Tue, 19 May 2026 12:00:00 +0000</pubDate>
+<category>Bioinformatics Tools</category>
+<description>IPCAPS is a free R package that splits people into genetically similar groups, step by step, and sets aside outliers so they do not distort the result.</description>
+</item>
+<item>
+<title>Why the way you run PCA can change the answer</title>
+<link>https://www.biostatgen.org/post/explained-pca-review/</link>
+<guid isPermaLink="true">https://www.biostatgen.org/post/explained-pca-review/</guid>
+<pubDate>Tue, 21 Apr 2026 12:00:00 +0000</pubDate>
+<category>Biostatistics</category>
+<description>A plain-language guide to a review of principal component analysis in genetics: what it does, where it can mislead, and why the choices you make matter.</description>
+</item>
+<item>
+<title>What DNA says about the people of Thailand</title>
+<link>https://www.biostatgen.org/post/explained-thai-population/</link>
+<guid isPermaLink="true">https://www.biostatgen.org/post/explained-thai-population/</guid>
+<pubDate>Tue, 17 Mar 2026 12:00:00 +0000</pubDate>
+<category>Population Genetics</category>
+<description>A plain explanation of a study of 992 Thai people and 438,503 DNA markers that found four subtle genetic groups and what they may say about past migration.</description>
+</item>
+<item>
+<title>Finding hidden groups in DNA, one layer at a time</title>
+<link>https://www.biostatgen.org/post/explained-ippca/</link>
+<guid isPermaLink="true">https://www.biostatgen.org/post/explained-ippca/</guid>
+<pubDate>Tue, 17 Feb 2026 12:00:00 +0000</pubDate>
+<category>Population Genetics</category>
+<description>A plain explanation of ipPCA, a method that splits genetic data into groups without being told who is who, and how it performed against older programs.</description>
+</item>
+<item>
+<title>Multicore speed-up: a 2007 recipe for programmers</title>
+<link>https://www.biostatgen.org/post/explained-multicore-speedup/</link>
+<guid isPermaLink="true">https://www.biostatgen.org/post/explained-multicore-speedup/</guid>
+<pubDate>Tue, 20 Jan 2026 12:00:00 +0000</pubDate>
+<category>Bioinformatics Tools</category>
+<description>A plain explanation of a 2007 method note on making bioinformatics software use multicore processors, with no speed-up figures reported in the paper itself.</description>
+</item>
+<item>
+<title>A web tool for designing a simple DNA variant test</title>
+<link>https://www.biostatgen.org/post/explained-wasp/</link>
+<guid isPermaLink="true">https://www.biostatgen.org/post/explained-wasp/</guid>
+<pubDate>Tue, 16 Dec 2025 12:00:00 +0000</pubDate>
+<category>Bioinformatics Tools</category>
+<description>A plain explanation of WASP, a 2007 web tool that designs allele-specific PCR primers for reading a person&#39;s version of a DNA variant from a gene name.</description>
+</item>
+<item>
+<title>Speeding up ClustalW on Intel multicore chips</title>
+<link>https://www.biostatgen.org/post/explained-mt-clustalw-intel/</link>
+<guid isPermaLink="true">https://www.biostatgen.org/post/explained-mt-clustalw-intel/</guid>
+<pubDate>Tue, 18 Nov 2025 12:00:00 +0000</pubDate>
+<category>Bioinformatics Tools</category>
+<description>A plain explanation of a 2006 conference paper on tuning a multithreaded ClustalW for Intel multicore chips, with the speed claim taken from its summary.</description>
+</item>
+<item>
+<title>Teaching ClustalW to share work across cores</title>
+<link>https://www.biostatgen.org/post/explained-mt-clustalw/</link>
+<guid isPermaLink="true">https://www.biostatgen.org/post/explained-mt-clustalw/</guid>
+<pubDate>Tue, 21 Oct 2025 12:00:00 +0000</pubDate>
+<category>Bioinformatics Tools</category>
+<description>A plain explanation of MT-ClustalW, a 2006 version of ClustalW that spreads one slow stage of sequence alignment across several processor cores of one PC.</description>
+</item>
+<item>
+<title>Python Package EpiScanpy</title>
+<link>https://www.biostatgen.org/post/2020-11-30-python-package-episcanpy/</link>
+<guid isPermaLink="true">https://www.biostatgen.org/post/2020-11-30-python-package-episcanpy/</guid>
+<pubDate>Mon, 30 Nov 2020 12:00:00 +0000</pubDate>
+<category>Single-cell &amp; Epigenomics</category>
+<description>EpiScanpy is a Python toolkit for single-cell open chromatin (scATAC-seq) and single-cell DNA methylation data, built as the epigenomic extension of Scanpy.</description>
+</item>
+<item>
+<title>Western African inhabitants</title>
+<link>https://www.biostatgen.org/post/2020-08-15-western-african/</link>
+<guid isPermaLink="true">https://www.biostatgen.org/post/2020-08-15-western-african/</guid>
+<pubDate>Sat, 15 Aug 2020 12:00:00 +0000</pubDate>
+<category>Population Genetics</category>
+<description>In 1,396 people from 25 Western African ethnic groups, IPCAPS found 12 genetic groups, including fine-scale structure that ethnic labels do not show.</description>
+</item>
+<item>
+<title>Capturing fine-scale structure</title>
+<link>https://www.biostatgen.org/post/2019-04-17-capturing-fine-scale-structure/</link>
+<guid isPermaLink="true">https://www.biostatgen.org/post/2019-04-17-capturing-fine-scale-structure/</guid>
+<pubDate>Wed, 17 Apr 2019 12:00:00 +0000</pubDate>
+<category>Population Genetics</category>
+<description>IPCAPS, a free R package for finding groups of genetically similar people, is now described in Source Code for Biology and Medicine.</description>
+</item>
+<item>
+<title>R package FILEST</title>
+<link>https://www.biostatgen.org/post/2018-06-14-r-package-filest/</link>
+<guid isPermaLink="true">https://www.biostatgen.org/post/2018-06-14-r-package-filest/</guid>
+<pubDate>Thu, 14 Jun 2018 12:00:00 +0000</pubDate>
+<category>Population Genetics</category>
+<description>FILEST is an R package that simulates SNP data for several populations, with the genetic distance between them set by Fst, for testing population structure and GWAS methods.</description>
+</item>
+<item>
+<title>R Package IPCAPS</title>
+<link>https://www.biostatgen.org/post/2018-06-11-r-package-ipcaps/</link>
+<guid isPermaLink="true">https://www.biostatgen.org/post/2018-06-11-r-package-ipcaps/</guid>
+<pubDate>Mon, 11 Jun 2018 12:00:00 +0000</pubDate>
+<category>Bioinformatics Tools</category>
+<description>IPCAPS is an R package that finds fine-level population structure in SNP data by splitting samples into groups step by step, without labels.</description>
+</item>
+<item>
+<title>R Package KRIS</title>
+<link>https://www.biostatgen.org/post/2018-06-04-r-package-kris/</link>
+<guid isPermaLink="true">https://www.biostatgen.org/post/2018-06-04-r-package-kris/</guid>
+<pubDate>Mon, 04 Jun 2018 12:00:00 +0000</pubDate>
+<category>Bioinformatics Tools</category>
+<description>KRIS is an R package of everyday helpers for genetic data analysis: principal components, Fst, PLINK files, 3D scatter plots and quick outlier detection.</description>
+</item>
+<item>
+<title>Sub-populations of Thailand</title>
+<link>https://www.biostatgen.org/post/2013-12-18-sub-populations-of-thailand/</link>
+<guid isPermaLink="true">https://www.biostatgen.org/post/2013-12-18-sub-populations-of-thailand/</guid>
+<pubDate>Wed, 18 Dec 2013 12:00:00 +0000</pubDate>
+<category>Population Genetics</category>
+<description>A PLoS ONE study of 992 Thai individuals finds that Thais are genetically distinct from other Asian populations and form four sub-groups within the country.</description>
+</item>
+</channel>
+</rss>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><style>.f-bg{fill:none}.f-l{fill:#0b1220;font:600 26px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-h{fill:#0b1220;font:700 30px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-s{fill:#0b1220;font:400 22px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;opacity:.85}.f-ln{stroke:#5d6878;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-nd{fill:#f1f4f8;stroke:#5d6878;stroke-width:2}.f-ac{fill:#6b3fc4;fill-opacity:.14;stroke:#6b3fc4;stroke-width:2.5}.f-dot{fill:#5d6878;stroke:#5d6878;stroke-width:3}.f-acf{fill:#6b3fc4;stroke:#6b3fc4;stroke-width:2}.f-hol{fill:#ffffff;stroke:#5d6878;stroke-width:2.5}.f-dash{stroke:#5d6878;stroke-width:2;stroke-dasharray:6 6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-acl{stroke:#6b3fc4;stroke-width:3;fill:none;stroke-linecap:round}.f-acd{stroke:#6b3fc4;stroke-width:3;stroke-dasharray:7 6;fill:none;stroke-linecap:round}.f-soft{fill:#f1f4f8;stroke:none}.f-gr{fill:#5d6878;fill-opacity:.2;stroke:none}.f-gr2{fill:#5d6878;fill-opacity:.45;stroke:none}.f-pan{fill:#6b3fc4;fill-opacity:.1;stroke:none}.f-acs{fill:#6b3fc4;fill-opacity:.3;stroke:none}.f-gap{stroke:#ffffff;stroke-width:3;stroke-linejoin:round}.f-pp{fill:#5d6878;stroke:none}.f-ppa{fill:#6b3fc4;stroke:none}.f-lnt{stroke:#5d6878;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-aclt{stroke:#6b3fc4;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-ch{fill:#0b1220;font:700 26px ui-monospace,"SF Mono",Menlo,monospace}.f-big{fill:#6b3fc4;font:700 110px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.tb{fill:#ffffff}@media (prefers-color-scheme:dark){.f-bg{fill:none}.f-l{fill:#f1f5fb;font:600 26px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-h{fill:#f1f5fb;font:700 30px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-s{fill:#f1f5fb;font:400 22px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;opacity:.85}.f-ln{stroke:#93a0b2;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-nd{fill:#152031;stroke:#93a0b2;stroke-width:2}.f-ac{fill:#b79bf5;fill-opacity:.14;stroke:#b79bf5;stroke-width:2.5}.f-dot{fill:#93a0b2;stroke:#93a0b2;stroke-width:3}.f-acf{fill:#b79bf5;stroke:#b79bf5;stroke-width:2}.f-hol{fill:#111a27;stroke:#93a0b2;stroke-width:2.5}.f-dash{stroke:#93a0b2;stroke-width:2;stroke-dasharray:6 6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-acl{stroke:#b79bf5;stroke-width:3;fill:none;stroke-linecap:round}.f-acd{stroke:#b79bf5;stroke-width:3;stroke-dasharray:7 6;fill:none;stroke-linecap:round}.f-soft{fill:#152031;stroke:none}.f-gr{fill:#93a0b2;fill-opacity:.2;stroke:none}.f-gr2{fill:#93a0b2;fill-opacity:.45;stroke:none}.f-pan{fill:#b79bf5;fill-opacity:.1;stroke:none}.f-acs{fill:#b79bf5;fill-opacity:.3;stroke:none}.f-gap{stroke:#111a27;stroke-width:3;stroke-linejoin:round}.f-pp{fill:#93a0b2;stroke:none}.f-ppa{fill:#b79bf5;stroke:none}.f-lnt{stroke:#93a0b2;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-aclt{stroke:#b79bf5;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-ch{fill:#f1f5fb;font:700 26px ui-monospace,"SF Mono",Menlo,monospace}.f-big{fill:#b79bf5;font:700 110px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.tb{fill:#111a27}}</style><rect class="tb" x="0" y="0" width="600" height="400"/>
+<rect class="f-bg" width="600" height="400"/>
+<path class="f-nd" d="M60 342L400 342L540 268L200 268Z"/>
+<path class="f-dash" d="M197.9 153.2V322.6"/>
+<path class="f-dash" d="M229.8 127.5V319.7"/>
+<path class="f-dash" d="M254.1 136.1V318.7"/>
+<path class="f-dash" d="M284.9 165.9V316.6"/>
+<path class="f-dash" d="M318.7 160.5V308.8"/>
+<path class="f-dash" d="M342.2 121.6V307.4"/>
+<path class="f-dash" d="M374.2 99.4V304.8"/>
+<path class="f-dash" d="M399.5 118.7V302.1"/>
+<path class="f-dash" d="M430.4 138.4V292.9"/>
+<ellipse class="f-gr2" cx="197.9" cy="326.6" rx="9" ry="4.5"/>
+<ellipse class="f-gr2" cx="229.8" cy="323.7" rx="9" ry="4.5"/>
+<ellipse class="f-gr2" cx="254.1" cy="322.7" rx="9" ry="4.5"/>
+<ellipse class="f-gr2" cx="284.9" cy="320.6" rx="9" ry="4.5"/>
+<ellipse class="f-gr2" cx="318.7" cy="312.8" rx="9" ry="4.5"/>
+<ellipse class="f-gr2" cx="342.2" cy="311.4" rx="9" ry="4.5"/>
+<ellipse class="f-gr2" cx="374.2" cy="308.8" rx="9" ry="4.5"/>
+<ellipse class="f-gr2" cx="399.5" cy="306.1" rx="9" ry="4.5"/>
+<ellipse class="f-gr2" cx="430.4" cy="296.9" rx="9" ry="4.5"/>
+<circle class="f-acf" cx="197.9" cy="144.2" r="9"/>
+<circle class="f-acf" cx="229.8" cy="118.5" r="9"/>
+<circle class="f-acf" cx="254.1" cy="127.1" r="9"/>
+<circle class="f-acf" cx="284.9" cy="156.9" r="9"/>
+<circle class="f-acf" cx="318.7" cy="151.5" r="9"/>
+<circle class="f-acf" cx="342.2" cy="112.6" r="9"/>
+<circle class="f-acf" cx="374.2" cy="90.4" r="9"/>
+<circle class="f-acf" cx="399.5" cy="109.7" r="9"/>
+<circle class="f-acf" cx="430.4" cy="129.4" r="9"/>
+<text class="f-l" x="300" y="46" text-anchor="middle">Each person, many markers</text>
+<text class="f-l" x="300" y="384" text-anchor="middle">Few summary scores</text>
+</svg>

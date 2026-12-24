@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speeding up ClustalW on Intel multicore chips | Biostatgen</title>
+<meta name="description" content="A plain explanation of a 2006 conference paper on tuning a multithreaded ClustalW for Intel multicore chips, with the speed claim taken from its summary.">
+<link rel="canonical" href="https://www.biostatgen.org/post/explained-mt-clustalw-intel/">
+
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="Biostatgen">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Speeding up ClustalW on Intel multicore chips | Biostatgen">
+<meta property="og:description" content="A plain explanation of a 2006 conference paper on tuning a multithreaded ClustalW for Intel multicore chips, with the speed claim taken from its summary.">
+<meta property="og:url" content="https://www.biostatgen.org/post/explained-mt-clustalw-intel/">
+<meta property="og:image" content="https://www.biostatgen.org/img/portrait_small.jpeg">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="alternate" type="application/rss+xml" title="Biostatgen" href="../../index.xml">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="article:published_time" content="2025-11-18">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Speeding up ClustalW on Intel multicore chips", "description": "A plain explanation of a 2006 conference paper on tuning a multithreaded ClustalW for Intel multicore chips, with the speed claim taken from its summary.", "datePublished": "2025-11-18", "dateModified": "2025-11-18", "mainEntityOfPage": "https://www.biostatgen.org/post/explained-mt-clustalw-intel/", "url": "https://www.biostatgen.org/post/explained-mt-clustalw-intel/", "author": {"@type": "Person", "name": "Kridsadakorn Chaichoompu", "url": "https://www.biostatgen.org/about/"}, "publisher": {"@type": "Person", "name": "Kridsadakorn Chaichoompu"}, "keywords": "ClustalW, multicore, optimization, multiple sequence alignment, performance", "image": "https://www.biostatgen.org/img/covers/explained-mt-clustalw-intel.svg", "inLanguage": "en", "about": {"@type": "ScholarlyArticle", "name": "Multithreaded ClustalW with Improved Optimization for Intel Multi-core Processor", "url": "https://doi.org/10.1109/ISCIT.2006.340018", "sameAs": "https://doi.org/10.1109/ISCIT.2006.340018", "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1109/ISCIT.2006.340018"}, "datePublished": "2006", "isPartOf": {"@type": "Periodical", "name": "2006 International Symposium on Communications and Information Technologies (ISCIT 2006), IEEE"}}, "citation": {"@type": "ScholarlyArticle", "name": "Multithreaded ClustalW with Improved Optimization for Intel Multi-core Processor", "url": "https://doi.org/10.1109/ISCIT.2006.340018", "sameAs": "https://doi.org/10.1109/ISCIT.2006.340018", "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1109/ISCIT.2006.340018"}, "datePublished": "2006", "isPartOf": {"@type": "Periodical", "name": "2006 International Symposium on Communications and Information Technologies (ISCIT 2006), IEEE"}}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="in">
+    <a class="brand" href="../../" aria-label="Biostatgen home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+        <rect width="34" height="34" rx="8" fill="#0b1220"/>
+        <path d="M10 6c0 8 14 8 14 11s-14 3-14 11" stroke="#8ea4ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M24 6c0 8-14 8-14 11s14 3 14 11" stroke="#fbfcfd" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>
+        <circle cx="17" cy="17" r="2.6" fill="#8ea4ff"/>
+      </svg>
+      <span><b>Biostatgen</b><small>Biostatistics · Bioinformatics · Genomic AI</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="../../archive/" aria-current="page">Articles</a>
+      <a href="../../research/">Research</a>
+      <a href="../../about/">About</a>
+      <a class="subscribe" href="../../follow/">Follow</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="art cat-c-bioinformatics-tools">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol>
+    <li><a href="../../">Home</a></li>
+    <li><a href="../../category/bioinformatics-tools/">Bioinformatics Tools</a></li>
+    <li aria-current="page">Speeding up ClustalW on Intel multicore chips</li>
+  </ol></nav>
+  <span class="kicker">Bioinformatics Tools · Paper explainer</span>
+  <h1>Speeding up ClustalW on Intel multicore chips</h1>
+  <p class="dek">A plain explanation of a 2006 conference paper on tuning a multithreaded ClustalW for Intel multicore chips, with the speed claim taken from its summary.</p>
+  <div class="by"><img src="../../img/portrait_small.jpeg" alt="" width="38" height="38" loading="lazy"><div><b><a href="../../about/">Kridsadakorn Chaichoompu</a></b><br>Published <time datetime="2025-11-18">18 Nov 2025</time> · 2 min read</div>
+    <button type="button" class="sh sh-native sh-compact" hidden>Share</button></div>
+
+  <section class="tldr" aria-labelledby="short-h"><h2 id="short-h">In short</h2>
+    <ul><li>Compiler-assisted tuning of a multithreaded ClustalW used a multicore Intel processor more fully than compiler optimisation alone.</li><li>According to the paper&#39;s summary, the tuned program ran more than 2 times faster than sequential ClustalW.</li></ul>
+  </section>
+  <figure class="fig" id="fig-1"><svg viewBox="0 0 600 400" role="img" aria-labelledby="f1t f1d" focusable="false"><title id="f1t">Figure 1</title><desc id="f1d">A wide road with four lanes of cars narrows into a single lane, with a small toll booth above it and one highlighted car passing through. Labels read Many lanes and One gate.</desc>
+<rect class="f-bg" width="600" height="400"/>
+<path class="f-soft" d="M30 90H360L450 185H570V215H450L360 310H30Z"/>
+<path class="f-ln" d="M30 90H360L450 185H570M570 215H450L360 310H30V90"/>
+<path class="f-dash" d="M36 145H340"/>
+<path class="f-dash" d="M36 200H340"/>
+<path class="f-dash" d="M36 255H340"/>
+<rect class="f-hol" x="50" y="108" width="44" height="20" rx="7"/>
+<rect class="f-hol" x="128" y="108" width="44" height="20" rx="7"/>
+<rect class="f-hol" x="206" y="108" width="44" height="20" rx="7"/>
+<rect class="f-hol" x="284" y="108" width="44" height="20" rx="7"/>
+<rect class="f-hol" x="74" y="162" width="44" height="20" rx="7"/>
+<rect class="f-hol" x="152" y="162" width="44" height="20" rx="7"/>
+<rect class="f-hol" x="230" y="162" width="44" height="20" rx="7"/>
+<rect class="f-hol" x="308" y="162" width="44" height="20" rx="7"/>
+<rect class="f-hol" x="50" y="218" width="44" height="20" rx="7"/>
+<rect class="f-hol" x="128" y="218" width="44" height="20" rx="7"/>
+<rect class="f-hol" x="206" y="218" width="44" height="20" rx="7"/>
+<rect class="f-hol" x="284" y="218" width="44" height="20" rx="7"/>
+<rect class="f-hol" x="74" y="272" width="44" height="20" rx="7"/>
+<rect class="f-hol" x="152" y="272" width="44" height="20" rx="7"/>
+<rect class="f-hol" x="230" y="272" width="44" height="20" rx="7"/>
+<rect class="f-hol" x="308" y="272" width="44" height="20" rx="7"/>
+<rect class="f-acf" x="520" y="190" width="44" height="20" rx="7"/>
+<rect class="f-ac" x="466" y="132" width="40" height="44" rx="8"/>
+<path class="f-aclt" d="M486 176V190"/>
+<text class="f-l" x="30" y="62" text-anchor="start">Many lanes</text>
+<text class="f-l" x="504" y="262" text-anchor="middle">One gate</text>
+</svg><figcaption><b>Figure 1.</b> However many lanes of work run side by side, the part that must run one at a time sets the limit on speedup (schematic of Amdahl&#x27;s Law). <span class="cr">Illustration: Biostatgen, based on <a href="https://doi.org/10.1109/ISCIT.2006.340018" rel="noopener">Multithreaded ClustalW with Improved Optimization for Intel Multi-core Processor</a></span></figcaption></figure>
+  <section class="glance" aria-label="Paper at a glance">
+    <span>2006 International Symposium on Communications and Information Technologies (ISCIT 2006), IEEE, 2006</span>
+    <span aria-hidden="true">&middot;</span><span>Behind a paywall</span>
+    <a class="btn" href="https://doi.org/10.1109/ISCIT.2006.340018" rel="noopener">Read the paper<span class="sr"> (opens the publisher site via DOI)</span> <span aria-hidden="true">&rarr;</span></a>
+  </section>
+
+  <div class="prose"><p>One of the most common jobs in bioinformatics is multiple sequence alignment: lining up several DNA or protein sequences to find the regions they share. ClustalW is a very widely used program for it. This paper builds on an earlier multithreaded version, MT-ClustalW, which already splits its work across several threads, the separate streams of instructions that can run at the same time.</p>
+<p>The question here was whether help from the compiler, the tool that turns source code into a runnable program, could make it use a multicore Intel processor better. Better meant two things: less latency (how long one job waits) and more throughput (how many jobs finish in a given time). I am the first of the two authors.</p>
+<p>A note on sources. I describe this paper only as far as its abstract goes, and I mark where details are not available here.</p>
+<h2>What the authors did</h2>
+<p>According to the abstract, the authors proposed a way of helping the compiler optimise ClustalW. They applied it to MT-ClustalW to cut latency and raise throughput. They then ran experiments that compared the result with compiler optimisation alone and with the ordinary sequential ClustalW, which runs on one core.</p>
+<p>They also analysed the outcome with Amdahl's Law. This is a rule of thumb for parallel computing. If part of a job has to run in sequence, that part limits the total speed-up however many cores are available. Think of a motorway with many lanes that narrows to one at a toll booth.</p>
+<h2>What they report</h2>
+<p>The abstract gives three results. The optimised version uses the machine's resources more fully and reaches higher throughput on multicore computers. The approach optimises the code better than compiler optimisation alone. And the optimised code ran more than 2 times faster than sequential ClustalW.</p>
+<p>That last figure comes from the paper's summary. The test sequences, the hardware and the conditions behind it are not described here, so treat it as the authors' own headline claim, not as something I have re-checked.</p>
+<h2>Why it matters, and a note of context</h2>
+<p>The authors argue that multiple sequence alignment is a standard task and that multicore PCs can serve it with better throughput. The paper follows the original MT-ClustalW work from 2006 and comes before the 2007 method note on speeding up bioinformatics software on multicore processors.</p>
+<p>As context, not as a finding of the paper: multicore processors are now in almost every computer, so the idea of tuning software to use them is no longer unusual.</p>
+<h2>Where to read it</h2>
+<p>The paper was presented at the 2006 International Symposium on Communications and Information Technologies (ISCIT 2006) and published by IEEE, pages 590-594. It is not open access. The <a href="https://doi.org/10.1109/ISCIT.2006.340018">DOI link</a> leads to the publisher, and the <a href="https://orbi.uliege.be/handle/2268/162575">University of Liège repository record</a> lists the abstract.</p></div>
+  
+  <section class="terms" aria-labelledby="terms-h"><h2 id="terms-h">Key terms</h2>
+    <dl><div><dt>Multiple sequence alignment</dt><dd>Lining up several DNA or protein sequences to find the regions they share.</dd></div><div><dt>ClustalW</dt><dd>A very widely used program for multiple sequence alignment.</dd></div><div><dt>Multi-core processor</dt><dd>A CPU with several independent processing units.</dd></div><div><dt>Latency and throughput</dt><dd>Latency is how long one job waits for its result. Throughput is how many jobs finish in a given time.</dd></div><div><dt>Compiler optimisation</dt><dd>Automatic code improvements made when a program is built.</dd></div><div><dt>Amdahl&#39;s Law</dt><dd>The rule that the speed-up from parallel work is capped by the part of the job that must stay sequential.</dd></div></dl>
+  </section>
+  
+  <p class="kw"><span>Keywords</span> ClustalW · multicore · optimization · multiple sequence alignment · performance</p>
+  <section class="share" aria-labelledby="share-h">
+    <h2 id="share-h">Share this article</h2>
+    <ul class="share-list">
+      <li><button type="button" class="sh sh-native" hidden aria-label="Share this article using an app on your device">Share&hellip;</button></li>
+      <li><button type="button" class="sh sh-copy" hidden>Copy link</button></li>
+      <li><a class="sh" href="mailto:?subject=Speeding%20up%20ClustalW%20on%20Intel%20multicore%20chips&amp;body=Speeding%20up%20ClustalW%20on%20Intel%20multicore%20chips%0A%0Ahttps%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-mt-clustalw-intel%2F" aria-label="Share by email">Email</a></li>
+      <li><a class="sh" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-mt-clustalw-intel%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn (opens in a new tab)">LinkedIn</a></li><li><a class="sh" href="https://bsky.app/intent/compose?text=Speeding%20up%20ClustalW%20on%20Intel%20multicore%20chips%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-mt-clustalw-intel%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Bluesky (opens in a new tab)">Bluesky</a></li><li><a class="sh" href="https://wa.me/?text=Speeding%20up%20ClustalW%20on%20Intel%20multicore%20chips%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-mt-clustalw-intel%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp (opens in a new tab)">WhatsApp</a></li>
+    </ul>
+    <details class="share-more"><summary>More</summary>
+      <ul class="share-list"><li><a class="sh" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-mt-clustalw-intel%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook (opens in a new tab)">Facebook</a></li><li><a class="sh" href="https://x.com/intent/post?text=Speeding%20up%20ClustalW%20on%20Intel%20multicore%20chips&amp;url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-mt-clustalw-intel%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on X (opens in a new tab)">X</a></li><li><a class="sh" href="https://www.reddit.com/submit?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-mt-clustalw-intel%2F&amp;title=Speeding%20up%20ClustalW%20on%20Intel%20multicore%20chips" target="_blank" rel="noopener noreferrer" aria-label="Share on Reddit (opens in a new tab)">Reddit</a></li><li><a class="sh" href="https://t.me/share/url?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-mt-clustalw-intel%2F&amp;text=Speeding%20up%20ClustalW%20on%20Intel%20multicore%20chips" target="_blank" rel="noopener noreferrer" aria-label="Share on Telegram (opens in a new tab)">Telegram</a></li><li><a class="sh" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-mt-clustalw-intel%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LINE (opens in a new tab)">LINE</a></li></ul>
+    </details>
+    <input class="sh-url" type="text" readonly hidden value="https://www.biostatgen.org/post/explained-mt-clustalw-intel/" aria-label="Link to this article">
+    <p class="share-status" role="status" aria-live="polite"></p>
+  </section>
+  
+  <section class="src"><h2>Sources</h2><ol><li>Chaichoompu K, Kittitornkun S. Multithreaded ClustalW with Improved Optimization for Intel Multi-core Processor. In: 2006 International Symposium on Communications and Information Technologies (ISCIT 2006), Bangkok, Thailand, IEEE, pp. 590-594. doi:10.1109/ISCIT.2006.340018</li><li>Record with abstract, University of Liège repository (ORBi): <a href="https://orbi.uliege.be/handle/2268/162575" rel="noopener">https://orbi.uliege.be/handle/2268/162575</a></li></ol></section>
+  
+  <details class="cite"><summary>Cite this</summary><p>Chaichoompu, K. (2025). Speeding up ClustalW on Intel multicore chips. Biostatgen, 18 Nov 2025. https://www.biostatgen.org/post/explained-mt-clustalw-intel/</p></details>
+  <aside class="bio" aria-label="About the author"><img src="../../img/portrait_small.jpeg" alt="" width="48" height="48" loading="lazy"><p><b>Kridsadakorn Chaichoompu</b> is a biostatistician and bioinformatician and the author of this site. <a href="../../about/">About the author &rarr;</a></p></aside>
+  
+  <section class="rel"><h2>Related</h2>
+    <a href="../../post/explained-ipcaps/"><span class="kicker" style="--c:var(--c-tools)">Bioinformatics Tools</span>IPCAPS: a free R tool for hidden population groups</a><a href="../../post/explained-multicore-speedup/"><span class="kicker" style="--c:var(--c-tools)">Bioinformatics Tools</span>Multicore speed-up: a 2007 recipe for programmers</a><a href="../../post/explained-wasp/"><span class="kicker" style="--c:var(--c-tools)">Bioinformatics Tools</span>A web tool for designing a simple DNA variant test</a>
+  </section>
+  
+  <nav class="pn" aria-label="Previous and next article">
+    <a href="../../post/explained-mt-clustalw/" rel="prev">&larr; Previous: Teaching ClustalW to share work across cores</a>
+    <a href="../../post/explained-wasp/" rel="next">Next: A web tool for designing a simple DNA variant test &rarr;</a>
+  </nav>
+</article>
+<script>
+(function(){
+var u=(document.querySelector('link[rel=canonical]')||{}).href||location.href.split(/[?#]/)[0],
+t=(document.querySelector('h1')||document).textContent,
+d=(document.querySelector('meta[name=description]')||{}).content||'',
+s=document.querySelector('.share-status'),i=document.querySelector('.sh-url'),
+n=document.querySelectorAll('.sh-native'),c=document.querySelector('.sh-copy'),m,k;
+function say(x){s.textContent=x;clearTimeout(m);m=setTimeout(function(){s.textContent=''},4000)}
+function fail(){i.hidden=false;i.focus();i.select();say('Could not copy. The address is selected, copy it manually.')}
+if(navigator.share){for(k=0;k<n.length;k++){n[k].hidden=false;n[k].addEventListener('click',function(){
+navigator.share({title:t,text:d,url:u}).catch(function(e){if(!e||e.name!=='AbortError')say('Sharing failed. Use the links instead.')})})}}
+if(c){c.hidden=false;c.addEventListener('click',function(){
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(function(){say('Link copied')},fail)}else{fail()}})}
+i.addEventListener('focus',function(){i.select()});
+})();
+</script>
+
+</main>
+
+<footer class="ft"><div class="in">
+  <div><h2>Biostatgen</h2><p>Biostatistics, bioinformatics and genomic AI. Written by Kridsadakorn Chaichoompu.</p></div>
+  <div><h2>Read</h2><ul><li><a href="../../">Home</a></li><li><a href="../../archive/">Archive</a></li></ul></div>
+  <div><h2>Research</h2><ul><li><a href="../../research/">Research &amp; software</a></li><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li></ul></div>
+  <div><h2>Site</h2><ul><li><a href="../../index.xml">RSS</a></li><li><a href="../../follow/">Follow</a></li><li><a href="../../privacy/">Privacy</a></li><li>&copy; 2026 Kridsadakorn Chaichoompu</li></ul></div>
+</div></footer>
+</body>
+</html>

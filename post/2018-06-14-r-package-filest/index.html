@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R package FILEST | Biostatgen</title>
+<meta name="description" content="FILEST is an R package that simulates SNP data for several populations, with the genetic distance between them set by Fst, for testing population structure and GWAS methods.">
+<link rel="canonical" href="https://www.biostatgen.org/post/2018-06-14-r-package-filest/">
+
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="Biostatgen">
+<meta property="og:type" content="article">
+<meta property="og:title" content="R package FILEST | Biostatgen">
+<meta property="og:description" content="FILEST is an R package that simulates SNP data for several populations, with the genetic distance between them set by Fst, for testing population structure and GWAS methods.">
+<meta property="og:url" content="https://www.biostatgen.org/post/2018-06-14-r-package-filest/">
+<meta property="og:image" content="https://www.biostatgen.org/img/portrait_small.jpeg">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="alternate" type="application/rss+xml" title="Biostatgen" href="../../index.xml">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="article:published_time" content="2018-06-14">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "R package FILEST", "description": "FILEST is an R package that simulates SNP data for several populations, with the genetic distance between them set by Fst, for testing population structure and GWAS methods.", "datePublished": "2018-06-14", "dateModified": "2018-06-14", "mainEntityOfPage": "https://www.biostatgen.org/post/2018-06-14-r-package-filest/", "url": "https://www.biostatgen.org/post/2018-06-14-r-package-filest/", "author": {"@type": "Person", "name": "Kridsadakorn Chaichoompu", "url": "https://www.biostatgen.org/about/"}, "publisher": {"@type": "Person", "name": "Kridsadakorn Chaichoompu"}, "keywords": "FILEST", "image": "https://www.biostatgen.org/img/covers/2018-06-14-r-package-filest.svg", "inLanguage": "en"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="in">
+    <a class="brand" href="../../" aria-label="Biostatgen home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+        <rect width="34" height="34" rx="8" fill="#0b1220"/>
+        <path d="M10 6c0 8 14 8 14 11s-14 3-14 11" stroke="#8ea4ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M24 6c0 8-14 8-14 11s14 3 14 11" stroke="#fbfcfd" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>
+        <circle cx="17" cy="17" r="2.6" fill="#8ea4ff"/>
+      </svg>
+      <span><b>Biostatgen</b><small>Biostatistics · Bioinformatics · Genomic AI</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="../../archive/" aria-current="page">Articles</a>
+      <a href="../../research/">Research</a>
+      <a href="../../about/">About</a>
+      <a class="subscribe" href="../../follow/">Follow</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="art cat-c-population-genetics">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol>
+    <li><a href="../../">Home</a></li>
+    <li><a href="../../category/population-genetics/">Population Genetics</a></li>
+    <li aria-current="page">R package FILEST</li>
+  </ol></nav>
+  <span class="kicker">Population Genetics · News</span>
+  <h1>R package FILEST</h1>
+  <p class="dek">FILEST is an R package that simulates SNP data for several populations, with the genetic distance between them set by Fst, for testing population structure and GWAS methods.</p>
+  <div class="by"><img src="../../img/portrait_small.jpeg" alt="" width="38" height="38" loading="lazy"><div><b><a href="../../about/">Kridsadakorn Chaichoompu</a></b><br>Published <time datetime="2018-06-14">14 Jun 2018</time> · 1 min read</div>
+    <button type="button" class="sh sh-native sh-compact" hidden>Share</button></div>
+
+  <figure class="fig" id="fig-1"><svg viewBox="0 0 600 400" role="img" aria-labelledby="f1t f1d" focusable="false"><title id="f1t">Figure 1</title><desc id="f1d">A round dial with tick marks and a needle, labelled Fst, with an arrow leading to a panel labelled Synthetic data. In the panel, two separate clouds of symbols stand side by side: hollow circles and filled squares. The heading reads FILEST.</desc>
+<rect class="f-bg" width="600" height="400"/>
+<text class="f-h" x="30" y="48" text-anchor="start">FILEST</text>
+<circle class="f-nd" cx="150" cy="236" r="92"/>
+<path class="f-lnt" d="M77.3 278L91.1 270"/>
+<path class="f-lnt" d="M66 236L82 236"/>
+<path class="f-lnt" d="M77.3 194L91.1 202"/>
+<path class="f-lnt" d="M108 163.3L116 177.1"/>
+<path class="f-lnt" d="M150 152L150 168"/>
+<path class="f-lnt" d="M192 163.3L184 177.1"/>
+<path class="f-lnt" d="M222.7 194L208.9 202"/>
+<path class="f-lnt" d="M234 236L218 236"/>
+<path class="f-lnt" d="M222.7 278L208.9 270"/>
+<path class="f-aclt" d="M150 236L179 185.8"/>
+<circle class="f-acf" cx="150" cy="236" r="11"/>
+<text class="f-l" x="150" y="296" text-anchor="middle">Fst</text>
+<path class="f-lnt" d="M258 236H292M282 226l10 10-10 10"/>
+<rect class="f-soft" x="306" y="110" width="264" height="244" rx="14"/>
+<circle class="f-hol" cx="360" cy="184" r="9"/>
+<circle class="f-hol" cx="388" cy="176" r="9"/>
+<circle class="f-hol" cx="414" cy="194" r="9"/>
+<circle class="f-hol" cx="350" cy="216" r="9"/>
+<circle class="f-hol" cx="380" cy="214" r="9"/>
+<circle class="f-hol" cx="408" cy="224" r="9"/>
+<circle class="f-hol" cx="366" cy="248" r="9"/>
+<circle class="f-hol" cx="398" cy="252" r="9"/>
+<rect class="f-acf" x="461.5" y="175.5" width="17" height="17" rx="2"/>
+<rect class="f-acf" x="489.5" y="167.5" width="17" height="17" rx="2"/>
+<rect class="f-acf" x="515.5" y="185.5" width="17" height="17" rx="2"/>
+<rect class="f-acf" x="451.5" y="207.5" width="17" height="17" rx="2"/>
+<rect class="f-acf" x="481.5" y="205.5" width="17" height="17" rx="2"/>
+<rect class="f-acf" x="509.5" y="215.5" width="17" height="17" rx="2"/>
+<rect class="f-acf" x="467.5" y="239.5" width="17" height="17" rx="2"/>
+<rect class="f-acf" x="499.5" y="243.5" width="17" height="17" rx="2"/>
+<text class="f-l" x="438" y="334" text-anchor="middle">Synthetic data</text>
+</svg><figcaption><b>Figure 1.</b> FILEST generates synthetic genetic data for several populations, with the distance between them set by the Fst dial (schematic, illustrative symbols). <span class="cr">Illustration: Biostatgen</span></figcaption></figure>
+
+  <div class="prose"><p>FILEST (Fine-Level Structure Simulator) is an R package that generates synthetic SNP datasets for several populations. It is useful when you want to test a population structure or association method on data where you already know the right answer.</p>
+<p>You set how genetically different the populations are with the fixation index (Fst), following the model of Balding and Nichols (1995, <a href="https://doi.org/10.1007/BF01441146">doi:10.1007/BF01441146</a>). A small Fst gives populations that are hard to tell apart; a larger one makes them clearly distinct. You can also:</p>
+<ul>
+<li>add outlying individuals</li>
+<li>leave a chosen share of SNPs missing</li>
+<li>assign disease status at a chosen risk ratio, to simulate data for a genome-wide association study (GWAS)</li>
+</ul>
+<p><strong>Get it:</strong> source code and installation on <a href="https://github.com/kridsadakorn/filest">GitHub</a> or from <a href="https://cran.r-project.org/package=FILEST">CRAN</a>. The reference manual is at <a href="https://www.biostatgen.org/filest/">biostatgen.org/filest</a>, <a href="https://rdrr.io/cran/FILEST/">rdrr.io</a> and <a href="https://www.rdocumentation.org/packages/FILEST/">rdocumentation.org</a>.</p></div>
+  
+  
+  <section class="share" aria-labelledby="share-h">
+    <h2 id="share-h">Share this article</h2>
+    <ul class="share-list">
+      <li><button type="button" class="sh sh-native" hidden aria-label="Share this article using an app on your device">Share&hellip;</button></li>
+      <li><button type="button" class="sh sh-copy" hidden>Copy link</button></li>
+      <li><a class="sh" href="mailto:?subject=R%20package%20FILEST&amp;body=R%20package%20FILEST%0A%0Ahttps%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2018-06-14-r-package-filest%2F" aria-label="Share by email">Email</a></li>
+      <li><a class="sh" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2018-06-14-r-package-filest%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn (opens in a new tab)">LinkedIn</a></li><li><a class="sh" href="https://bsky.app/intent/compose?text=R%20package%20FILEST%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2018-06-14-r-package-filest%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Bluesky (opens in a new tab)">Bluesky</a></li><li><a class="sh" href="https://wa.me/?text=R%20package%20FILEST%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2018-06-14-r-package-filest%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp (opens in a new tab)">WhatsApp</a></li>
+    </ul>
+    <details class="share-more"><summary>More</summary>
+      <ul class="share-list"><li><a class="sh" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2018-06-14-r-package-filest%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook (opens in a new tab)">Facebook</a></li><li><a class="sh" href="https://x.com/intent/post?text=R%20package%20FILEST&amp;url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2018-06-14-r-package-filest%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on X (opens in a new tab)">X</a></li><li><a class="sh" href="https://www.reddit.com/submit?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2018-06-14-r-package-filest%2F&amp;title=R%20package%20FILEST" target="_blank" rel="noopener noreferrer" aria-label="Share on Reddit (opens in a new tab)">Reddit</a></li><li><a class="sh" href="https://t.me/share/url?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2018-06-14-r-package-filest%2F&amp;text=R%20package%20FILEST" target="_blank" rel="noopener noreferrer" aria-label="Share on Telegram (opens in a new tab)">Telegram</a></li><li><a class="sh" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2F2018-06-14-r-package-filest%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LINE (opens in a new tab)">LINE</a></li></ul>
+    </details>
+    <input class="sh-url" type="text" readonly hidden value="https://www.biostatgen.org/post/2018-06-14-r-package-filest/" aria-label="Link to this article">
+    <p class="share-status" role="status" aria-live="polite"></p>
+  </section>
+  
+  <details class="cite"><summary>Cite this</summary><p>Chaichoompu, K. (2018). R package FILEST. Biostatgen, 14 Jun 2018. https://www.biostatgen.org/post/2018-06-14-r-package-filest/</p></details>
+  <aside class="bio" aria-label="About the author"><img src="../../img/portrait_small.jpeg" alt="" width="48" height="48" loading="lazy"><p><b>Kridsadakorn Chaichoompu</b> is a biostatistician and bioinformatician and the author of this site. <a href="../../about/">About the author &rarr;</a></p></aside>
+  
+  <section class="rel"><h2>Related</h2>
+    <a href="../../post/explained-rab32-parkinsons/"><span class="kicker" style="--c:var(--c-pop)">Population Genetics</span>Does a rare Parkinson&#39;s variant share one ancestor?</a><a href="../../post/explained-psb-1000-genomes/"><span class="kicker" style="--c:var(--c-pop)">Population Genetics</span>Hidden genetic subgroups, one split at a time</a><a href="../../post/explained-western-african/"><span class="kicker" style="--c:var(--c-pop)">Population Genetics</span>Do ethnic labels match genetics in Western Africa?</a>
+  </section>
+  
+  <nav class="pn" aria-label="Previous and next article">
+    <a href="../../post/2018-06-11-r-package-ipcaps/" rel="prev">&larr; Previous: R Package IPCAPS</a>
+    <a href="../../post/2019-04-17-capturing-fine-scale-structure/" rel="next">Next: Capturing fine-scale structure &rarr;</a>
+  </nav>
+</article>
+<script>
+(function(){
+var u=(document.querySelector('link[rel=canonical]')||{}).href||location.href.split(/[?#]/)[0],
+t=(document.querySelector('h1')||document).textContent,
+d=(document.querySelector('meta[name=description]')||{}).content||'',
+s=document.querySelector('.share-status'),i=document.querySelector('.sh-url'),
+n=document.querySelectorAll('.sh-native'),c=document.querySelector('.sh-copy'),m,k;
+function say(x){s.textContent=x;clearTimeout(m);m=setTimeout(function(){s.textContent=''},4000)}
+function fail(){i.hidden=false;i.focus();i.select();say('Could not copy. The address is selected, copy it manually.')}
+if(navigator.share){for(k=0;k<n.length;k++){n[k].hidden=false;n[k].addEventListener('click',function(){
+navigator.share({title:t,text:d,url:u}).catch(function(e){if(!e||e.name!=='AbortError')say('Sharing failed. Use the links instead.')})})}}
+if(c){c.hidden=false;c.addEventListener('click',function(){
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(function(){say('Link copied')},fail)}else{fail()}})}
+i.addEventListener('focus',function(){i.select()});
+})();
+</script>
+
+</main>
+
+<footer class="ft"><div class="in">
+  <div><h2>Biostatgen</h2><p>Biostatistics, bioinformatics and genomic AI. Written by Kridsadakorn Chaichoompu.</p></div>
+  <div><h2>Read</h2><ul><li><a href="../../">Home</a></li><li><a href="../../archive/">Archive</a></li></ul></div>
+  <div><h2>Research</h2><ul><li><a href="../../research/">Research &amp; software</a></li><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li></ul></div>
+  <div><h2>Site</h2><ul><li><a href="../../index.xml">RSS</a></li><li><a href="../../follow/">Follow</a></li><li><a href="../../privacy/">Privacy</a></li><li>&copy; 2026 Kridsadakorn Chaichoompu</li></ul></div>
+</div></footer>
+</body>
+</html>

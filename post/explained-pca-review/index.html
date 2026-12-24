@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why the way you run PCA can change the answer | Biostatgen</title>
+<meta name="description" content="A plain-language guide to a review of principal component analysis in genetics: what it does, where it can mislead, and why the choices you make matter.">
+<link rel="canonical" href="https://www.biostatgen.org/post/explained-pca-review/">
+
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="Biostatgen">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why the way you run PCA can change the answer | Biostatgen">
+<meta property="og:description" content="A plain-language guide to a review of principal component analysis in genetics: what it does, where it can mislead, and why the choices you make matter.">
+<meta property="og:url" content="https://www.biostatgen.org/post/explained-pca-review/">
+<meta property="og:image" content="https://www.biostatgen.org/img/portrait_small.jpeg">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="alternate" type="application/rss+xml" title="Biostatgen" href="../../index.xml">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="article:published_time" content="2026-04-21">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Why the way you run PCA can change the answer", "description": "A plain-language guide to a review of principal component analysis in genetics: what it does, where it can mislead, and why the choices you make matter.", "datePublished": "2026-04-21", "dateModified": "2026-04-21", "mainEntityOfPage": "https://www.biostatgen.org/post/explained-pca-review/", "url": "https://www.biostatgen.org/post/explained-pca-review/", "author": {"@type": "Person", "name": "Kridsadakorn Chaichoompu", "url": "https://www.biostatgen.org/about/"}, "publisher": {"@type": "Person", "name": "Kridsadakorn Chaichoompu"}, "keywords": "principal component analysis, population stratification, GWAS, statistical genetics, ancestry, review", "image": "https://www.biostatgen.org/img/covers/explained-pca-review.svg", "inLanguage": "en", "about": {"@type": "ScholarlyArticle", "name": "Principals about principal components in statistical genetics", "url": "https://doi.org/10.1093/bib/bby081", "sameAs": "https://doi.org/10.1093/bib/bby081", "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1093/bib/bby081"}, "datePublished": "2019", "isPartOf": {"@type": "Periodical", "name": "Briefings in Bioinformatics"}}, "citation": {"@type": "ScholarlyArticle", "name": "Principals about principal components in statistical genetics", "url": "https://doi.org/10.1093/bib/bby081", "sameAs": "https://doi.org/10.1093/bib/bby081", "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1093/bib/bby081"}, "datePublished": "2019", "isPartOf": {"@type": "Periodical", "name": "Briefings in Bioinformatics"}}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="in">
+    <a class="brand" href="../../" aria-label="Biostatgen home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+        <rect width="34" height="34" rx="8" fill="#0b1220"/>
+        <path d="M10 6c0 8 14 8 14 11s-14 3-14 11" stroke="#8ea4ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M24 6c0 8-14 8-14 11s14 3 14 11" stroke="#fbfcfd" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>
+        <circle cx="17" cy="17" r="2.6" fill="#8ea4ff"/>
+      </svg>
+      <span><b>Biostatgen</b><small>Biostatistics · Bioinformatics · Genomic AI</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="../../archive/" aria-current="page">Articles</a>
+      <a href="../../research/">Research</a>
+      <a href="../../about/">About</a>
+      <a class="subscribe" href="../../follow/">Follow</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="art cat-c-biostatistics">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol>
+    <li><a href="../../">Home</a></li>
+    <li><a href="../../category/biostatistics/">Biostatistics</a></li>
+    <li aria-current="page">Why the way you run PCA can change the answer</li>
+  </ol></nav>
+  <span class="kicker">Biostatistics · Paper explainer</span>
+  <h1>Why the way you run PCA can change the answer</h1>
+  <p class="dek">A plain-language guide to a review of principal component analysis in genetics: what it does, where it can mislead, and why the choices you make matter.</p>
+  <div class="by"><img src="../../img/portrait_small.jpeg" alt="" width="38" height="38" loading="lazy"><div><b><a href="../../about/">Kridsadakorn Chaichoompu</a></b><br>Published <time datetime="2026-04-21">21 Apr 2026</time> · 3 min read</div>
+    <button type="button" class="sh sh-native sh-compact" hidden>Share</button></div>
+
+  <section class="tldr" aria-labelledby="short-h"><h2 id="short-h">In short</h2>
+    <ul><li>PCA is popular and useful in genetics, but its results depend on how it is implemented and how the data are prepared.</li><li>The authors argue that good results need a thorough understanding of the different versions of PCA and how they affect a study.</li></ul>
+  </section>
+  <figure class="fig" id="fig-1"><svg viewBox="0 0 600 400" role="img" aria-labelledby="f1t f1d" focusable="false"><title id="f1t">Figure 1</title><desc id="f1d">Schematic. Nine purple dots float above a flat grey plane, each joined by a dashed line to its shadow on the plane. The dots are labelled Each person, many markers and the plane Few summary scores, showing a rich picture flattened into a few summary directions.</desc>
+<rect class="f-bg" width="600" height="400"/>
+<path class="f-nd" d="M60 342L400 342L540 268L200 268Z"/>
+<path class="f-dash" d="M197.9 153.2V322.6"/>
+<path class="f-dash" d="M229.8 127.5V319.7"/>
+<path class="f-dash" d="M254.1 136.1V318.7"/>
+<path class="f-dash" d="M284.9 165.9V316.6"/>
+<path class="f-dash" d="M318.7 160.5V308.8"/>
+<path class="f-dash" d="M342.2 121.6V307.4"/>
+<path class="f-dash" d="M374.2 99.4V304.8"/>
+<path class="f-dash" d="M399.5 118.7V302.1"/>
+<path class="f-dash" d="M430.4 138.4V292.9"/>
+<ellipse class="f-gr2" cx="197.9" cy="326.6" rx="9" ry="4.5"/>
+<ellipse class="f-gr2" cx="229.8" cy="323.7" rx="9" ry="4.5"/>
+<ellipse class="f-gr2" cx="254.1" cy="322.7" rx="9" ry="4.5"/>
+<ellipse class="f-gr2" cx="284.9" cy="320.6" rx="9" ry="4.5"/>
+<ellipse class="f-gr2" cx="318.7" cy="312.8" rx="9" ry="4.5"/>
+<ellipse class="f-gr2" cx="342.2" cy="311.4" rx="9" ry="4.5"/>
+<ellipse class="f-gr2" cx="374.2" cy="308.8" rx="9" ry="4.5"/>
+<ellipse class="f-gr2" cx="399.5" cy="306.1" rx="9" ry="4.5"/>
+<ellipse class="f-gr2" cx="430.4" cy="296.9" rx="9" ry="4.5"/>
+<circle class="f-acf" cx="197.9" cy="144.2" r="9"/>
+<circle class="f-acf" cx="229.8" cy="118.5" r="9"/>
+<circle class="f-acf" cx="254.1" cy="127.1" r="9"/>
+<circle class="f-acf" cx="284.9" cy="156.9" r="9"/>
+<circle class="f-acf" cx="318.7" cy="151.5" r="9"/>
+<circle class="f-acf" cx="342.2" cy="112.6" r="9"/>
+<circle class="f-acf" cx="374.2" cy="90.4" r="9"/>
+<circle class="f-acf" cx="399.5" cy="109.7" r="9"/>
+<circle class="f-acf" cx="430.4" cy="129.4" r="9"/>
+<text class="f-l" x="300" y="46" text-anchor="middle">Each person, many markers</text>
+<text class="f-l" x="300" y="384" text-anchor="middle">Few summary scores</text>
+</svg><figcaption><b>Figure 1.</b> Principal component analysis flattens many genetic markers per person into a few summary scores, like a shadow (schematic). <span class="cr">Illustration: Biostatgen, based on <a href="https://doi.org/10.1093/bib/bby081" rel="noopener">Principals about principal components in statistical genetics</a></span></figcaption></figure>
+  <section class="glance" aria-label="Paper at a glance">
+    <span>Briefings in Bioinformatics, 2019</span>
+    <span aria-hidden="true">&middot;</span><span>Behind a paywall</span>
+    <a class="btn" href="https://doi.org/10.1093/bib/bby081" rel="noopener">Read the paper<span class="sr"> (opens the publisher site via DOI)</span> <span aria-hidden="true">&rarr;</span></a>
+  </section>
+
+  <div class="prose"><p>When geneticists compare people who have a disease with people who do not, they hope any difference in DNA points to the disease. There is a trap. If the two groups come from slightly different ancestral backgrounds, their DNA will differ for that reason alone, and the study can report links that are not real. This hidden mismatch is called population stratification.</p>
+<p>A common remedy is principal component analysis, or PCA. Imagine a table with thousands of columns, one per genetic marker, and a row for every person. PCA squeezes that table into a few summary scores called principal components, each built to capture as much of the variation between people as possible. The scores are used to predict ancestry and to correct association studies, which scan many markers across many people (a genome-wide association study, or GWAS).</p>
+<h2>A method used everywhere, with choices inside it</h2>
+<p>The review starts from a simple observation. PCA is used everywhere in statistical genetics, yet how it is done changes the results. Which software implementation is used and how the data are prepared both matter. The authors ask what PCA can and cannot do in genetics, and which of its variants deserve more attention.</p>
+<p>I am the second of the seven authors. The paper is a review, so it reports no new dataset. It explains classic PCA and how the scores are computed when the data have a very large number of variables. It then goes through where the scores are used: predicting ancestry, GWAS, studies of rare variants (genetic changes carried by very few people), and the search for epistasis, where two or more genes together have an effect that differs from their separate effects.</p>
+<h2>What the authors cover</h2>
+<p>Part of the review deals with population stratification. It describes several ways to handle it, including genomic control, a correction that scales down test results when hidden structure inflates them across the board. It also covers structured association, and the use of principal components as fixed or random effects in a statistical model.</p>
+<p>Another part is about the practical choices before and after the analysis. Before: how to transform the data, which variables and samples to include, and how to prune SNPs. A SNP is a single-letter DNA difference between people, and pruning thins out markers that sit close together. After: how many components to keep and how to interpret them.</p>
+<p>The review also describes variants of classic PCA. Robust versions are less sensitive to unusual samples. Sparse versions are easier to interpret. Kernel and probabilistic versions extend PCA to curved structure in the data and to missing values. Two further methods, PC-AiR and PC-Relate, are designed for samples that include relatives.</p>
+<h2>What the review concludes</h2>
+<p>These are the review's conclusions, not new results. Outcomes depend on choices such as standardisation, SNP pruning and sample selection. In the authors' worked example, PCA reduced genomic inflation more than genomic control did. Methods that account for linkage disequilibrium (LD), the tendency of nearby markers to travel together, can beat simple pruning in some settings. The authors also call for more comparison studies, especially for epistasis and for gene-environment interaction.</p>
+<p>They are open about the limits of PCA itself. The classic version can miss hidden relatedness and curved structure. Components unrelated to the trait can dilute the correction, and too many components can lower statistical power. LD can create artificial subgroups, and PCA gives different answers depending on the units the data are measured in. Rare variants are hard to correct for, and evidence on methods for epistasis is limited. Open problems include missing data, rare variants, related samples, meta-analysis and epistasis.</p>
+<p>For readers outside the field, the practical point is this: PCA is one of the tools that helps keep ancestry differences from producing false associations, and it works best when the person using it knows what each choice does.</p>
+<h2>Where to read it</h2>
+<p>The review appeared in Briefings in Bioinformatics in 2019 (issue 20(6), pages 2200-2216). You can find it through its <a href="https://doi.org/10.1093/bib/bby081">DOI link at the publisher</a> or on <a href="https://pubmed.ncbi.nlm.nih.gov/30219892/">PubMed</a>.</p></div>
+  
+  <section class="terms" aria-labelledby="terms-h"><h2 id="terms-h">Key terms</h2>
+    <dl><div><dt>Principal component (PC)</dt><dd>A new summary score built from many original measurements, chosen to capture as much of the variation between people as possible.</dd></div><div><dt>Population stratification</dt><dd>Hidden differences in ancestry between the groups being compared, which can create false associations.</dd></div><div><dt>GWAS</dt><dd>A genome-wide association study: a scan of many genetic markers across many people to find ones linked to a trait or disease.</dd></div><div><dt>Linkage disequilibrium (LD)</dt><dd>The tendency of neighbouring genetic markers to be inherited together.</dd></div><div><dt>Genomic control</dt><dd>A correction that scales down test results when overall inflation from hidden structure is seen.</dd></div><div><dt>Epistasis</dt><dd>The combined effect of two or more genes when it differs from their separate effects.</dd></div></dl>
+  </section>
+  
+  <p class="kw"><span>Keywords</span> principal component analysis · population stratification · GWAS · statistical genetics · ancestry · review</p>
+  <section class="share" aria-labelledby="share-h">
+    <h2 id="share-h">Share this article</h2>
+    <ul class="share-list">
+      <li><button type="button" class="sh sh-native" hidden aria-label="Share this article using an app on your device">Share&hellip;</button></li>
+      <li><button type="button" class="sh sh-copy" hidden>Copy link</button></li>
+      <li><a class="sh" href="mailto:?subject=Why%20the%20way%20you%20run%20PCA%20can%20change%20the%20answer&amp;body=Why%20the%20way%20you%20run%20PCA%20can%20change%20the%20answer%0A%0Ahttps%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-pca-review%2F" aria-label="Share by email">Email</a></li>
+      <li><a class="sh" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-pca-review%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn (opens in a new tab)">LinkedIn</a></li><li><a class="sh" href="https://bsky.app/intent/compose?text=Why%20the%20way%20you%20run%20PCA%20can%20change%20the%20answer%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-pca-review%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Bluesky (opens in a new tab)">Bluesky</a></li><li><a class="sh" href="https://wa.me/?text=Why%20the%20way%20you%20run%20PCA%20can%20change%20the%20answer%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-pca-review%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp (opens in a new tab)">WhatsApp</a></li>
+    </ul>
+    <details class="share-more"><summary>More</summary>
+      <ul class="share-list"><li><a class="sh" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-pca-review%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook (opens in a new tab)">Facebook</a></li><li><a class="sh" href="https://x.com/intent/post?text=Why%20the%20way%20you%20run%20PCA%20can%20change%20the%20answer&amp;url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-pca-review%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on X (opens in a new tab)">X</a></li><li><a class="sh" href="https://www.reddit.com/submit?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-pca-review%2F&amp;title=Why%20the%20way%20you%20run%20PCA%20can%20change%20the%20answer" target="_blank" rel="noopener noreferrer" aria-label="Share on Reddit (opens in a new tab)">Reddit</a></li><li><a class="sh" href="https://t.me/share/url?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-pca-review%2F&amp;text=Why%20the%20way%20you%20run%20PCA%20can%20change%20the%20answer" target="_blank" rel="noopener noreferrer" aria-label="Share on Telegram (opens in a new tab)">Telegram</a></li><li><a class="sh" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-pca-review%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LINE (opens in a new tab)">LINE</a></li></ul>
+    </details>
+    <input class="sh-url" type="text" readonly hidden value="https://www.biostatgen.org/post/explained-pca-review/" aria-label="Link to this article">
+    <p class="share-status" role="status" aria-live="polite"></p>
+  </section>
+  
+  <section class="src"><h2>Sources</h2><ol><li>Abegaz F, Chaichoompu K, Génin E, Fardo DW, König IR, Mahachie John JM, Van Steen K. Principals about principal components in statistical genetics. Briefings in Bioinformatics 2019;20(6):2200-2216. doi:10.1093/bib/bby081</li><li>PubMed record, PMID 30219892: <a href="https://pubmed.ncbi.nlm.nih.gov/30219892/" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/30219892/</a></li><li>Publisher page, Oxford University Press: <a href="https://academic.oup.com/bib/article/20/6/2200/5095727" rel="noopener">https://academic.oup.com/bib/article/20/6/2200/5095727</a></li></ol></section>
+  
+  <details class="cite"><summary>Cite this</summary><p>Chaichoompu, K. (2026). Why the way you run PCA can change the answer. Biostatgen, 21 Apr 2026. https://www.biostatgen.org/post/explained-pca-review/</p></details>
+  <aside class="bio" aria-label="About the author"><img src="../../img/portrait_small.jpeg" alt="" width="48" height="48" loading="lazy"><p><b>Kridsadakorn Chaichoompu</b> is a biostatistician and bioinformatician and the author of this site. <a href="../../about/">About the author &rarr;</a></p></aside>
+  
+  <section class="rel"><h2>Related</h2>
+    <a href="../../post/explained-epistasis-structured/"><span class="kicker" style="--c:var(--c-stat)">Biostatistics</span>Mixed ancestry can create false gene-gene links</a>
+  </section>
+  
+  <nav class="pn" aria-label="Previous and next article">
+    <a href="../../post/explained-thai-population/" rel="prev">&larr; Previous: What DNA says about the people of Thailand</a>
+    <a href="../../post/explained-ipcaps/" rel="next">Next: IPCAPS: a free R tool for hidden population groups &rarr;</a>
+  </nav>
+</article>
+<script>
+(function(){
+var u=(document.querySelector('link[rel=canonical]')||{}).href||location.href.split(/[?#]/)[0],
+t=(document.querySelector('h1')||document).textContent,
+d=(document.querySelector('meta[name=description]')||{}).content||'',
+s=document.querySelector('.share-status'),i=document.querySelector('.sh-url'),
+n=document.querySelectorAll('.sh-native'),c=document.querySelector('.sh-copy'),m,k;
+function say(x){s.textContent=x;clearTimeout(m);m=setTimeout(function(){s.textContent=''},4000)}
+function fail(){i.hidden=false;i.focus();i.select();say('Could not copy. The address is selected, copy it manually.')}
+if(navigator.share){for(k=0;k<n.length;k++){n[k].hidden=false;n[k].addEventListener('click',function(){
+navigator.share({title:t,text:d,url:u}).catch(function(e){if(!e||e.name!=='AbortError')say('Sharing failed. Use the links instead.')})})}}
+if(c){c.hidden=false;c.addEventListener('click',function(){
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(function(){say('Link copied')},fail)}else{fail()}})}
+i.addEventListener('focus',function(){i.select()});
+})();
+</script>
+
+</main>
+
+<footer class="ft"><div class="in">
+  <div><h2>Biostatgen</h2><p>Biostatistics, bioinformatics and genomic AI. Written by Kridsadakorn Chaichoompu.</p></div>
+  <div><h2>Read</h2><ul><li><a href="../../">Home</a></li><li><a href="../../archive/">Archive</a></li></ul></div>
+  <div><h2>Research</h2><ul><li><a href="../../research/">Research &amp; software</a></li><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li></ul></div>
+  <div><h2>Site</h2><ul><li><a href="../../index.xml">RSS</a></li><li><a href="../../follow/">Follow</a></li><li><a href="../../privacy/">Privacy</a></li><li>&copy; 2026 Kridsadakorn Chaichoompu</li></ul></div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><style>.f-bg{fill:none}.f-l{fill:#0b1220;font:600 26px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-h{fill:#0b1220;font:700 30px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-s{fill:#0b1220;font:400 22px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;opacity:.85}.f-ln{stroke:#5d6878;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-nd{fill:#f1f4f8;stroke:#5d6878;stroke-width:2}.f-ac{fill:#8a5a00;fill-opacity:.14;stroke:#8a5a00;stroke-width:2.5}.f-dot{fill:#5d6878;stroke:#5d6878;stroke-width:3}.f-acf{fill:#8a5a00;stroke:#8a5a00;stroke-width:2}.f-hol{fill:#ffffff;stroke:#5d6878;stroke-width:2.5}.f-dash{stroke:#5d6878;stroke-width:2;stroke-dasharray:6 6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-acl{stroke:#8a5a00;stroke-width:3;fill:none;stroke-linecap:round}.f-acd{stroke:#8a5a00;stroke-width:3;stroke-dasharray:7 6;fill:none;stroke-linecap:round}.f-soft{fill:#f1f4f8;stroke:none}.f-gr{fill:#5d6878;fill-opacity:.2;stroke:none}.f-gr2{fill:#5d6878;fill-opacity:.45;stroke:none}.f-pan{fill:#8a5a00;fill-opacity:.1;stroke:none}.f-acs{fill:#8a5a00;fill-opacity:.3;stroke:none}.f-gap{stroke:#ffffff;stroke-width:3;stroke-linejoin:round}.f-pp{fill:#5d6878;stroke:none}.f-ppa{fill:#8a5a00;stroke:none}.f-lnt{stroke:#5d6878;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-aclt{stroke:#8a5a00;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-ch{fill:#0b1220;font:700 26px ui-monospace,"SF Mono",Menlo,monospace}.f-big{fill:#8a5a00;font:700 110px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.tb{fill:#ffffff}@media (prefers-color-scheme:dark){.f-bg{fill:none}.f-l{fill:#f1f5fb;font:600 26px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-h{fill:#f1f5fb;font:700 30px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-s{fill:#f1f5fb;font:400 22px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;opacity:.85}.f-ln{stroke:#93a0b2;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-nd{fill:#152031;stroke:#93a0b2;stroke-width:2}.f-ac{fill:#e9b553;fill-opacity:.14;stroke:#e9b553;stroke-width:2.5}.f-dot{fill:#93a0b2;stroke:#93a0b2;stroke-width:3}.f-acf{fill:#e9b553;stroke:#e9b553;stroke-width:2}.f-hol{fill:#111a27;stroke:#93a0b2;stroke-width:2.5}.f-dash{stroke:#93a0b2;stroke-width:2;stroke-dasharray:6 6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-acl{stroke:#e9b553;stroke-width:3;fill:none;stroke-linecap:round}.f-acd{stroke:#e9b553;stroke-width:3;stroke-dasharray:7 6;fill:none;stroke-linecap:round}.f-soft{fill:#152031;stroke:none}.f-gr{fill:#93a0b2;fill-opacity:.2;stroke:none}.f-gr2{fill:#93a0b2;fill-opacity:.45;stroke:none}.f-pan{fill:#e9b553;fill-opacity:.1;stroke:none}.f-acs{fill:#e9b553;fill-opacity:.3;stroke:none}.f-gap{stroke:#111a27;stroke-width:3;stroke-linejoin:round}.f-pp{fill:#93a0b2;stroke:none}.f-ppa{fill:#e9b553;stroke:none}.f-lnt{stroke:#93a0b2;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-aclt{stroke:#e9b553;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-ch{fill:#f1f5fb;font:700 26px ui-monospace,"SF Mono",Menlo,monospace}.f-big{fill:#e9b553;font:700 110px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.tb{fill:#111a27}}</style><rect class="tb" x="0" y="0" width="600" height="400"/>
+<rect class="f-bg" width="600" height="400"/>
+<text class="f-l" x="30" y="60" text-anchor="start">25 labels</text>
+<text class="f-l" x="570" y="60" text-anchor="end">12 groups</text>
+<rect class="f-nd" x="30" y="96" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M39 118h26"/>
+<rect class="f-nd" x="82" y="96" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M91 118h26"/>
+<rect class="f-nd" x="134" y="96" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M143 118h26"/>
+<rect class="f-nd" x="186" y="96" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M195 118h26"/>
+<rect class="f-nd" x="238" y="96" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M247 118h26"/>
+<rect class="f-nd" x="30" y="148" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M39 170h26"/>
+<rect class="f-nd" x="82" y="148" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M91 170h26"/>
+<rect class="f-nd" x="134" y="148" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M143 170h26"/>
+<rect class="f-nd" x="186" y="148" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M195 170h26"/>
+<rect class="f-nd" x="238" y="148" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M247 170h26"/>
+<rect class="f-nd" x="30" y="200" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M39 222h26"/>
+<rect class="f-nd" x="82" y="200" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M91 222h26"/>
+<rect class="f-nd" x="134" y="200" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M143 222h26"/>
+<rect class="f-nd" x="186" y="200" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M195 222h26"/>
+<rect class="f-nd" x="238" y="200" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M247 222h26"/>
+<rect class="f-nd" x="30" y="252" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M39 274h26"/>
+<rect class="f-nd" x="82" y="252" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M91 274h26"/>
+<rect class="f-nd" x="134" y="252" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M143 274h26"/>
+<rect class="f-nd" x="186" y="252" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M195 274h26"/>
+<rect class="f-nd" x="238" y="252" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M247 274h26"/>
+<rect class="f-nd" x="30" y="304" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M39 326h26"/>
+<rect class="f-nd" x="82" y="304" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M91 326h26"/>
+<rect class="f-nd" x="134" y="304" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M143 326h26"/>
+<rect class="f-nd" x="186" y="304" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M195 326h26"/>
+<rect class="f-nd" x="238" y="304" width="44" height="44" rx="8"/>
+<path class="f-ln" d="M247 326h26"/>
+<path class="f-lnt" d="M296 222H332M322 212l10 10-10 10"/>
+<circle class="f-ac" cx="372" cy="164" r="25"/>
+<circle class="f-nd" cx="430" cy="164" r="25"/>
+<circle class="f-acf" cx="488" cy="164" r="25"/>
+<circle class="f-hol" cx="546" cy="164" r="25"/>
+<circle class="f-acf" cx="386" cy="222" r="25"/>
+<circle class="f-hol" cx="444" cy="222" r="25"/>
+<circle class="f-ac" cx="502" cy="222" r="25"/>
+<circle class="f-nd" cx="560" cy="222" r="25"/>
+<circle class="f-ac" cx="372" cy="280" r="25"/>
+<circle class="f-nd" cx="430" cy="280" r="25"/>
+<circle class="f-acf" cx="488" cy="280" r="25"/>
+<circle class="f-hol" cx="546" cy="280" r="25"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><style>.f-bg{fill:none}.f-l{fill:#0b1220;font:600 26px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-h{fill:#0b1220;font:700 30px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-s{fill:#0b1220;font:400 22px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;opacity:.85}.f-ln{stroke:#5d6878;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-nd{fill:#f1f4f8;stroke:#5d6878;stroke-width:2}.f-ac{fill:#8a5a00;fill-opacity:.14;stroke:#8a5a00;stroke-width:2.5}.f-dot{fill:#5d6878;stroke:#5d6878;stroke-width:3}.f-acf{fill:#8a5a00;stroke:#8a5a00;stroke-width:2}.f-hol{fill:#ffffff;stroke:#5d6878;stroke-width:2.5}.f-dash{stroke:#5d6878;stroke-width:2;stroke-dasharray:6 6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-acl{stroke:#8a5a00;stroke-width:3;fill:none;stroke-linecap:round}.f-acd{stroke:#8a5a00;stroke-width:3;stroke-dasharray:7 6;fill:none;stroke-linecap:round}.f-soft{fill:#f1f4f8;stroke:none}.f-gr{fill:#5d6878;fill-opacity:.2;stroke:none}.f-gr2{fill:#5d6878;fill-opacity:.45;stroke:none}.f-pan{fill:#8a5a00;fill-opacity:.1;stroke:none}.f-acs{fill:#8a5a00;fill-opacity:.3;stroke:none}.f-gap{stroke:#ffffff;stroke-width:3;stroke-linejoin:round}.f-pp{fill:#5d6878;stroke:none}.f-ppa{fill:#8a5a00;stroke:none}.f-lnt{stroke:#5d6878;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-aclt{stroke:#8a5a00;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-ch{fill:#0b1220;font:700 26px ui-monospace,"SF Mono",Menlo,monospace}.f-big{fill:#8a5a00;font:700 110px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.tb{fill:#ffffff}@media (prefers-color-scheme:dark){.f-bg{fill:none}.f-l{fill:#f1f5fb;font:600 26px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-h{fill:#f1f5fb;font:700 30px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.f-s{fill:#f1f5fb;font:400 22px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;opacity:.85}.f-ln{stroke:#93a0b2;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-nd{fill:#152031;stroke:#93a0b2;stroke-width:2}.f-ac{fill:#e9b553;fill-opacity:.14;stroke:#e9b553;stroke-width:2.5}.f-dot{fill:#93a0b2;stroke:#93a0b2;stroke-width:3}.f-acf{fill:#e9b553;stroke:#e9b553;stroke-width:2}.f-hol{fill:#111a27;stroke:#93a0b2;stroke-width:2.5}.f-dash{stroke:#93a0b2;stroke-width:2;stroke-dasharray:6 6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-acl{stroke:#e9b553;stroke-width:3;fill:none;stroke-linecap:round}.f-acd{stroke:#e9b553;stroke-width:3;stroke-dasharray:7 6;fill:none;stroke-linecap:round}.f-soft{fill:#152031;stroke:none}.f-gr{fill:#93a0b2;fill-opacity:.2;stroke:none}.f-gr2{fill:#93a0b2;fill-opacity:.45;stroke:none}.f-pan{fill:#e9b553;fill-opacity:.1;stroke:none}.f-acs{fill:#e9b553;fill-opacity:.3;stroke:none}.f-gap{stroke:#111a27;stroke-width:3;stroke-linejoin:round}.f-pp{fill:#93a0b2;stroke:none}.f-ppa{fill:#e9b553;stroke:none}.f-lnt{stroke:#93a0b2;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-aclt{stroke:#e9b553;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}.f-ch{fill:#f1f5fb;font:700 26px ui-monospace,"SF Mono",Menlo,monospace}.f-big{fill:#e9b553;font:700 110px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.tb{fill:#111a27}}</style><rect class="tb" x="0" y="0" width="600" height="400"/>
+<rect class="f-bg" width="600" height="400"/>
+<text class="f-h" x="30" y="52">New paper, 2019</text>
+<path class="f-nd" d="M40 96H170L210 136V356H40Z"/>
+<path class="f-ln" d="M170 96V136H210"/>
+<path class="f-ln" d="M62 168H162"/>
+<path class="f-ln" d="M62 194H202"/>
+<path class="f-ln" d="M62 220H202"/>
+<path class="f-ln" d="M62 246H162"/>
+<path class="f-ln" d="M62 272H202"/>
+<path class="f-ln" d="M62 298H202"/>
+<path class="f-ln" d="M62 324H162"/>
+<rect class="f-soft" x="246" y="96" width="326" height="64" rx="12"/>
+<text class="f-ch" x="268" y="138">library(IPCAPS)</text>
+<path class="f-lnt" d="M409 196V226M409 226H329V256M409 226H489V256M329 256L289 296M329 256L369 296M489 256L449 296M489 256L529 296"/>
+<circle class="f-nd" cx="409" cy="192" r="16"/>
+<circle class="f-acf" cx="289" cy="306" r="16"/>
+<circle class="f-hol" cx="369" cy="306" r="16"/>
+<circle class="f-acf" cx="449" cy="306" r="16"/>
+<circle class="f-hol" cx="529" cy="306" r="16"/>
+<text class="f-l" x="409" y="370" text-anchor="middle">Free R package</text>
+</svg>

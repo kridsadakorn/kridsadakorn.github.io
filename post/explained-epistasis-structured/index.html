@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mixed ancestry can create false gene-gene links | Biostatgen</title>
+<meta name="description" content="Gene-gene interactions may help explain Crohn&#39;s disease, but mixed ancestry can create false ones. An ancestry correction cut the list of pairs from 152 to 109.">
+<link rel="canonical" href="https://www.biostatgen.org/post/explained-epistasis-structured/">
+
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="Biostatgen">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mixed ancestry can create false gene-gene links | Biostatgen">
+<meta property="og:description" content="Gene-gene interactions may help explain Crohn&#39;s disease, but mixed ancestry can create false ones. An ancestry correction cut the list of pairs from 152 to 109.">
+<meta property="og:url" content="https://www.biostatgen.org/post/explained-epistasis-structured/">
+<meta property="og:image" content="https://www.biostatgen.org/img/portrait_small.jpeg">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="alternate" type="application/rss+xml" title="Biostatgen" href="../../index.xml">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="article:published_time" content="2026-06-16">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Mixed ancestry can create false gene-gene links", "description": "Gene-gene interactions may help explain Crohn's disease, but mixed ancestry can create false ones. An ancestry correction cut the list of pairs from 152 to 109.", "datePublished": "2026-06-16", "dateModified": "2026-06-16", "mainEntityOfPage": "https://www.biostatgen.org/post/explained-epistasis-structured/", "url": "https://www.biostatgen.org/post/explained-epistasis-structured/", "author": {"@type": "Person", "name": "Kridsadakorn Chaichoompu", "url": "https://www.biostatgen.org/about/"}, "publisher": {"@type": "Person", "name": "Kridsadakorn Chaichoompu"}, "keywords": "epistasis, gene-gene interaction, Crohn's disease, population structure, MB-MDR, GWAS", "image": "https://www.biostatgen.org/img/covers/explained-epistasis-structured.svg", "inLanguage": "en", "about": {"@type": "ScholarlyArticle", "name": "Epistasis Detection in Genome-Wide Screening for Complex Human Diseases in Structured Populations", "url": "https://doi.org/10.1089/sysm.2019.0003", "sameAs": "https://doi.org/10.1089/sysm.2019.0003", "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1089/sysm.2019.0003"}, "datePublished": "2019", "isPartOf": {"@type": "Periodical", "name": "Systems Medicine"}}, "citation": {"@type": "ScholarlyArticle", "name": "Epistasis Detection in Genome-Wide Screening for Complex Human Diseases in Structured Populations", "url": "https://doi.org/10.1089/sysm.2019.0003", "sameAs": "https://doi.org/10.1089/sysm.2019.0003", "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1089/sysm.2019.0003"}, "datePublished": "2019", "isPartOf": {"@type": "Periodical", "name": "Systems Medicine"}}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="in">
+    <a class="brand" href="../../" aria-label="Biostatgen home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+        <rect width="34" height="34" rx="8" fill="#0b1220"/>
+        <path d="M10 6c0 8 14 8 14 11s-14 3-14 11" stroke="#8ea4ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M24 6c0 8-14 8-14 11s14 3 14 11" stroke="#fbfcfd" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>
+        <circle cx="17" cy="17" r="2.6" fill="#8ea4ff"/>
+      </svg>
+      <span><b>Biostatgen</b><small>Biostatistics · Bioinformatics · Genomic AI</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="../../archive/" aria-current="page">Articles</a>
+      <a href="../../research/">Research</a>
+      <a href="../../about/">About</a>
+      <a class="subscribe" href="../../follow/">Follow</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="art cat-c-biostatistics">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol>
+    <li><a href="../../">Home</a></li>
+    <li><a href="../../category/biostatistics/">Biostatistics</a></li>
+    <li aria-current="page">Mixed ancestry can create false gene-gene links</li>
+  </ol></nav>
+  <span class="kicker">Biostatistics · Paper explainer</span>
+  <h1>Mixed ancestry can create false gene-gene links</h1>
+  <p class="dek">Gene-gene interactions may help explain Crohn&#39;s disease, but mixed ancestry can create false ones. An ancestry correction cut the list of pairs from 152 to 109.</p>
+  <div class="by"><img src="../../img/portrait_small.jpeg" alt="" width="38" height="38" loading="lazy"><div><b><a href="../../about/">Kridsadakorn Chaichoompu</a></b><br>Published <time datetime="2026-06-16">16 Jun 2026</time> · 3 min read</div>
+    <button type="button" class="sh sh-native sh-compact" hidden>Share</button></div>
+
+  <section class="tldr" aria-labelledby="short-h"><h2 id="short-h">In short</h2>
+    <ul><li>Ancestry differences between people can create false gene-gene interactions. Correcting for ancestry changed the results: 152 significant pairs became 109.</li><li>The method, MBMDR-PC, scanned 52,277 people on a 96-core cluster in 5 minutes. The suggested links need follow-up.</li></ul>
+  </section>
+  <figure class="fig" id="fig-1"><svg viewBox="0 0 600 400" role="img" aria-labelledby="f1t f1d" focusable="false"><title id="f1t">Figure 1</title><desc id="f1d">Two panels of people. In the top panel, grey rounded figures stand on the left and purple square-headed figures on the right; two dashed lines each join a pair of diamonds marking genetic variants, under the label Looks linked. In the bottom panel the two kinds of figure are mixed together; one dashed link is crossed out and the other is now a solid line, under the label Fewer false links.</desc>
+<rect class="f-bg" width="600" height="400"/>
+<rect class="f-soft" x="20" y="14" width="560" height="174" rx="12"/>
+<rect class="f-soft" x="20" y="212" width="560" height="174" rx="12"/>
+<path class="f-hol" d="M150 36l16 16l-16 16l-16 -16z"/>
+<path class="f-hol" d="M250 36l16 16l-16 16l-16 -16z"/>
+<path class="f-hol" d="M350 36l16 16l-16 16l-16 -16z"/>
+<path class="f-hol" d="M450 36l16 16l-16 16l-16 -16z"/>
+<path class="f-acd" d="M170 52H234"/>
+<path class="f-acd" d="M370 52H434"/>
+<text class="f-l" x="300" y="112" text-anchor="middle">Looks linked</text>
+<circle class="f-pp" cx="48" cy="121.4" r="13.7"/><path class="f-pp" d="M29.1 176V152.7Q29.1 137.2 48 137.2Q66.9 137.2 66.9 152.7V176Z"/>
+<rect class="f-ppa" x="405.4" y="108.8" width="25.2" height="25.2" rx="4.2"/><path class="f-ppa" d="M399.1 176V144.9L405.5 137.2H430.5L436.9 144.9V176Z"/>
+<circle class="f-pp" cx="92" cy="121.4" r="13.7"/><path class="f-pp" d="M73.1 176V152.7Q73.1 137.2 92 137.2Q110.9 137.2 110.9 152.7V176Z"/>
+<rect class="f-ppa" x="449.4" y="108.8" width="25.2" height="25.2" rx="4.2"/><path class="f-ppa" d="M443.1 176V144.9L449.5 137.2H474.5L480.9 144.9V176Z"/>
+<circle class="f-pp" cx="136" cy="121.4" r="13.7"/><path class="f-pp" d="M117.1 176V152.7Q117.1 137.2 136 137.2Q154.9 137.2 154.9 152.7V176Z"/>
+<rect class="f-ppa" x="493.4" y="108.8" width="25.2" height="25.2" rx="4.2"/><path class="f-ppa" d="M487.1 176V144.9L493.5 137.2H518.5L524.9 144.9V176Z"/>
+<circle class="f-pp" cx="180" cy="121.4" r="13.7"/><path class="f-pp" d="M161.1 176V152.7Q161.1 137.2 180 137.2Q198.9 137.2 198.9 152.7V176Z"/>
+<rect class="f-ppa" x="537.4" y="108.8" width="25.2" height="25.2" rx="4.2"/><path class="f-ppa" d="M531.1 176V144.9L537.5 137.2H562.5L568.9 144.9V176Z"/>
+<path class="f-ln" d="M300 192V208M294 200l6 8 6-8"/>
+<path class="f-hol" d="M150 234l16 16l-16 16l-16 -16z"/>
+<path class="f-hol" d="M250 234l16 16l-16 16l-16 -16z"/>
+<path class="f-hol" d="M350 234l16 16l-16 16l-16 -16z"/>
+<path class="f-hol" d="M450 234l16 16l-16 16l-16 -16z"/>
+<path class="f-acd" d="M170 250H234"/>
+<path class="f-acl" d="M370 250H434"/>
+<path class="f-acl" d="M190 232l24 36M214 232l-24 36"/>
+<text class="f-l" x="300" y="298" text-anchor="middle">Fewer false links</text>
+<circle class="f-pp" cx="52" cy="333.2" r="11.7"/><path class="f-pp" d="M35.8 380V360Q35.8 346.7 52 346.7Q68.2 346.7 68.2 360V380Z"/>
+<rect class="f-ppa" x="111.2" y="322.4" width="21.6" height="21.6" rx="3.6"/><path class="f-ppa" d="M105.8 380V353.4L111.3 346.7H132.7L138.2 353.4V380Z"/>
+<circle class="f-pp" cx="192" cy="333.2" r="11.7"/><path class="f-pp" d="M175.8 380V360Q175.8 346.7 192 346.7Q208.2 346.7 208.2 360V380Z"/>
+<rect class="f-ppa" x="251.2" y="322.4" width="21.6" height="21.6" rx="3.6"/><path class="f-ppa" d="M245.8 380V353.4L251.3 346.7H272.7L278.2 353.4V380Z"/>
+<circle class="f-pp" cx="332" cy="333.2" r="11.7"/><path class="f-pp" d="M315.8 380V360Q315.8 346.7 332 346.7Q348.2 346.7 348.2 360V380Z"/>
+<rect class="f-ppa" x="391.2" y="322.4" width="21.6" height="21.6" rx="3.6"/><path class="f-ppa" d="M385.8 380V353.4L391.3 346.7H412.7L418.2 353.4V380Z"/>
+<circle class="f-pp" cx="472" cy="333.2" r="11.7"/><path class="f-pp" d="M455.8 380V360Q455.8 346.7 472 346.7Q488.2 346.7 488.2 360V380Z"/>
+<rect class="f-ppa" x="531.2" y="322.4" width="21.6" height="21.6" rx="3.6"/><path class="f-ppa" d="M525.8 380V353.4L531.3 346.7H552.7L558.2 353.4V380Z"/>
+</svg><figcaption><b>Figure 1.</b> When ancestry groups differ, two variants can look linked by ancestry alone. Adjusting for ancestry removes some of these false links, and others remain (schematic, not real data). <span class="cr">Illustration: Biostatgen, based on <a href="https://doi.org/10.1089/sysm.2019.0003" rel="noopener">Epistasis Detection in Genome-Wide Screening for Complex Human Diseases in Structured Populations</a></span></figcaption></figure>
+  <section class="glance" aria-label="Paper at a glance">
+    <span>Systems Medicine, 2019</span>
+    <span aria-hidden="true">&middot;</span><span>Free to read</span>
+    
+    <a class="btn" href="https://doi.org/10.1089/sysm.2019.0003" rel="noopener">Read the paper<span class="sr"> (opens the publisher site via DOI)</span> <span aria-hidden="true">&rarr;</span></a>
+  </section>
+
+  <div class="prose"><p>Gene-gene interactions, known as epistasis, could explain part of complex diseases. Epistasis means that the effect of one gene variant depends on another variant.</p>
+<p>Searching for such pairs has a catch. People from different ancestry backgrounds differ in many variants at once, and those differences can produce false interactions. The study asked how interaction screening can be made reliable when the people studied come from mixed populations. The technical name for the problem is population stratification.</p>
+<h2>A correction for ancestry</h2>
+<p>The team started from an existing method called MB-MDR. It searches combinations of variants and flags high-risk and low-risk combinations. They extended it into a version called MBMDR-PC.</p>
+<p>The new version works in two steps. First, each person's disease status is adjusted for ancestry using principal components. These are a few summary axes of genetic variation that capture ancestry, and here the first five, computed by the consortium, were used. Second, the standard interaction search runs on the adjusted values.</p>
+<h2>Crohn's disease as the test case</h2>
+<p>The data came from the International IBD Genetics Consortium, a consortium, meaning many research groups pooling data. It held 68,427 samples from 15 countries. After quality control, 52,277 samples remained: 18,227 people with Crohn's disease, a chronic inflammatory bowel disease, and 34,050 controls.</p>
+<p>The team scanned every pair of chromosome 16 variants left after removing closely correlated ones, looking for interactions linked to Crohn's disease. They ran the scan twice, with and without the ancestry correction, to see what changed. To judge significance they used a permutation test, which shuffles labels many times to show what chance alone would give. They also applied a multiple-testing correction that holds the family-wise error rate at 5%.</p>
+<p>Without the correction, 152 pairs of variants showed significant interactions. With it, there were 109. Ninety pairs appeared in both lists, and 19 appeared only after correction. So the correction does change the results.</p>
+<p>Many of the 109 pairs involved regions that do not code for proteins. Twenty-four variants sat in two long non-coding RNAs, which are RNA molecules that are not translated into proteins. Another 36 pairs, involving 17 variants, lay in coding regions and mapped to 7 known genes.</p>
+<p>The team mapped significant pairs to genes and drew interaction networks. The suggested gene pairs include NOD2 with CYLD, SNX20, ADCY7, HEATR3 and NKD1. The abstract says the NOD2 and CYLD pair hints at a possible synergistic effect on Crohn's disease. The authors say this agrees with earlier biology on immune signalling, but it is statistical evidence and needs follow-up.</p>
+<p>Speed was also reported. Analysing all 52,277 people on a 96-core cluster took 5 minutes for the interaction step. That figure does not include computing the principal components.</p>
+<h2>Why it matters, and the limits</h2>
+<p>The authors say that ignoring population structure can produce false-positive interactions and lower the chance that results are reproduced. MBMDR-PC gives a practical way to correct for it, which is relevant to consortium studies that pool varied populations.</p>
+<p>The paper notes that performance depends on how well the first few principal components capture ancestry. Findings should be replicated and tested biologically, and the authors call for further studies of epistasis in Crohn's disease. Some limits are visible in the design as well. The scan covered chromosome 16 only, it used only pairs of variants, and it used a yes-or-no disease status. Simulation results are mentioned in the paper but not shown.</p>
+<p>The study was published in Systems Medicine in 2019 (volume 2, issue 1) and it is free to read. Kridsadakorn Chaichoompu is a co-author, fourth of nine named authors.</p></div>
+  
+  <section class="terms" aria-labelledby="terms-h"><h2 id="terms-h">Key terms</h2>
+    <dl><div><dt>Epistasis</dt><dd>When the effect of one gene variant depends on another gene variant.</dd></div><div><dt>Population stratification</dt><dd>Ancestry differences between groups of people that can create false links with disease.</dd></div><div><dt>Principal components</dt><dd>A few summary axes of genetic variation that capture ancestry.</dd></div><div><dt>MB-MDR</dt><dd>A method that searches combinations of variants and flags high-risk and low-risk combinations.</dd></div><div><dt>Permutation test</dt><dd>Shuffling labels many times to see what results chance alone would give.</dd></div><div><dt>Crohn&#39;s disease</dt><dd>A chronic inflammatory bowel disease.</dd></div></dl>
+  </section>
+  
+  <p class="kw"><span>Keywords</span> epistasis · gene-gene interaction · Crohn&#39;s disease · population structure · MB-MDR · GWAS</p>
+  <section class="share" aria-labelledby="share-h">
+    <h2 id="share-h">Share this article</h2>
+    <ul class="share-list">
+      <li><button type="button" class="sh sh-native" hidden aria-label="Share this article using an app on your device">Share&hellip;</button></li>
+      <li><button type="button" class="sh sh-copy" hidden>Copy link</button></li>
+      <li><a class="sh" href="mailto:?subject=Mixed%20ancestry%20can%20create%20false%20gene-gene%20links&amp;body=Mixed%20ancestry%20can%20create%20false%20gene-gene%20links%0A%0Ahttps%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-epistasis-structured%2F" aria-label="Share by email">Email</a></li>
+      <li><a class="sh" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-epistasis-structured%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn (opens in a new tab)">LinkedIn</a></li><li><a class="sh" href="https://bsky.app/intent/compose?text=Mixed%20ancestry%20can%20create%20false%20gene-gene%20links%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-epistasis-structured%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Bluesky (opens in a new tab)">Bluesky</a></li><li><a class="sh" href="https://wa.me/?text=Mixed%20ancestry%20can%20create%20false%20gene-gene%20links%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-epistasis-structured%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp (opens in a new tab)">WhatsApp</a></li>
+    </ul>
+    <details class="share-more"><summary>More</summary>
+      <ul class="share-list"><li><a class="sh" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-epistasis-structured%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook (opens in a new tab)">Facebook</a></li><li><a class="sh" href="https://x.com/intent/post?text=Mixed%20ancestry%20can%20create%20false%20gene-gene%20links&amp;url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-epistasis-structured%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on X (opens in a new tab)">X</a></li><li><a class="sh" href="https://www.reddit.com/submit?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-epistasis-structured%2F&amp;title=Mixed%20ancestry%20can%20create%20false%20gene-gene%20links" target="_blank" rel="noopener noreferrer" aria-label="Share on Reddit (opens in a new tab)">Reddit</a></li><li><a class="sh" href="https://t.me/share/url?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-epistasis-structured%2F&amp;text=Mixed%20ancestry%20can%20create%20false%20gene-gene%20links" target="_blank" rel="noopener noreferrer" aria-label="Share on Telegram (opens in a new tab)">Telegram</a></li><li><a class="sh" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-epistasis-structured%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LINE (opens in a new tab)">LINE</a></li></ul>
+    </details>
+    <input class="sh-url" type="text" readonly hidden value="https://www.biostatgen.org/post/explained-epistasis-structured/" aria-label="Link to this article">
+    <p class="share-status" role="status" aria-live="polite"></p>
+  </section>
+  
+  <section class="src"><h2>Sources</h2><ol><li>Abegaz F, Van Lishout F, Mahachie John JM, Chiachoompu K, Bhardwaj A, Gusareva ES, Wei Z, Hakonarson H, Van Steen K, on behalf of the International IBD Genetics Consortium. Epistasis Detection in Genome-Wide Screening for Complex Human Diseases in Structured Populations. Systems Medicine 2019;2(1):19-27. <a href="https://doi.org/10.1089/sysm.2019.0003" rel="noopener">doi:10.1089/sysm.2019.0003</a></li><li><a href="https://orbi.uliege.be/handle/2268/249266" rel="noopener">Record and accepted manuscript on ORBi, University of Liege</a></li></ol></section>
+  
+  <details class="cite"><summary>Cite this</summary><p>Chaichoompu, K. (2026). Mixed ancestry can create false gene-gene links. Biostatgen, 16 Jun 2026. https://www.biostatgen.org/post/explained-epistasis-structured/</p></details>
+  <aside class="bio" aria-label="About the author"><img src="../../img/portrait_small.jpeg" alt="" width="48" height="48" loading="lazy"><p><b>Kridsadakorn Chaichoompu</b> is a biostatistician and bioinformatician and the author of this site. <a href="../../about/">About the author &rarr;</a></p></aside>
+  
+  <section class="rel"><h2>Related</h2>
+    <a href="../../post/explained-pca-review/"><span class="kicker" style="--c:var(--c-stat)">Biostatistics</span>Why the way you run PCA can change the answer</a>
+  </section>
+  
+  <nav class="pn" aria-label="Previous and next article">
+    <a href="../../post/explained-ipcaps/" rel="prev">&larr; Previous: IPCAPS: a free R tool for hidden population groups</a>
+    <a href="../../post/explained-western-african/" rel="next">Next: Do ethnic labels match genetics in Western Africa? &rarr;</a>
+  </nav>
+</article>
+<script>
+(function(){
+var u=(document.querySelector('link[rel=canonical]')||{}).href||location.href.split(/[?#]/)[0],
+t=(document.querySelector('h1')||document).textContent,
+d=(document.querySelector('meta[name=description]')||{}).content||'',
+s=document.querySelector('.share-status'),i=document.querySelector('.sh-url'),
+n=document.querySelectorAll('.sh-native'),c=document.querySelector('.sh-copy'),m,k;
+function say(x){s.textContent=x;clearTimeout(m);m=setTimeout(function(){s.textContent=''},4000)}
+function fail(){i.hidden=false;i.focus();i.select();say('Could not copy. The address is selected, copy it manually.')}
+if(navigator.share){for(k=0;k<n.length;k++){n[k].hidden=false;n[k].addEventListener('click',function(){
+navigator.share({title:t,text:d,url:u}).catch(function(e){if(!e||e.name!=='AbortError')say('Sharing failed. Use the links instead.')})})}}
+if(c){c.hidden=false;c.addEventListener('click',function(){
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(function(){say('Link copied')},fail)}else{fail()}})}
+i.addEventListener('focus',function(){i.select()});
+})();
+</script>
+
+</main>
+
+<footer class="ft"><div class="in">
+  <div><h2>Biostatgen</h2><p>Biostatistics, bioinformatics and genomic AI. Written by Kridsadakorn Chaichoompu.</p></div>
+  <div><h2>Read</h2><ul><li><a href="../../">Home</a></li><li><a href="../../archive/">Archive</a></li></ul></div>
+  <div><h2>Research</h2><ul><li><a href="../../research/">Research &amp; software</a></li><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li></ul></div>
+  <div><h2>Site</h2><ul><li><a href="../../index.xml">RSS</a></li><li><a href="../../follow/">Follow</a></li><li><a href="../../privacy/">Privacy</a></li><li>&copy; 2026 Kridsadakorn Chaichoompu</li></ul></div>
+</div></footer>
+</body>
+</html>

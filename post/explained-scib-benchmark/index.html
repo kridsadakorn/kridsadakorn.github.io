@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which tools merge single-cell data from many labs? | Biostatgen</title>
+<meta name="description" content="A large benchmark compared 16 tools that merge single-cell datasets from different labs, scoring how well each removes technical noise and keeps real biology.">
+<link rel="canonical" href="https://www.biostatgen.org/post/explained-scib-benchmark/">
+
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="Biostatgen">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Which tools merge single-cell data from many labs? | Biostatgen">
+<meta property="og:description" content="A large benchmark compared 16 tools that merge single-cell datasets from different labs, scoring how well each removes technical noise and keeps real biology.">
+<meta property="og:url" content="https://www.biostatgen.org/post/explained-scib-benchmark/">
+<meta property="og:image" content="https://www.biostatgen.org/img/portrait_small.jpeg">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="alternate" type="application/rss+xml" title="Biostatgen" href="../../index.xml">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="article:published_time" content="2026-09-15">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Which tools merge single-cell data from many labs?", "description": "A large benchmark compared 16 tools that merge single-cell datasets from different labs, scoring how well each removes technical noise and keeps real biology.", "datePublished": "2026-09-15", "dateModified": "2026-09-15", "mainEntityOfPage": "https://www.biostatgen.org/post/explained-scib-benchmark/", "url": "https://www.biostatgen.org/post/explained-scib-benchmark/", "author": {"@type": "Person", "name": "Kridsadakorn Chaichoompu", "url": "https://www.biostatgen.org/about/"}, "publisher": {"@type": "Person", "name": "Kridsadakorn Chaichoompu"}, "keywords": "single-cell, data integration, benchmarking, batch effects, atlas, scIB", "image": "https://www.biostatgen.org/img/covers/explained-scib-benchmark.svg", "inLanguage": "en", "about": {"@type": "ScholarlyArticle", "name": "Benchmarking atlas-level data integration in single-cell genomics", "url": "https://doi.org/10.1038/s41592-021-01336-8", "sameAs": "https://doi.org/10.1038/s41592-021-01336-8", "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1038/s41592-021-01336-8"}, "datePublished": "2022", "isPartOf": {"@type": "Periodical", "name": "Nature Methods"}}, "citation": {"@type": "ScholarlyArticle", "name": "Benchmarking atlas-level data integration in single-cell genomics", "url": "https://doi.org/10.1038/s41592-021-01336-8", "sameAs": "https://doi.org/10.1038/s41592-021-01336-8", "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1038/s41592-021-01336-8"}, "datePublished": "2022", "isPartOf": {"@type": "Periodical", "name": "Nature Methods"}}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="in">
+    <a class="brand" href="../../" aria-label="Biostatgen home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+        <rect width="34" height="34" rx="8" fill="#0b1220"/>
+        <path d="M10 6c0 8 14 8 14 11s-14 3-14 11" stroke="#8ea4ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M24 6c0 8-14 8-14 11s14 3 14 11" stroke="#fbfcfd" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>
+        <circle cx="17" cy="17" r="2.6" fill="#8ea4ff"/>
+      </svg>
+      <span><b>Biostatgen</b><small>Biostatistics · Bioinformatics · Genomic AI</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="../../archive/" aria-current="page">Articles</a>
+      <a href="../../research/">Research</a>
+      <a href="../../about/">About</a>
+      <a class="subscribe" href="../../follow/">Follow</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="art cat-c-single-cell-epigenomics">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol>
+    <li><a href="../../">Home</a></li>
+    <li><a href="../../category/single-cell-epigenomics/">Single-cell &amp; Epigenomics</a></li>
+    <li aria-current="page">Which tools merge single-cell data from many labs?</li>
+  </ol></nav>
+  <span class="kicker">Single-cell &amp; Epigenomics · Paper explainer</span>
+  <h1>Which tools merge single-cell data from many labs?</h1>
+  <p class="dek">A large benchmark compared 16 tools that merge single-cell datasets from different labs, scoring how well each removes technical noise and keeps real biology.</p>
+  <div class="by"><img src="../../img/portrait_small.jpeg" alt="" width="38" height="38" loading="lazy"><div><b><a href="../../about/">Kridsadakorn Chaichoompu</a></b><br>Published <time datetime="2026-09-15">15 Sep 2026</time> · 3 min read</div>
+    <button type="button" class="sh sh-native sh-compact" hidden>Share</button></div>
+
+  <section class="tldr" aria-labelledby="short-h"><h2 id="short-h">In short</h2>
+    <ul><li>No single tool wins everywhere. scANVI, Scanorama, scVI and scGen performed well, especially on complex tasks.</li><li>The study released its scoring code, so anyone can test tools on their own data.</li></ul>
+  </section>
+  <figure class="fig" id="fig-1"><svg viewBox="0 0 600 400" role="img" aria-labelledby="f1t f1d" focusable="false"><title id="f1t">Figure 1</title><desc id="f1d">Three stacked panels of illustrative symbols. Filled symbols are one cell type and hollow symbols another; circles and squares are two data batches. Before: circles sit in one group and squares in another. Over-mixed: filled and hollow symbols are scattered together. Balanced: filled symbols form one group and hollow symbols another, with circles and squares mixed in each.</desc>
+<rect class="f-bg" width="600" height="400"/>
+<rect class="f-nd" x="190" y="18" width="390" height="108" rx="10"/>
+<text class="f-l" x="20" y="82" text-anchor="start">Before</text>
+<rect class="f-nd" x="190" y="144" width="390" height="108" rx="10"/>
+<text class="f-l" x="20" y="208" text-anchor="start">Over-mixed</text>
+<rect class="f-nd" x="190" y="270" width="390" height="108" rx="10"/>
+<text class="f-l" x="20" y="334" text-anchor="start">Balanced</text>
+<circle class="f-acf" cx="260" cy="46" r="10"/>
+<circle class="f-hol" cx="260" cy="98" r="10"/>
+<rect class="f-acf" x="425.5" y="36.5" width="19" height="19" rx="2"/>
+<rect class="f-hol" x="425.5" y="88.5" width="19" height="19" rx="2"/>
+<circle class="f-acf" cx="290" cy="46" r="10"/>
+<circle class="f-hol" cx="290" cy="98" r="10"/>
+<rect class="f-acf" x="455.5" y="36.5" width="19" height="19" rx="2"/>
+<rect class="f-hol" x="455.5" y="88.5" width="19" height="19" rx="2"/>
+<circle class="f-acf" cx="320" cy="46" r="10"/>
+<circle class="f-hol" cx="320" cy="98" r="10"/>
+<rect class="f-acf" x="485.5" y="36.5" width="19" height="19" rx="2"/>
+<rect class="f-hol" x="485.5" y="88.5" width="19" height="19" rx="2"/>
+<circle class="f-acf" cx="350" cy="46" r="10"/>
+<circle class="f-hol" cx="350" cy="98" r="10"/>
+<rect class="f-acf" x="515.5" y="36.5" width="19" height="19" rx="2"/>
+<rect class="f-hol" x="515.5" y="88.5" width="19" height="19" rx="2"/>
+<circle class="f-acf" cx="222" cy="172" r="10"/>
+<rect class="f-hol" x="264.5" y="162.5" width="19" height="19" rx="2"/>
+<circle class="f-hol" cx="326" cy="172" r="10"/>
+<rect class="f-acf" x="368.5" y="162.5" width="19" height="19" rx="2"/>
+<circle class="f-acf" cx="430" cy="172" r="10"/>
+<rect class="f-hol" x="472.5" y="162.5" width="19" height="19" rx="2"/>
+<circle class="f-hol" cx="534" cy="172" r="10"/>
+<rect class="f-hol" x="230.5" y="214.5" width="19" height="19" rx="2"/>
+<circle class="f-acf" cx="292" cy="224" r="10"/>
+<rect class="f-acf" x="334.5" y="214.5" width="19" height="19" rx="2"/>
+<circle class="f-hol" cx="396" cy="224" r="10"/>
+<rect class="f-hol" x="438.5" y="214.5" width="19" height="19" rx="2"/>
+<circle class="f-acf" cx="500" cy="224" r="10"/>
+<rect class="f-acf" x="542.5" y="214.5" width="19" height="19" rx="2"/>
+<circle class="f-acf" cx="258" cy="300" r="10"/>
+<rect class="f-hol" x="428.5" y="290.5" width="19" height="19" rx="2"/>
+<rect class="f-acf" x="286.5" y="286.5" width="19" height="19" rx="2"/>
+<circle class="f-hol" cx="476" cy="296" r="10"/>
+<circle class="f-acf" cx="336" cy="302" r="10"/>
+<rect class="f-hol" x="506.5" y="292.5" width="19" height="19" rx="2"/>
+<rect class="f-acf" x="260.5" y="338.5" width="19" height="19" rx="2"/>
+<circle class="f-hol" cx="450" cy="348" r="10"/>
+<circle class="f-acf" cx="308" cy="352" r="10"/>
+<rect class="f-hol" x="478.5" y="342.5" width="19" height="19" rx="2"/>
+<rect class="f-acf" x="334.5" y="336.5" width="19" height="19" rx="2"/>
+<circle class="f-hol" cx="524" cy="346" r="10"/>
+</svg><figcaption><b>Figure 1.</b> A good integration removes the split between batches without blending different cell types together (schematic, not real data). <span class="cr">Illustration: Biostatgen, based on <a href="https://doi.org/10.1038/s41592-021-01336-8" rel="noopener">Benchmarking atlas-level data integration in single-cell genomics</a></span></figcaption></figure>
+  <section class="glance" aria-label="Paper at a glance">
+    <span>Nature Methods, 2022</span>
+    <span aria-hidden="true">&middot;</span><span>Free to read</span>
+    
+    <a class="btn" href="https://doi.org/10.1038/s41592-021-01336-8" rel="noopener">Read the paper<span class="sr"> (opens the publisher site via DOI)</span> <span aria-hidden="true">&rarr;</span></a>
+  </section>
+
+  <div class="prose"><p>Biologists can now measure thousands of individual cells at once. Teams around the world pool these measurements into single-cell atlases, which are large reference maps of the cells in a tissue or an organism. The pooled data come from many labs, many people and several technologies.</p>
+<p>That mix causes a problem. Samples differ for technical reasons, such as the lab, the day or the kit used. These differences are called batch effects, and they are not real biology. Merging datasets so that cells of the same type line up, whatever their origin, is called data integration. This study asked which computational methods do it best while keeping the real biology intact.</p>
+<h2>A comparison on a large scale</h2>
+<p>A benchmark is a fair, repeated comparison of tools on the same tasks with agreed scores. The team built one from 85 batches of data taken from 23 publications, covering more than 1.2 million cells. The data were arranged into 13 integration tasks: 2 simulated, 5 using gene-activity data and 6 using chromatin data.</p>
+<p>The examples vary in size. One pancreas task has 16,382 cells in 9 batches. A lung task has 32,472 cells from 16 donors. A mouse brain task has 978,734 cells in 4 datasets.</p>
+<p>The gene-activity data come from scRNA-seq, which measures which genes are active in each single cell. The chromatin data come from scATAC-seq, which finds which stretches of DNA are open and accessible in each single cell.</p>
+<p>The team ran 16 integration tools on each task, with and without two preparation steps: picking the most variable genes, and scaling the data. They scored every result with 14 metrics. Five measure how well batch differences are removed, and nine measure how well cell types and other biology are kept. The overall score gives 40% weight to batch removal and 60% to keeping the biology. The team also measured run time, memory use and how usable each tool is, judged by its documentation and tutorials.</p>
+<h2>What the scores showed</h2>
+<p>Four methods performed well, particularly on the complex tasks: scANVI, Scanorama, scVI and scGen. Harmony worked well on simpler tasks but ranked lower on the complex real-data tasks.</p>
+<p>Preparation choices mattered too. Choosing highly variable genes, the genes whose activity differs most between cells, gave a higher overall score in 74% of comparisons. Scaling raised batch removal in 79% of comparisons, but it lowered the keeping of biology in 72%.</p>
+<p>Chromatin data proved harder. The result depended strongly on the choice of feature space, meaning which regions of the genome are counted for each cell. Using peaks, only 27% of the integrated chromatin outputs beat the best unintegrated result. For gene-activity tasks the figure was 85%.</p>
+<p>Size and speed varied a lot. ComBat, BBKNN and SAUCIE were the fastest, and scVI, scANVI and BBKNN used memory most efficiently. Some tools failed above 100,000 cells, and only 7 of the 16 ran on the large chromatin tasks.</p>
+<h2>Why it matters, and the caveats</h2>
+<p>The authors point out that, without objective metrics, people tend to pick a method by eye from plots. This benchmark offers a guide based on performance, scalability and usability. The team released the scoring code as a Python module called scIB, together with a reproducible pipeline, so others can test methods on new data or benchmark new methods.</p>
+<p>The study states some limits. Tuning each method's settings was out of scope, and the deep-learning methods used tutorial settings. Methods built to run on graphics processors depend on the hardware. Batch effects and biological effects can overlap, for instance across species or tissues, so telling them apart is not always straightforward. Runs had time caps of four days for gene-activity data and two days for chromatin data, and some failed because of time or memory limits. Usability was scored as of December 2020.</p>
+<p>The study was published in Nature Methods, online on 23 December 2021 and in the January 2022 issue (volume 19, issue 1). It is free to read. Kridsadakorn Chaichoompu is a co-author, third of 11 authors.</p></div>
+  
+  <section class="terms" aria-labelledby="terms-h"><h2 id="terms-h">Key terms</h2>
+    <dl><div><dt>Single-cell atlas</dt><dd>A large reference map of the cells in a tissue or an organism.</dd></div><div><dt>Batch effect</dt><dd>Technical differences between samples, such as the lab, the day or the kit used, that are not real biology.</dd></div><div><dt>Data integration</dt><dd>Merging datasets so that cells of the same type line up regardless of where the data came from.</dd></div><div><dt>scRNA-seq</dt><dd>A method that measures which genes are active in each individual cell.</dd></div><div><dt>scATAC-seq</dt><dd>A method that finds which stretches of DNA are open and accessible in each individual cell.</dd></div><div><dt>Benchmark</dt><dd>A fair, repeated comparison of tools on the same tasks with agreed scores.</dd></div></dl>
+  </section>
+  
+  <p class="kw"><span>Keywords</span> single-cell · data integration · benchmarking · batch effects · atlas · scIB</p>
+  <section class="share" aria-labelledby="share-h">
+    <h2 id="share-h">Share this article</h2>
+    <ul class="share-list">
+      <li><button type="button" class="sh sh-native" hidden aria-label="Share this article using an app on your device">Share&hellip;</button></li>
+      <li><button type="button" class="sh sh-copy" hidden>Copy link</button></li>
+      <li><a class="sh" href="mailto:?subject=Which%20tools%20merge%20single-cell%20data%20from%20many%20labs%3F&amp;body=Which%20tools%20merge%20single-cell%20data%20from%20many%20labs%3F%0A%0Ahttps%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-scib-benchmark%2F" aria-label="Share by email">Email</a></li>
+      <li><a class="sh" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-scib-benchmark%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn (opens in a new tab)">LinkedIn</a></li><li><a class="sh" href="https://bsky.app/intent/compose?text=Which%20tools%20merge%20single-cell%20data%20from%20many%20labs%3F%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-scib-benchmark%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Bluesky (opens in a new tab)">Bluesky</a></li><li><a class="sh" href="https://wa.me/?text=Which%20tools%20merge%20single-cell%20data%20from%20many%20labs%3F%20https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-scib-benchmark%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp (opens in a new tab)">WhatsApp</a></li>
+    </ul>
+    <details class="share-more"><summary>More</summary>
+      <ul class="share-list"><li><a class="sh" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-scib-benchmark%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook (opens in a new tab)">Facebook</a></li><li><a class="sh" href="https://x.com/intent/post?text=Which%20tools%20merge%20single-cell%20data%20from%20many%20labs%3F&amp;url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-scib-benchmark%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on X (opens in a new tab)">X</a></li><li><a class="sh" href="https://www.reddit.com/submit?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-scib-benchmark%2F&amp;title=Which%20tools%20merge%20single-cell%20data%20from%20many%20labs%3F" target="_blank" rel="noopener noreferrer" aria-label="Share on Reddit (opens in a new tab)">Reddit</a></li><li><a class="sh" href="https://t.me/share/url?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-scib-benchmark%2F&amp;text=Which%20tools%20merge%20single-cell%20data%20from%20many%20labs%3F" target="_blank" rel="noopener noreferrer" aria-label="Share on Telegram (opens in a new tab)">Telegram</a></li><li><a class="sh" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.biostatgen.org%2Fpost%2Fexplained-scib-benchmark%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on LINE (opens in a new tab)">LINE</a></li></ul>
+    </details>
+    <input class="sh-url" type="text" readonly hidden value="https://www.biostatgen.org/post/explained-scib-benchmark/" aria-label="Link to this article">
+    <p class="share-status" role="status" aria-live="polite"></p>
+  </section>
+  
+  <section class="src"><h2>Sources</h2><ol><li>Luecken MD, Büttner M, Chaichoompu K, et al. Benchmarking atlas-level data integration in single-cell genomics. Nature Methods 2022;19(1):41-50. <a href="https://doi.org/10.1038/s41592-021-01336-8" rel="noopener">doi:10.1038/s41592-021-01336-8</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8748196/" rel="noopener">Full text on PubMed Central (PMC8748196)</a></li></ol></section>
+  
+  <details class="cite"><summary>Cite this</summary><p>Chaichoompu, K. (2026). Which tools merge single-cell data from many labs?. Biostatgen, 15 Sep 2026. https://www.biostatgen.org/post/explained-scib-benchmark/</p></details>
+  <aside class="bio" aria-label="About the author"><img src="../../img/portrait_small.jpeg" alt="" width="48" height="48" loading="lazy"><p><b>Kridsadakorn Chaichoompu</b> is a biostatistician and bioinformatician and the author of this site. <a href="../../about/">About the author &rarr;</a></p></aside>
+  
+  <section class="rel"><h2>Related</h2>
+    <a href="../../post/explained-episcanpy/"><span class="kicker" style="--c:var(--c-sc)">Single-cell &amp; Epigenomics</span>One toolkit for the epigenome in single cells</a><a href="../../post/2020-11-30-python-package-episcanpy/"><span class="kicker" style="--c:var(--c-sc)">Single-cell &amp; Epigenomics</span>Python Package EpiScanpy</a>
+  </section>
+  
+  <nav class="pn" aria-label="Previous and next article">
+    <a href="../../post/explained-episcanpy/" rel="prev">&larr; Previous: One toolkit for the epigenome in single cells</a>
+    <a href="../../post/explained-psb-1000-genomes/" rel="next">Next: Hidden genetic subgroups, one split at a time &rarr;</a>
+  </nav>
+</article>
+<script>
+(function(){
+var u=(document.querySelector('link[rel=canonical]')||{}).href||location.href.split(/[?#]/)[0],
+t=(document.querySelector('h1')||document).textContent,
+d=(document.querySelector('meta[name=description]')||{}).content||'',
+s=document.querySelector('.share-status'),i=document.querySelector('.sh-url'),
+n=document.querySelectorAll('.sh-native'),c=document.querySelector('.sh-copy'),m,k;
+function say(x){s.textContent=x;clearTimeout(m);m=setTimeout(function(){s.textContent=''},4000)}
+function fail(){i.hidden=false;i.focus();i.select();say('Could not copy. The address is selected, copy it manually.')}
+if(navigator.share){for(k=0;k<n.length;k++){n[k].hidden=false;n[k].addEventListener('click',function(){
+navigator.share({title:t,text:d,url:u}).catch(function(e){if(!e||e.name!=='AbortError')say('Sharing failed. Use the links instead.')})})}}
+if(c){c.hidden=false;c.addEventListener('click',function(){
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(function(){say('Link copied')},fail)}else{fail()}})}
+i.addEventListener('focus',function(){i.select()});
+})();
+</script>
+
+</main>
+
+<footer class="ft"><div class="in">
+  <div><h2>Biostatgen</h2><p>Biostatistics, bioinformatics and genomic AI. Written by Kridsadakorn Chaichoompu.</p></div>
+  <div><h2>Read</h2><ul><li><a href="../../">Home</a></li><li><a href="../../archive/">Archive</a></li></ul></div>
+  <div><h2>Research</h2><ul><li><a href="../../research/">Research &amp; software</a></li><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li></ul></div>
+  <div><h2>Site</h2><ul><li><a href="../../index.xml">RSS</a></li><li><a href="../../follow/">Follow</a></li><li><a href="../../privacy/">Privacy</a></li><li>&copy; 2026 Kridsadakorn Chaichoompu</li></ul></div>
+</div></footer>
+</body>
+</html>
